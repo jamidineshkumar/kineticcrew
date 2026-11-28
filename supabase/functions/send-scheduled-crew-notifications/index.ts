@@ -9,7 +9,11 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
 const APP_ORIGIN = (Deno.env.get("KC_APP_ORIGIN") || "https://kineticcrew.vercel.app").replace(/\/+$/, "");
-function notificationDestination(item: { source_type?: string; source_id?: string; notification_key?: string }) {
+function notificationDestination(item: { source_type?: string; source_id?: string; notification_key?: string; destination_url?: string | null }) {
+  if (String(item.source_type || "") === "custom_alert" && item.destination_url) {
+    try { const target = new URL(String(item.destination_url), APP_ORIGIN); if (target.protocol === "https:" && !target.username && !target.password) return target.origin === APP_ORIGIN ? target.pathname + target.search + target.hash : target.href; }
+    catch { /* Use the standard in-app inbox when the saved URL is invalid. */ }
+  }
   const hint = (String(item.source_type || "") + " " + String(item.notification_key || "")).toLowerCase();
   if (hint.includes("audition")) return "/audition-admin.html";
   if (hint.includes("event") && item.source_id) return "/?kc_notification_view=event-detail&kc_event_id=" + encodeURIComponent(String(item.source_id));
@@ -130,7 +134,7 @@ Deno.serve(async (req) => {
 
     const { data: due, error: dueError } = await admin
       .from("crew_scheduled_pushes")
-      .select("id,recipient_auth_id,source_type,source_id,notification_key,title,body,attempts")
+      .select("id,recipient_auth_id,source_type,source_id,notification_key,title,body,attempts,destination_url")
       .eq("status", "pending")
       .lte("scheduled_at", new Date().toISOString())
       .order("scheduled_at", { ascending: true })
@@ -186,7 +190,7 @@ Deno.serve(async (req) => {
 
       const notificationId = String(item.id);
       const url = notificationDestination(item);
-      const absoluteUrl = APP_ORIGIN + url;
+      const absoluteUrl = url.startsWith('https://') ? url : APP_ORIGIN + url;
       const results = await Promise.all(tokens.map(async (token: string) => {
         const response = await fetch(`https://fcm.googleapis.com/v1/projects/${projectId}/messages:send`, {
           method: "POST",
