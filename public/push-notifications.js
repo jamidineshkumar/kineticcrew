@@ -36,10 +36,14 @@ async function invoke(action, extra = {}) {
 }
 let nativePushReady = false;
 let localNotificationActionReady = false;
-function openNotificationTarget(target) {
+async function openNotificationTarget(target) {
   let url;
-  try { url = new URL(String(target || "/?kc_notification_view=notifications"), window.location.origin); if (url.origin !== window.location.origin) throw new Error("External notification URL blocked"); }
+  try { url = new URL(String(target || "/?kc_notification_view=notifications"), window.location.origin); if (url.protocol !== "https:" || url.username || url.password) throw new Error("Only secure notification links are allowed."); }
   catch { url = new URL("/?kc_notification_view=notifications", window.location.origin); }
+  if (url.origin !== window.location.origin && window.Capacitor?.isNativePlatform?.()) {
+    try { const { Browser } = await import("https://esm.sh/@capacitor/browser@7.0.2"); await Browser.open({ url: url.href }); return; }
+    catch (error) { console.warn("In-app browser could not open the alert link; using the system browser.", error); }
+  }
   window.location.assign(url.href);
 }
 async function enableNativePush() {
@@ -198,6 +202,7 @@ async function schedule(title, body, audience = "all", options = {}) {
   return invoke("schedule", {
     title, body, audience,
     imageUrl: String(options?.imageUrl || ""),
+    url: String(options?.url || "/?kc_notification_view=notifications"),
     scheduledAt: String(options?.scheduledAt || "")
   });
 }
