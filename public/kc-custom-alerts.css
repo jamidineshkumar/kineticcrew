@@ -24,3 +24,5 @@
  #customAlertForm .kc-custom-alert-actions{grid-template-columns:1fr}
  #customAlertForm .kc-custom-alert-actions small{grid-column:auto}
 }
+
+.kc-custom-alert-composer .field[hidden]{display:none!important}
