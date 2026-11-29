@@ -1680,7 +1680,7 @@ async function loadBirthdayWishes(force=false){
 function birthdayWishesPage(){
  if(!admin())return empty('Admin access required','Only Admins and Super Admins can send birthday wishes.');
  const data=S.birthdayData||{},members=data.members||[],today=data.today||[];
- const options=members.map(member=>'<option value="'+esc(member.auth_id)+'">'+esc(member.name)+(member.date_of_birth?' · '+esc(new Date(member.date_of_birth+'T00:00:00').toLocaleDateString([],{day:'2-digit',month:'short'})):'')+'</option>').join('');
+ const options=members.map(member=>'<option value="'+esc(member.auth_id)+'">'+esc(member.name)+(member.date_of_birth?' · '+esc(new Date(member.date_of_birth+'T00:00:00').toLocaleDateString([],{day:'2-digit',month:'short'})):' · DOB not added')+'</option>').join('');
  return welcome('Birthday Wishes','Automatic greetings for crew birthdays, with manual wishes when needed.')+
  '<section class="surface" style="padding:20px;margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><small class="hint">AUTOMATIC · 9:00 AM IST</small><h2 style="margin:5px 0">Birthday detection</h2></div><button type="button" class="outline" data-birthday-refresh>Refresh</button></div><p class="hint">Kinetic Crew checks approved members’ saved dates of birth every day. Birthday wishes are published on Home for 24 hours, emailed to the birthday member, and sent as push notifications to approved crew members. Only the birthday date is shared.</p>'+
  (data.error?'<p class="hint">'+esc(data.error)+'</p>':'')+
@@ -2783,7 +2783,12 @@ document.addEventListener('submit',async e=>{
    const {data,error}=await client.functions.invoke('crew-birthday-wishes',{body:{action:'manual',memberAuthId:String(d.get('memberAuthId')||''),message:String(d.get('message')||'').trim()}});
    if(error)throw Error(await birthdayFunctionError(error));
    if(!data?.ok)throw Error(data?.error||'Could not send birthday wish.');
-   notice('Birthday wish sent for '+data.name+'.');
+   if(data.email?.sent===false){
+    const reason=data.email.reason==='smtp_not_configured'?'SMTP_PASS is not configured':data.email.reason==='no_email'?'member has no email address':data.email.reason==='delivery_failed'?'email delivery failed':'email was not sent';
+    notice('Birthday wish published for '+data.name+', but '+reason+'.');
+   }else{
+    notice('Birthday wish published for '+data.name+'.');
+   }
    f.reset();await loadBirthdayWishes(true);
   }catch(error){notice(error.message||'Could not send birthday wish.');}
   finally{if(button.isConnected){button.disabled=false;button.textContent='Send birthday wish';}}
