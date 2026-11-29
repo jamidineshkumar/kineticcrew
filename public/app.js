@@ -1153,7 +1153,7 @@ async function shareCrewProfileCard(profile){
  const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(Error('Could not export the profile card.')),'image/png'));
  const fileName=(username.toLowerCase().replace(/[^a-z0-9_-]+/g,'-')||'crew-member')+'-kinetic-crew-profile.png';
  const file=new File([blob],fileName,{type:'image/png'});
- const shareData={title:name+' · Kinetic Crew',text:'Connect with '+name+' on Kinetic Crew · @'+username+(instagram?' · Instagram @'+instagram:'')+'\n'+profileUrl.href,url:profileUrl.href,files:[file]};
+ const shareData={text:profileUrl.href,files:[file]};
  if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share(shareData);return;}
  const objectUrl=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=objectUrl;anchor.download=fileName;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),15000);
  try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(profileUrl.href);}catch{}
