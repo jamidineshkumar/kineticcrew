@@ -1420,9 +1420,12 @@ function home(){
  }));
  if(!slides.length)slides.push({kind:'empty',view:'events',id:'no-upcoming-events',startsAt:null,title:'NO UPCOMING EVENTS',image:''});
  const pollItems=[...(S.featureItems?.polls||[])].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
- const updateItems=[...announcements.slice(0,2).map(a=>({kind:'announcement',created_at:a.created_at,item:a})),...(pollItems.length?[{kind:'poll',created_at:pollItems[0].created_at,item:pollItems[0]}]:[])].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ const birthdayItems=announcements.filter(a=>String(a.title||'').startsWith('Happy Birthday, ')).slice(0,1).map(a=>({kind:'birthday',created_at:a.created_at,item:a}));
+  const regularAnnouncementItems=announcements.filter(a=>!String(a.title||'').startsWith('Happy Birthday, ')).slice(0,2).map(a=>({kind:'announcement',created_at:a.created_at,item:a}));
+  const updateItems=[...birthdayItems,...regularAnnouncementItems,...(pollItems.length?[{kind:'poll',created_at:pollItems[0].created_at,item:pollItems[0]}]:[])].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
  const updates=updateItems.map((entry,i)=>{
   const item=entry.item;
+  if(entry.kind==='birthday')return announcement(item);
   if(entry.kind==='poll'){
    const options=String(item.body||'').split(',').map(x=>x.trim()).filter(Boolean),closed=item.status!=='open',multiple=item.data?.selection_mode==='multiple';
    return '<article class="kc-exact-update kc-exact-poll-update"><div class="kc-home-poll-kicker"><span>CREW POLL</span><b class="'+(closed?'is-closed':'is-open')+'">'+(closed?'CLOSED':'VOTING OPEN')+'</b></div><div class="kc-exact-poll-head"><span><b>'+esc(item.title||'Crew poll')+'</b><small>'+esc((item.vote_count||0)+' votes · ')+'</small></span></div><div class="kc-home-poll-options kc-poll-choice-list" data-poll-choice-list="'+esc(item.id)+'" data-multiple="'+(multiple?'true':'false')+'">'+options.map((option,index)=>'<button type="button" class="kc-poll-choice '+(multiple?'is-multiple':'')+'" data-vote-id="'+esc(item.id)+'" data-choice="'+esc(option)+'" '+(closed?'disabled':'')+'>'+(multiple?'<span class="kc-poll-choice-mark" aria-hidden="true">✓</span>':'<span class="kc-poll-radio" aria-hidden="true"></span>')+'<span>'+esc(option)+'</span></button>').join('')+'</div>'+(multiple&&!closed?'<button type="button" class="primary full kc-poll-submit-vote" data-poll-submit="'+esc(item.id)+'">Submit vote →</button>':'')+'<div class="kc-home-poll-footer"><span>'+esc(item.vote_count||0)+' PARTICIPANTS</span><button type="button" class="kc-exact-poll-results" data-poll-results="'+esc(item.id)+'">View results ↗</button></div></article>';
