@@ -6,7 +6,7 @@ create table if not exists public.crew_birthday_wishes (
   announcement_id uuid references public.crew_announcements(id) on delete set null,
   sent_by text,
   created_at timestamptz not null default now(),
-  constraint crew_birthday_wishes_once_per_kind unique (member_auth_id,birthday_year,wish_kind)
+  constraint crew_birthday_wishes_once_per_year unique (member_auth_id,birthday_year)
 );
 
 create index if not exists crew_birthday_wishes_created_at_idx
