@@ -22,6 +22,36 @@ h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1;letter-spacing:-.07em;margin
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:0 19px;border-radius:28px;font-weight:850;font-size:.9rem}.primary{background:linear-gradient(100deg,var(--pink),#b78cff,var(--cyan));color:#100b17}.secondary{border:1px solid #ffffff38}
 footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#9992a4;font-size:.82rem;display:flex;justify-content:space-between;gap:16px}
 @media(max-width:560px){main{padding:54px 0 65px}.step{grid-template-columns:42px 1fr;padding:17px;gap:12px}.num{width:38px;height:38px}footer{flex-direction:column}}
+
+/* KINETIC CREW audition experience */
+:root{--glow-pink:#ff5db8;--glow-violet:#a78bfa;--glow-cyan:#53e5e1}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 12% 8%,#742c7650 0,transparent 34%),radial-gradient(ellipse at 88% 58%,#07575b35 0,transparent 35%),#09070e;background-size:140% 140%;animation:ambientShift 18s ease-in-out infinite alternate}
+@keyframes ambientShift{to{background-position:100% 0,0 100%}}
+.brand{position:relative;isolation:isolate;color:transparent;background:linear-gradient(100deg,#fff 4%,#ff7fc9 32%,#c0a0ff 62%,#5ce6e0 88%,#fff);background-size:260% auto;background-clip:text;-webkit-background-clip:text;animation:brandShine 5s linear infinite;filter:drop-shadow(0 0 9px #e65bb766)}
+.brand:after{content:"";position:absolute;left:50%;bottom:-8px;width:46%;height:2px;transform:translateX(-50%);border-radius:9px;background:linear-gradient(90deg,transparent,var(--glow-pink),var(--glow-cyan),transparent);background-size:200% 100%;animation:underlineGlow 3s linear infinite;opacity:.9}
+.brand img{filter:drop-shadow(0 0 9px #e85cba88)}
+@keyframes brandShine{to{background-position:260% center}}@keyframes underlineGlow{to{background-position:200% 0}}
+main{animation:pageEnter .75s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--glow-cyan);box-shadow:0 0 12px var(--glow-cyan);animation:dotPulse 1.8s ease-in-out infinite}
+@keyframes dotPulse{50%{opacity:.45;box-shadow:0 0 3px var(--glow-cyan);transform:scale(.8)}}
+h1{background:linear-gradient(105deg,#fff 10%,#ffd3ee 44%,#c6b5ff 72%,#fff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;animation:titleShine 9s linear infinite}
+@keyframes titleShine{to{background-position:220% center}}
+.step{position:relative;overflow:hidden;transition:transform .28s ease,border-color .28s ease,background .28s ease,box-shadow .28s ease;animation:stepEnter .65s both}
+.step:nth-child(2){animation-delay:.08s}.step:nth-child(3){animation-delay:.16s}.step:nth-child(4){animation-delay:.24s}.step:nth-child(5){animation-delay:.32s}.step:nth-child(6){animation-delay:.4s}
+@keyframes stepEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.step:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,transparent,var(--glow-pink),var(--glow-cyan),transparent);opacity:0;transition:opacity .25s}
+.step:after{content:"";position:absolute;width:170px;height:170px;right:-90px;top:-105px;border-radius:50%;background:radial-gradient(circle,#b77cff20,transparent 68%);pointer-events:none;transition:transform .4s}
+.step:hover{transform:translateY(-4px);border-color:#d78bdc75;box-shadow:0 16px 38px #0005,0 0 24px #b65bc01c;background:linear-gradient(145deg,#211729dd,#10141b)}
+.step:hover:before{opacity:1}.step:hover:after{transform:scale(1.7)}
+.num{position:relative;box-shadow:0 0 18px #b878ff35;transition:transform .3s,box-shadow .3s}
+.step:hover .num{transform:rotate(-5deg) scale(1.07);box-shadow:0 0 22px #db75ff75}
+.note{border:1px solid #42d9dc22;box-shadow:0 0 24px #42d9dc0b}
+.btn{transition:transform .22s,box-shadow .22s}.btn:hover{transform:translateY(-3px);box-shadow:0 9px 25px #b45bdc40}
+.primary{background-size:180% auto;animation:buttonGradient 6s linear infinite}
+@keyframes buttonGradient{to{background-position:180% center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body>
 <header><nav class="wrap" aria-label="Official KINETIC CREW navigation"><a class="brand" href="/"><img src="/kinetic-crew-logo.jpg?v=20261114-kc-pwa-icon2" alt=""><span>KINETIC CREW</span></a><a href="/about.html">About KINETIC CREW ↗</a></nav></header>
