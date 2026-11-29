@@ -62,14 +62,22 @@ async function deliverBirthdayEmail(admin: any, member: any, today: { year: numb
 
   const safeName = escapeHtml(name);
   const safeBody = escapeHtml(wishBody).replace(/\r?\n/g, "<br>");
-  const html = '<!doctype html><html><body style="margin:0;background:#101116;color:#f5f3f6;font-family:Arial,sans-serif;padding:28px 14px">' +
-    '<div style="max-width:560px;margin:auto"><div style="font-size:22px;font-weight:800;letter-spacing:1px;color:#ff9a62;margin:0 0 18px">KINETIC CREW</div>' +
-    '<div style="background:#1b1c23;border:1px solid #373740;border-radius:18px;padding:28px 24px">' +
-    '<div style="font-size:13px;letter-spacing:2px;color:#ffad83;text-transform:uppercase;margin-bottom:12px">A special day for you</div>' +
-    '<h1 style="font-size:28px;line-height:1.2;margin:0 0 16px;color:#fff">Happy Birthday, ' + safeName + '!</h1>' +
-    '<p style="font-size:15px;line-height:1.7;color:#e5e1e8;margin:0">' + safeBody + '</p>' +
-    '<p style="font-size:14px;line-height:1.6;color:#aaa7b0;margin:24px 0 0">With warm wishes,<br><strong style="color:#f5f3f6">Kinetic Crew</strong></p>' +
-    '</div><p style="font-size:11px;color:#85828e;margin:16px 0 0">An official birthday greeting from Kinetic Crew.</p></div></body></html>';
+  const html = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>' +
+    '@keyframes float{0%,100%{transform:translateY(3px)}50%{transform:translateY(-9px)}}@keyframes shimmer{0%,100%{opacity:.45}50%{opacity:1}}@keyframes confetti{0%{transform:translateY(-12px) rotate(0);opacity:0}15%{opacity:.85}100%{transform:translateY(260px) rotate(420deg);opacity:0}}' +
+    '.balloon{display:inline-block;animation:float 2.8s ease-in-out infinite}.spark{animation:shimmer 1.8s ease-in-out infinite}.confetti{position:absolute;top:-10px;width:6px;height:9px;border-radius:2px;background:#ffb58e;animation:confetti 4s linear infinite}.confetti:nth-child(2){left:18%;background:#c4a8ff;animation-delay:-1s}.confetti:nth-child(3){left:42%;background:#ffe2a4;animation-delay:-2s}.confetti:nth-child(4){left:68%;animation-delay:-.7s}.confetti:nth-child(5){left:88%;background:#c4a8ff;animation-delay:-2.5s}' +
+    '@media(prefers-reduced-motion:reduce){.balloon,.spark,.confetti{animation:none!important}}' +
+    '</style></head><body style="margin:0;background:#101116;color:#f5f3f6;font-family:Arial,sans-serif;padding:24px 12px">' +
+    '<div style="max-width:560px;margin:auto"><div style="font-size:21px;font-weight:800;letter-spacing:2px;color:#ffad83;margin:0 0 16px;text-align:center">KINETIC CREW</div>' +
+    '<div style="position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#49304b 0%,#1b1c27 62%);border:1px solid #795044;border-radius:22px;padding:26px 22px;text-align:center">' +
+    '<span class="confetti" style="left:7%"></span><span class="confetti"></span><span class="confetti" style="left:57%"></span><span class="confetti"></span><span class="confetti"></span>' +
+    '<div style="position:relative;font-size:45px;line-height:1.5;margin:5px 0 12px"><span class="balloon">🎈</span>　🎂　<span class="balloon" style="animation-delay:-1.4s">🎈</span></div>' +
+    '<div class="spark" style="color:#ffbf96;font-size:11px;letter-spacing:3px;margin-bottom:12px">✦ A SPECIAL DAY FOR YOU ✦</div>' +
+    '<h1 style="font-size:29px;line-height:1.2;margin:0 0 15px;color:#fff0e8">Happy Birthday, ' + safeName + '!</h1>' +
+    '<p style="font-size:15px;line-height:1.75;color:#e8dfe8;margin:0">' + safeBody + '</p>' +
+    '<div style="height:1px;background:linear-gradient(90deg,transparent,#9b6b60,transparent);margin:22px 0"></div>' +
+    '<div style="font-size:13px;color:#c7b7c7">May your year be filled with new moves, big wins and unforgettable memories.</div>' +
+    '<p style="font-size:14px;line-height:1.6;color:#ffbd98;margin:22px 0 0">With warm wishes,<br><strong style="color:#fff0e8;letter-spacing:1px">KINETIC CREW</strong></p>' +
+    '</div><p style="font-size:11px;color:#85828e;text-align:center;margin:16px 0 0">An official birthday greeting from Kinetic Crew.</p></div></body></html>';
   const mailer = nodemailer.createTransport({
     host: "smtp.gmail.com", port: 465, secure: true,
     auth: { user: smtpUser, pass: smtpPass },
