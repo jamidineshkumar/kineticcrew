@@ -1671,7 +1671,7 @@ async function loadBirthdayWishes(force=false){
  kcBirthdayWishesLoading=true;
  try{
   const {data,error}=await client.functions.invoke('crew-birthday-wishes',{body:{action:'list'}});
-  if(error)throw error;
+  if(error)throw Error(await birthdayFunctionError(error));
   if(!data?.ok)throw Error(data?.error||'Could not load crew birthdays.');
   S.birthdayData=data;
  }catch(error){console.error('Birthday wishes list failed:',error);S.birthdayData={error:error.message,members:[],today:[]};}
@@ -1687,6 +1687,11 @@ function birthdayWishesPage(){
  '<h3 style="margin:16px 0 8px">Today’s birthdays · '+today.length+'</h3>'+
  (today.length?today.map(member=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border,rgba(255,255,255,.1))"><b>'+esc(member.name)+'</b><span class="hint">Today</span></div>').join(''):'<p class="hint">No birthdays detected today.</p>')+
  '</section><section class="surface" style="padding:20px"><small class="hint">ADMIN / SUPER ADMIN</small><h2 style="margin:6px 0 14px">Send a birthday wish</h2><form id="kcBirthdayWishForm"><label class="field">Crew member<select name="memberAuthId" required><option value="">Select a member</option>'+options+'</select></label><label class="field">Message <span class="hint">(optional)</span><textarea name="message" rows="3" maxlength="600" placeholder="Leave blank to use the Kinetic Crew birthday message."></textarea></label><p class="hint">The wish will appear in the crew announcements and send a push notification to approved members. A manual wish can be sent once per member each year.</p><button type="submit" class="primary" '+(members.length?'':'disabled')+'>Send birthday wish</button></form></section>';
+}
+function birthdayFunctionError(error){
+ const response=error?.context;
+ if(response&&typeof response.clone==="function")return response.clone().json().then(data=>data?.error||error.message||"Birthday request failed.").catch(()=>error.message||"Birthday request failed.");
+ return Promise.resolve(error?.message||"Birthday request failed.");
 }
 function customAlertsPage(){if(!admin())return empty('Admin access required','Only Admins and Super Admins can send custom app alerts.');return welcome('Custom App Alerts','Send now or schedule a push notification for a specific date and time. Alerts are not saved as announcements or added to the in-app feed.')+'<div class="kc-custom-alert-layout"><section class="surface kc-custom-alert-composer"><div class="kc-custom-alert-heading"><span class="kc-custom-alert-icon">♧</span><div><small>ADMIN CONTROL · NOTIFICATION ONLY</small><h2>Compose alert</h2><p>Send a phone notification immediately or schedule it for later. It will not create an announcement or activity-feed post.</p></div></div><form id="customAlertForm"><label class="field">Alert title<input name="title" maxlength="120" required placeholder="Important crew alert"></label><label class="field">Message<textarea name="body" rows="4" maxlength="1000" required placeholder="Write the notification message…"></textarea></label><section class="kc-alert-image-picker" id="kcAlertImageDrop"><div class="kc-alert-image-copy"><b>Attach an image</b><small>Paste an image, drop it here, or choose from your gallery · JPG, PNG, WebP or GIF · up to 5 MB</small></div><input id="kcAlertImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><button type="button" class="kc-alert-image-button" data-alert-image-choose>＋ Add image</button><div id="kcAlertImagePreview" class="kc-alert-image-preview">'+(S.customAlertImageUrl?'<img src="'+esc(S.customAlertImageUrl)+'" alt="Alert image preview"><button type="button" data-alert-image-remove aria-label="Remove image">×</button>':'')+'</div><small id="kcAlertImageStatus" class="kc-alert-image-status">'+(S.customAlertImageUrl?'Image ready to send':'')+'</small></section><label class="field">Send to<select name="audience"><option value="all">Everyone</option><option value="member">Members only</option><option value="admin">Admins only</option><option value="super_admin">Super Admins only</option></select></label><label class="field">Where to redirect<select name="redirectType" id="kcAlertRedirectType"><option value="internal">Inside Kinetic Crew</option><option value="external">External website</option></select></label><label class="field" id="kcAlertInternalTargetWrap">Open app page<select name="internalTarget" id="kcAlertInternalTarget"><option value="notifications">Notifications</option><option value="events">Events</option><option value="rehearsals">Rehearsals</option><option value="chat">Crew chat</option><option value="feed">Kinetic Gram</option></select></label><label class="field" id="kcAlertExternalTargetWrap" hidden>External website URL<input name="externalUrl" id="kcAlertExternalUrl" type="url" inputmode="url" placeholder="https://example.com" autocomplete="url"><small class="hint">Use a secure HTTPS link. It opens when the member taps the notification.</small></label><label class="field">Schedule date &amp; time<input id="kcAlertScheduleAt" name="scheduledAt" type="datetime-local" min="'+esc(new Date(Date.now()+60000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16))+'"><small class="hint">Uses your device’s local time. Leave empty to send immediately.</small></label><div class="kc-custom-alert-actions"><button class="primary" type="submit">Send now ↗</button><button class="outline" type="button" data-alert-schedule>Schedule notification ◷</button><small>Only approved crew members with registered push devices will receive it.</small></div></form></section><section class="surface kc-custom-alert-history"><div class="kc-custom-alert-history-head"><div><small>SCHEDULE QUEUE</small><h2>Upcoming notifications</h2></div><button type="button" class="outline" data-alert-schedule-refresh>↻ Refresh</button></div><div id="kcScheduledAlerts" class="kc-scheduled-alert-list"><p class="hint">Loading scheduled notifications…</p></div></section></div>';}
 
@@ -2767,6 +2772,25 @@ document.addEventListener('paste',e=>{if(!e.target.closest('#customAlertForm'))r
 document.addEventListener('dragover',e=>{if(e.target.closest('#kcAlertImageDrop')){e.preventDefault();e.target.closest('#kcAlertImageDrop').classList.add('is-dragging');}});
 document.addEventListener('dragleave',e=>{if(e.target.closest('#kcAlertImageDrop'))e.target.closest('#kcAlertImageDrop').classList.remove('is-dragging');});
 document.addEventListener('drop',e=>{const zone=e.target.closest('#kcAlertImageDrop');if(!zone)return;e.preventDefault();zone.classList.remove('is-dragging');const file=[...(e.dataTransfer?.files||[])].find(f=>f.type.startsWith('image/'));if(file)uploadCustomAlertImage(file);});
+document.addEventListener('submit',async e=>{
+ const form=e.target.closest('#kcBirthdayWishForm');
+ if(!form)return;
+ e.preventDefault();
+ if(!admin()){notice('Admin access required.');return;}
+ const data=new FormData(form),memberAuthId=String(data.get('memberAuthId')||''),message=String(data.get('message')||'').trim();
+ if(!memberAuthId){notice('Select a crew member.');return;}
+ const button=form.querySelector('[type="submit"]');
+ if(button){button.disabled=true;button.textContent='Sending…';}
+ try{
+  const {data:result,error}=await client.functions.invoke('crew-birthday-wishes',{body:{action:'manual',memberAuthId,message}});
+  if(error)throw Error(await birthdayFunctionError(error));
+  if(!result?.ok)throw Error(result?.error||'Could not send the birthday wish.');
+  notice('Birthday wish sent for '+(result.name||'the crew member')+'.');
+  form.reset();
+  await loadBirthdayWishes(true);
+ }catch(error){notice(error.message||'Could not send the birthday wish.');}
+ finally{if(button?.isConnected){button.disabled=false;button.textContent='Send birthday wish';}}
+});
 document.addEventListener('submit',async e=>{
  let f=e.target;
  if(f.id==='kcBirthdayWishForm'){
