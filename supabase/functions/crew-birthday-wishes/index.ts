@@ -108,6 +108,7 @@ Deno.serve(async req => {
     const body = await req.json().catch(() => ({}));
     const action = String(body.action || "");
     let actorId: string | null = null;
+    let publisher = admin;
     const cronSecret = req.headers.get("x-kc-cron-secret") || "";
     const isCron = cronSecret.length >= 32;
     if (isCron) {
@@ -116,6 +117,9 @@ Deno.serve(async req => {
       if (action !== "automatic") return json({ error: "Invalid scheduled action." }, 400);
     } else {
       const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+      const incomingApiKey = req.headers.get("apikey") || "";
+      if (!incomingApiKey) return json({ error: "App API key is missing. Refresh the app and sign in again." }, 401);
+      publisher = createClient(supabaseUrl, incomingApiKey, { global: { headers: { Authorization: "Bearer " + token } } });
       if (!token) return json({ error: "Sign in as an Admin or Super Admin." }, 401);
       const { data: authData, error: authError } = await admin.auth.getUser(token);
       if (authError || !authData.user) return json({ error: "Your session is invalid. Sign in again." }, 401);
@@ -163,13 +167,16 @@ Deno.serve(async req => {
       const title = "Happy Birthday, " + name + "!";
       const defaultBody = "The Kinetic Crew wishes " + name + " a wonderful birthday. Have an amazing year ahead!";
       const wishBody = String(message || defaultBody).replace(/[<>]/g, "").trim().slice(0, 600) || defaultBody;
-      const { data: announcement, error: announcementError } = await admin.from("crew_announcements")
-        .insert({ title, body: wishBody, audience: "all", author_id: "Kinetic Crew" })
-        .select("id").single();
-      if (announcementError) {
+      const { data: announcementId, error: announcementError } = await publisher.rpc("crew_publish_birthday_announcement", {
+        p_title: title,
+        p_body: wishBody,
+        p_cron_secret: kind === "automatic" ? cronSecret : null,
+      });
+      if (announcementError || !announcementId) {
         await admin.from("crew_birthday_wishes").delete().eq("id", claim.id);
-        throw announcementError;
+        throw announcementError || new Error("Birthday announcement could not be published.");
       }
+      const announcement = { id: announcementId };
       await admin.from("crew_birthday_wishes").update({ announcement_id: announcement.id }).eq("id", claim.id);
       const pushRows = (members || []).map((recipient: any) => ({
         recipient_auth_id: recipient.auth_id,
