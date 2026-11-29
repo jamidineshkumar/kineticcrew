@@ -191,11 +191,25 @@ Deno.serve(async req => {
     };
 
     if (action === "automatic") {
+      // Remove birthday posts from Home after their 24-hour display window.
+      // The birthday_wishes row remains as the annual audit/history record.
+      const expiryCutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const { data: expiredWishes, error: expiryQueryError } = await admin.from("crew_birthday_wishes")
+        .select("announcement_id")
+        .not("announcement_id", "is", null)
+        .lt("created_at", expiryCutoff)
+        .limit(200);
+      if (expiryQueryError) throw expiryQueryError;
+      const expiredIds = [...new Set((expiredWishes || []).map((item: any) => item.announcement_id).filter(Boolean))];
+      if (expiredIds.length) {
+        const { error: expiryDeleteError } = await admin.from("crew_announcements").delete().in("id", expiredIds);
+        if (expiryDeleteError) throw expiryDeleteError;
+      }
       const results = [];
       for (const member of todaysBirthdays) {
         results.push({ name: cleanName(member.name), ...(await createWish(member, "automatic")) });
       }
-      return json({ ok: true, date: today, detected: todaysBirthdays.length, results });
+      return json({ ok: true, date: today, detected: todaysBirthdays.length, expiredAnnouncements: expiredIds.length, results });
     }
 
     const memberAuthId = String(body.memberAuthId || "");
