@@ -2773,25 +2773,6 @@ document.addEventListener('dragover',e=>{if(e.target.closest('#kcAlertImageDrop'
 document.addEventListener('dragleave',e=>{if(e.target.closest('#kcAlertImageDrop'))e.target.closest('#kcAlertImageDrop').classList.remove('is-dragging');});
 document.addEventListener('drop',e=>{const zone=e.target.closest('#kcAlertImageDrop');if(!zone)return;e.preventDefault();zone.classList.remove('is-dragging');const file=[...(e.dataTransfer?.files||[])].find(f=>f.type.startsWith('image/'));if(file)uploadCustomAlertImage(file);});
 document.addEventListener('submit',async e=>{
- const form=e.target.closest('#kcBirthdayWishForm');
- if(!form)return;
- e.preventDefault();
- if(!admin()){notice('Admin access required.');return;}
- const data=new FormData(form),memberAuthId=String(data.get('memberAuthId')||''),message=String(data.get('message')||'').trim();
- if(!memberAuthId){notice('Select a crew member.');return;}
- const button=form.querySelector('[type="submit"]');
- if(button){button.disabled=true;button.textContent='Sending…';}
- try{
-  const {data:result,error}=await client.functions.invoke('crew-birthday-wishes',{body:{action:'manual',memberAuthId,message}});
-  if(error)throw Error(await birthdayFunctionError(error));
-  if(!result?.ok)throw Error(result?.error||'Could not send the birthday wish.');
-  notice('Birthday wish sent for '+(result.name||'the crew member')+'.');
-  form.reset();
-  await loadBirthdayWishes(true);
- }catch(error){notice(error.message||'Could not send the birthday wish.');}
- finally{if(button?.isConnected){button.disabled=false;button.textContent='Send birthday wish';}}
-});
-document.addEventListener('submit',async e=>{
  let f=e.target;
  if(f.id==='kcBirthdayWishForm'){
   e.preventDefault();
@@ -2800,7 +2781,7 @@ document.addEventListener('submit',async e=>{
   button.disabled=true;button.textContent='Sending birthday wish…';
   try{
    const {data,error}=await client.functions.invoke('crew-birthday-wishes',{body:{action:'manual',memberAuthId:String(d.get('memberAuthId')||''),message:String(d.get('message')||'').trim()}});
-   if(error)throw error;
+   if(error)throw Error(await birthdayFunctionError(error));
    if(!data?.ok)throw Error(data?.error||'Could not send birthday wish.');
    notice('Birthday wish sent for '+data.name+'.');
    f.reset();await loadBirthdayWishes(true);
