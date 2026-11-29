@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -27,6 +28,74 @@ const dateParts = (date = new Date()) => {
   return { year: Number(value("year")), month: value("month"), day: value("day") };
 };
 const cleanName = (value: unknown) => String(value || "Crew member").replace(/[<>]/g, "").trim().slice(0, 100) || "Crew member";
+
+
+const escapeHtml = (value: unknown) => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[c]!));
+
+async function deliverBirthdayEmail(admin: any, member: any, today: { year: number }, name: string, wishBody: string) {
+  const email = String(member.email || "").trim().toLowerCase();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return { sent: false, reason: "no_email" };
+  const smtpPass = Deno.env.get("SMTP_PASS") || "";
+  if (!smtpPass) {
+    console.error("Birthday email skipped: SMTP_PASS is not configured.");
+    return { sent: false, reason: "smtp_not_configured" };
+  }
+  const smtpUser = Deno.env.get("SMTP_USER") || "kineticcreww@gmail.com";
+  const emailKey = "birthday_" + today.year + "_" + String(member.auth_id);
+  const staleBefore = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+  await admin.from("crew_email_delivery_log").delete()
+    .eq("idempotency_key", emailKey).eq("recipient_email", email).eq("status", "sending").lt("created_at", staleBefore);
+  const { data: claim, error: claimError } = await admin.from("crew_email_delivery_log")
+    .insert({ idempotency_key: emailKey, recipient_email: email, status: "sending" })
+    .select("recipient_email").maybeSingle();
+  if (claimError?.code === "23505") {
+    const { data: existing } = await admin.from("crew_email_delivery_log")
+      .select("status").eq("idempotency_key", emailKey).eq("recipient_email", email).maybeSingle();
+    return existing?.status === "sent"
+      ? { sent: true, skipped: true, reason: "already_sent" }
+      : { sent: false, skipped: true, reason: "already_processing" };
+  }
+  if (claimError) throw claimError;
+  if (!claim) return { sent: false, skipped: true, reason: "claim_unavailable" };
+
+  const safeName = escapeHtml(name);
+  const safeBody = escapeHtml(wishBody).replace(/\r?\n/g, "<br>");
+  const html = '<!doctype html><html><body style="margin:0;background:#101116;color:#f5f3f6;font-family:Arial,sans-serif;padding:28px 14px">' +
+    '<div style="max-width:560px;margin:auto"><div style="font-size:22px;font-weight:800;letter-spacing:1px;color:#ff9a62;margin:0 0 18px">KINETIC CREW</div>' +
+    '<div style="background:#1b1c23;border:1px solid #373740;border-radius:18px;padding:28px 24px">' +
+    '<div style="font-size:13px;letter-spacing:2px;color:#ffad83;text-transform:uppercase;margin-bottom:12px">A special day for you</div>' +
+    '<h1 style="font-size:28px;line-height:1.2;margin:0 0 16px;color:#fff">Happy Birthday, ' + safeName + '!</h1>' +
+    '<p style="font-size:15px;line-height:1.7;color:#e5e1e8;margin:0">' + safeBody + '</p>' +
+    '<p style="font-size:14px;line-height:1.6;color:#aaa7b0;margin:24px 0 0">With warm wishes,<br><strong style="color:#f5f3f6">Kinetic Crew</strong></p>' +
+    '</div><p style="font-size:11px;color:#85828e;margin:16px 0 0">An official birthday greeting from Kinetic Crew.</p></div></body></html>';
+  const mailer = nodemailer.createTransport({
+    host: "smtp.gmail.com", port: 465, secure: true,
+    auth: { user: smtpUser, pass: smtpPass },
+  });
+  try {
+    await mailer.sendMail({
+      from: '"KINETIC CREW" <' + smtpUser + '>',
+      to: email,
+      subject: "Happy Birthday, " + name + "! | Kinetic Crew",
+      text: "Happy Birthday, " + name + "!\n\n" + wishBody + "\n\nWith warm wishes, Kinetic Crew.",
+      html,
+    });
+    const { error: sentLogError } = await admin.from("crew_email_delivery_log")
+      .update({ status: "sent", sent_at: new Date().toISOString() })
+      .eq("idempotency_key", emailKey).eq("recipient_email", email);
+    if (sentLogError) throw sentLogError;
+    return { sent: true };
+  } catch (error) {
+    await admin.from("crew_email_delivery_log").delete()
+      .eq("idempotency_key", emailKey).eq("recipient_email", email);
+    console.error("Birthday email delivery failed:", email, error instanceof Error ? error.message : String(error));
+    return { sent: false, reason: "delivery_failed" };
+  } finally {
+    mailer.close();
+  }
+}
 
 Deno.serve(async req => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -61,7 +130,7 @@ Deno.serve(async req => {
     }
 
     const { data: members, error: membersError } = await admin.from("crew_profiles")
-      .select("auth_id,name,date_of_birth,role,approval_status")
+      .select("auth_id,name,email,date_of_birth,role,approval_status")
       .eq("approval_status", "approved")
       .neq("role", "audition_participant")
       .order("name", { ascending: true });
@@ -83,7 +152,12 @@ Deno.serve(async req => {
       const { data: claim, error: claimError } = await admin.from("crew_birthday_wishes")
         .insert({ member_auth_id: memberId, birthday_year: today.year, wish_kind: kind, sent_by: sentBy })
         .select("id").maybeSingle();
-      if (claimError?.code === "23505") return { skipped: true, reason: "already_sent" };
+      if (claimError?.code === "23505") {
+        const name = cleanName(member.name);
+        const defaultBody = "The Kinetic Crew wishes " + name + " a wonderful birthday. Have an amazing year ahead!";
+        const retryEmail = await deliverBirthdayEmail(admin, member, today, name, defaultBody);
+        return { skipped: true, reason: "already_sent", email: retryEmail };
+      }
       if (claimError) throw claimError;
       const name = cleanName(member.name);
       const title = "Happy Birthday, " + name + "!";
@@ -112,7 +186,8 @@ Deno.serve(async req => {
       const { error: pushError } = await admin.from("crew_scheduled_pushes")
         .upsert(pushRows, { onConflict: "recipient_auth_id,source_type,source_id,notification_key", ignoreDuplicates: true });
       if (pushError) console.error("Birthday wish saved but push queue failed:", pushError.message);
-      return { skipped: false, announcementId: announcement.id, pushQueued: pushError ? 0 : pushRows.length };
+      const email = await deliverBirthdayEmail(admin, member, today, name, wishBody);
+      return { skipped: false, announcementId: announcement.id, pushQueued: pushError ? 0 : pushRows.length, email };
     };
 
     if (action === "automatic") {
