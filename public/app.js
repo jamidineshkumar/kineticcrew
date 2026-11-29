@@ -2045,7 +2045,7 @@ function brandSettingsPage(){
  '<input id="brandLogoZoom" type="range" min="50" max="300" step="1" value="100" disabled>'+
  '<div class="kc-brand-editor-actions"><button type="button" id="brandLogoRotate" disabled>↻ Rotate 90°</button><button type="button" id="brandLogoCenter" disabled>Center image</button></div>'+
  '</div>'+
- '<small class="kc-brand-file-help">PNG, JPG or WebP · maximum 5 MB · transparent areas are preserved. The final icon is exported at 512 × 512.</small><div class="kc-brand-targets"><div class="kc-brand-targets-head"><b>WHERE SHOULD THIS LOGO UPDATE?</b><span>Select destinations</span></div><label class="kc-brand-select-all"><input type="checkbox" data-brand-select-all '+(allBrandTargets?'checked':'')+'><span><b>Select all destinations</b><small>Update every brand location with this image</small></span></label><label><input type="checkbox" data-brand-target="app" '+(brandTargets.app?'checked':'')+'><span><b>App interface</b><small>Headers, menus, profile and in-app logo placements</small></span></label><label><input type="checkbox" data-brand-target="browser" '+(brandTargets.browser?'checked':'')+'><span><b>Browser icon</b><small>Favicon and browser tab branding</small></span></label><label><input type="checkbox" data-brand-target="pwa" '+(brandTargets.pwa?'checked':'')+'><span><b>Installed app icon</b><small>Android / iOS home-screen and PWA icon</small></span></label><label><input type="checkbox" data-brand-target="signin" '+(brandTargets.signin?'checked':'')+'><span><b>Sign-in & welcome screens</b><small>Login, signup and entry branding</small></span></label>'+
+ '<small class="kc-brand-file-help">PNG, JPG or WebP · maximum 5 MB · transparent areas are preserved. The final icon is exported at 512 × 512.</small><div class="kc-brand-targets"><div class="kc-brand-targets-head"><b>WHERE SHOULD THIS LOGO UPDATE?</b><span>Select destinations</span></div><label class="kc-brand-select-all"><input type="checkbox" id="brandPublishEverywhere" checked><span><b>Use this logo everywhere</b><small>One image selection updates all official logo locations</small></span></label><label><input type="checkbox" data-brand-target="app" '+(brandTargets.app?'checked':'')+'><span><b>App interface</b><small>Headers, menus, profile and in-app logo placements</small></span></label><label><input type="checkbox" data-brand-target="browser" '+(brandTargets.browser?'checked':'')+'><span><b>Browser icon</b><small>Favicon and browser tab branding</small></span></label><label><input type="checkbox" data-brand-target="pwa" '+(brandTargets.pwa?'checked':'')+'><span><b>Installed app icon</b><small>Android / iOS home-screen and PWA icon</small></span></label><label><input type="checkbox" data-brand-target="signin" '+(brandTargets.signin?'checked':'')+'><span><b>Sign-in & welcome screens</b><small>Login, signup and entry branding</small></span></label>'+
  '<label><input type="checkbox" data-brand-target="email" '+(brandTargets.email?'checked':'')+'><span><b>Authentication emails</b><small>Verification and one-time login email header</small></span></label><label><input type="checkbox" data-brand-target="notifications" '+(brandTargets.notifications?'checked':'')+'><span><b>Notifications</b><small>Push notification icon and notification branding</small></span></label><label><input type="checkbox" data-brand-target="share_cards" '+(brandTargets.share_cards?'checked':'')+'><span><b>Promotional share cards</b><small>Use this logo in campaign promotion cards</small></span></label><label><input type="checkbox" data-brand-target="external_forms" checked disabled><span><b>Public advertiser form</b><small>Always sync the official logo to Advertise with Kinetic Crew</small></span></label></div>'+
  '<button type="button" class="primary" id="uploadBrandLogo" disabled>Publish logo everywhere →</button>'+
  (brandAssets.external_forms?'<div class="kc-brand-external-url"><label for="externalFormsLogoUrl">External forms logo URL</label><div><input id="externalFormsLogoUrl" type="url" readonly value="'+esc(brandAssets.external_forms)+'"><button type="button" data-copy-external-brand-url>Copy URL</button></div><small>This URL is automatically used by the public advertiser request form whenever the official logo is published.</small></div>':'')+'<p class="kc-brand-security-note">Your Super Admin account can publish the official logo. PNG, JPG or WebP images up to 5 MB are supported.</p>'+
@@ -2611,10 +2611,11 @@ document.addEventListener('click',async event=>{
    }
   }
   button.textContent='Saving selected destinations…';
-  const targetSaved=await rpc('crew_set_app_setting',{p_key:'brand_logo_targets',p_value:targets});
-  if(targetSaved.error)throw targetSaved.error;
+  // Save the new asset map first; publish destination switches last to avoid activating a partial update.
   const assetSaved=await rpc('crew_set_app_setting',{p_key:'brand_logo_assets',p_value:assets});
   if(assetSaved.error)throw assetSaved.error;
+  const targetSaved=await rpc('crew_set_app_setting',{p_key:'brand_logo_targets',p_value:targets});
+  if(targetSaved.error)throw targetSaved.error;
   S.appSettings={...(S.appSettings||{}),brand_logo_assets:assets,brand_logo_targets:targets};
   window.kcApplyBrandLogo?.(assets,targets,S.appSettings?.brand_logo_url||'');
   const previewUrl=assets[selected[0]];
@@ -2625,12 +2626,12 @@ document.addEventListener('click',async event=>{
  }catch(error){kcBrandEditor.status=error.message||'Logo upload failed. Your current logo is unchanged.';const status=$('#brandLogoEditorStatus');if(status)status.textContent=kcBrandEditor.status;notice(kcBrandEditor.status);button.disabled=!kcBrandEditor.image;button.textContent=oldLabel;}
 });
 document.addEventListener('change',async e=>{
- if(e.target.matches('[data-brand-select-all]')){
+ if(e.target.id==='brandPublishEverywhere'){
   document.querySelectorAll('[data-brand-target]').forEach(input=>{input.checked=e.target.checked;});
  }
  if(e.target.matches('[data-brand-target]')){
   const boxes=[...document.querySelectorAll('[data-brand-target]')];
-  const all=document.querySelector('[data-brand-select-all]');
+  const all=document.querySelector('#brandPublishEverywhere');
   if(all)all.checked=boxes.length>0&&boxes.every(input=>input.checked);
  }
  if(e.target.id==='settingsSound'){saveNotificationPrefs({sound:e.target.checked});if(e.target.checked)playNoticeSound();notice(e.target.checked?'In-app sounds enabled.':'In-app sounds muted.');}
