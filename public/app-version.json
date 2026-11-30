@@ -1,5 +1,8 @@
 {
-  "version": "1.7.08",
+  "version": "1.7.09",
   "updated_at": "2026-11-30T11:45:00+05:30",
-  "release_notes": "Added Crew Runner with member profile characters and a shared live leaderboard."
+  "release_notes": "Added Crew Runner with member profile characters and a shared live leaderboard.",
+  "releaseNotes": [
+    "Moved Crew Runner into Kinetic Gram with the shared crew leaderboard."
+  ]
 }
