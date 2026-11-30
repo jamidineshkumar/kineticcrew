@@ -114,10 +114,10 @@ Deno.serve(async(req:Request)=>{
    const own=roster.find((r:any)=>r.member_id===user.id);
    if(role==="member"&&!own)return json({error:"You must be registered for this event to request your attendance statement."},403);
    scope=role==="member"?"personal":"complete";if(scope==="personal")roster=[own];event=oneEvent;
-
+  }else{
    const requestedScope=String(body.scope||"personal");
    if(requestedScope==="complete" && role!=="member"){
-    ,error:eventError},{data:registrations,error:regError},{data:attendanceRows,error:attError},{data:finalizedRows,error:finalError}]=await Promise.all([
+       const [{data:events,error:eventError},{data:registrations,error:regError},{data:attendanceRows,error:attError},{data:finalizedRows,error:finalError}]=await Promise.all([
         db.from("crew_events").select("id,title,description,location,starts_at").order("starts_at",{ascending:true}),
         db.from("crew_registrations").select("event_id,member_id,registered_at,crew_profiles!inner(auth_id,name,email)"),
         db.from("crew_attendance").select("event_id,member_id,status,marked_at"),
@@ -156,7 +156,6 @@ Deno.serve(async(req:Request)=>{
      const when=ev.starts_at||r.registered_at||null;
      const eventMs=when?new Date(when).getTime():NaN;
      if(!Number.isFinite(eventMs)||eventMs>todayMs||(joinedAt&&eventMs<new Date(joinedAt).getTime()))return null;
-     // Exclude internal test fixtures from member-facing attendance statements.
      if(/\\btest\\b/i.test(String(ev.title||"")))return null;
      const a:any=attendanceMap.get(String(r.event_id));
      return {member_id:user.id,event_id:String(r.event_id),event_title:String(ev.title||"Crew event"),event_date:when,status:String(a?.status||(finalizedSet.has(String(r.event_id))?"absent":"pending")),marked_at:a?.marked_at||null};
