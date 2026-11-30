@@ -1,0 +1,84 @@
+/* Kinetic Crew operations additions. Existing page layouts and component structure remain unchanged. */
+
+/* More-page / hamburger destination banner: style the exact markup emitted by kc-more-event-ads.js. */
+.kc-more-intro.kc-more-event-ads-host{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+.kc-more-event-ads-host .kc-more-ads-banner{position:relative!important;display:block!important;width:100%!important;height:clamp(198px,30vw,238px)!important;min-height:198px!important;max-height:238px!important;margin:0!important;overflow:hidden!important;border-radius:22px!important;isolation:isolate!important}
+.kc-more-event-ads-host .kc-more-ads-track{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
+.kc-more-event-ads-host .kc-more-ads-slide{position:absolute!important;inset:0!important;display:flex!important;align-items:stretch!important;width:100%!important;height:100%!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .55s ease,visibility .55s ease!important}
+.kc-more-event-ads-host .kc-more-ads-slide.is-active{opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:2!important}
+.kc-more-event-ads-host .kc-more-ads-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.kc-more-event-ads-host .kc-more-ads-shade{position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(90deg,#090909e8 0%,#090909a8 48%,#09090924 100%)!important}
+.kc-more-event-ads-host .kc-brand-ad-scene{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;overflow:hidden!important;background:radial-gradient(ellipse at 18% 25%,#d78b362e,transparent 38%),radial-gradient(ellipse at 82% 78%,#ffb65a22,transparent 42%),linear-gradient(125deg,#100d0b 0%,#24150e 48%,#090909 100%)!important}
+.kc-more-event-ads-host .kc-brand-ad-scene:before{content:"";position:absolute;inset:10% 7%;border:1px solid #ffffff1c;border-radius:18px;pointer-events:none}
+.kc-more-event-ads-host .kc-brand-ad-light{position:absolute!important;width:42%!important;aspect-ratio:1!important;border-radius:50%!important;filter:blur(42px)!important;opacity:.32!important;pointer-events:none!important}
+.kc-more-event-ads-host .kc-brand-ad-light-one{left:-12%!important;top:-48%!important;background:#ff9b43!important}
+.kc-more-event-ads-host .kc-brand-ad-light-two{right:-10%!important;bottom:-58%!important;background:#a74b1d!important}
+.kc-more-event-ads-host .kc-brand-ad-copy{position:relative!important;z-index:3!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;text-align:center!important;padding:18px!important}
+.kc-more-event-ads-host .kc-brand-ad-title{display:flex!important;align-items:baseline!important;gap:10px!important;margin:0!important;color:#fff!important;font-size:clamp(38px,8vw,66px)!important;line-height:.95!important;letter-spacing:.12em!important;font-weight:900!important;text-shadow:0 8px 30px #0009!important}
+.kc-more-event-ads-host .kc-brand-ad-title span{color:#fff!important}
+.kc-more-event-ads-host .kc-brand-ad-title em{color:#e5a05d!important;font-style:normal!important}
+.kc-more-event-ads-host .kc-brand-ad-tagline{display:block!important;color:#f5d7b9!important;font-size:clamp(9px,1.7vw,12px)!important;letter-spacing:.34em!important;font-weight:700!important}
+.kc-more-event-ads-host .kc-more-ads-dots{position:absolute!important;z-index:5!important;bottom:12px!important;left:0!important;right:0!important;display:flex!important;justify-content:center!important;gap:6px!important}
+.kc-more-event-ads-host .kc-more-ads-dots button{width:6px!important;height:6px!important;min-width:6px!important;padding:0!important;border:0!important;border-radius:99px!important;background:#ffffff66!important}
+.kc-more-event-ads-host .kc-more-ads-dots button.is-active{width:20px!important;background:#f2b36e!important}
+#menuToggle{pointer-events:auto!important;z-index:1600!important}
+
+@media(max-width:680px){
+ .kc-more-intro.kc-more-event-ads-host{width:100%!important}
+ .kc-more-event-ads-host .kc-more-ads-banner{height:205px!important;min-height:205px!important;max-height:205px!important;border-radius:18px!important}
+ .kc-more-event-ads-host .kc-brand-ad-title{font-size:clamp(34px,10vw,48px)!important;letter-spacing:.08em!important}
+ .kc-more-event-ads-host .kc-brand-ad-tagline{font-size:9px!important;letter-spacing:.23em!important}
+}
+
+/* Emergency communication stays inside the existing Crew Updates / announcements UI. */
+.kc-emergency-options{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kc-emergency-toggle{padding:11px 12px;border:1px solid var(--line,#ffffff20);border-radius:14px;background:var(--surface-soft,#ffffff08)}
+.kc-emergency-toggle>span{display:flex;align-items:center;gap:8px;font-weight:700}
+.kc-emergency-toggle input{accent-color:#e35a4f}
+.kc-emergency-toggle small{display:block;margin-top:5px;color:var(--muted,#999);font-size:11px;line-height:1.45}
+.kc-emergency-announcement{border:1px solid #d85b4d88!important;background:linear-gradient(135deg,#4a17131f,#d85b4d0c)!important}
+.kc-emergency-announcement .announceicon{background:#a92e2730!important;color:#ff9a8f!important}
+.kc-emergency-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px;color:#e99b91;font-size:10px;font-weight:700;letter-spacing:.1em}
+.kc-emergency-badge{display:inline-flex;align-items:center;padding:5px 8px;border-radius:7px;background:#9f302a;color:#fff;letter-spacing:.12em}
+.kc-emergency-ack{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:9px 13px;border:1px solid #d96a5c;border-radius:10px;background:#8f3028;color:#fff;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.kc-emergency-ack-done{display:inline-flex;margin-top:12px;padding:8px 12px;border:1px solid #4c9b7355;border-radius:10px;color:#82d2a1;font-size:12px;font-weight:700}
+.kc-emergency-count{display:block;margin-top:7px;color:var(--muted,#999);font-size:10px}
+
+/* New-member checklist is inserted into the existing home page only for accounts created after rollout. */
+.kc-onboarding-card{position:relative;z-index:2;max-width:900px;margin:12px auto 18px;padding:16px 18px;border:1px solid var(--line,#ffffff20);border-radius:18px;background:var(--surface,#171717)}
+.kc-onboarding-head{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.kc-onboarding-head>b{font-size:16px}
+.kc-onboarding-head>small,.kc-onboarding-step small,.kc-onboarding-check small{color:var(--muted,#999);font-size:11px;line-height:1.45}
+.kc-onboarding-step{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line,#ffffff16)}
+.kc-onboarding-step>div{display:flex;flex:1;flex-direction:column;gap:3px}
+.kc-onboarding-state{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff12;color:var(--text,#fff);font-size:11px;font-weight:800}
+.kc-onboarding-check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line,#ffffff16);cursor:pointer}
+.kc-onboarding-check input{margin-top:3px;accent-color:#d89b5c}
+.kc-onboarding-check span{display:flex;flex-direction:column;gap:3px}
+
+/* Wardrobe inventory controls extend the existing item cards and upload form. */
+.kc-wardrobe-stockline{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:10px 0;padding:9px 10px;border-radius:10px;background:#ffffff0a;font-size:11px}
+.kc-wardrobe-stockline span{color:var(--muted,#aaa)}
+.kc-wardrobe-inventory{margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#ffffff18)}
+.kc-wardrobe-move-form,.kc-wardrobe-stock-form{display:grid;grid-template-columns:1fr 90px;gap:8px;margin-top:9px}
+.kc-wardrobe-move-form label,.kc-wardrobe-stock-form label{display:flex;flex-direction:column;gap:4px;color:var(--muted,#aaa);font-size:10px}
+.kc-wardrobe-move-form label:first-child,.kc-wardrobe-move-form label:nth-child(3){grid-column:1/-1}
+.kc-wardrobe-move-form input,.kc-wardrobe-stock-form input{width:100%;min-width:0;padding:8px;border:1px solid var(--line,#ffffff24);border-radius:9px;background:var(--surface-soft,#ffffff08);color:var(--text,#fff);font:inherit;font-size:11px}
+.kc-wardrobe-actions{grid-column:1/-1;display:flex;gap:8px}
+.kc-wardrobe-actions button,.kc-wardrobe-stock-form button{min-height:34px;padding:7px 10px;font-size:11px}
+.kc-wardrobe-history-list{display:grid;gap:6px;margin-top:8px}
+.kc-wardrobe-history-row{display:flex;flex-direction:column;gap:3px;padding:8px 9px;border-radius:9px;background:#ffffff08;font-size:10px}
+.kc-wardrobe-history-row span,.kc-wardrobe-history-row small{color:var(--muted,#999)}
+
+/* Super Admin backup controls use the existing settings-card system. */
+.kc-backup-tools{grid-column:1/-1}
+.kc-backup-tools>label{display:flex;flex-direction:column;gap:6px;margin:10px 0;color:var(--muted,#aaa);font-size:11px}
+.kc-backup-tools input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--line,#ffffff25);border-radius:10px;background:var(--surface-soft,#ffffff08);color:var(--text,#fff);font:inherit}
+.kc-backup-actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.kc-backup-file-label{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--line,#ffffff30);border-radius:10px;cursor:pointer;font-size:12px}
+.kc-backup-file-label input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.kc-backup-note{display:block;color:var(--muted,#999);font-size:10px;line-height:1.55}
+.kc-backup-history{display:grid;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#ffffff18)}
+.kc-backup-history-row{display:flex;justify-content:space-between;gap:10px;color:var(--text,#ddd);font-size:10px}
+.kc-backup-history-row small{color:var(--muted,#999)}
+@media(max-width:680px){.kc-emergency-options{grid-template-columns:1fr}.kc-onboarding-card{margin:10px 0 14px;padding:14px}.kc-wardrobe-move-form{grid-template-columns:1fr 78px}.kc-backup-actions{flex-direction:column;align-items:stretch}}
