@@ -1,8 +1,12 @@
 {
-  "version": "1.7.09",
-  "updated_at": "2026-11-30T11:45:00+05:30",
-  "release_notes": "Added Crew Runner with member profile characters and a shared live leaderboard.",
+  "version": "1.7.10",
+  "updated_at": "2026-11-30T18:00:00+05:30",
+  "release_notes": "Added emergency crew alerts with acknowledgements, wardrobe stock tracking, new-member onboarding and encrypted application-data backup. Fixed the More-page brand banner and service-worker caching.",
   "releaseNotes": [
-    "Moved Crew Runner into Kinetic Gram with the shared crew leaderboard."
+    "Emergency announcements now support critical priority and member acknowledgements.",
+    "Kinetic Wardrobe now tracks stock, issues, returns and inventory history.",
+    "New members receive a short onboarding checklist.",
+    "Super Admin can export and restore encrypted application-data backups.",
+    "Fixed the More-page banner and repaired PWA service-worker asset caching."
   ]
 }
