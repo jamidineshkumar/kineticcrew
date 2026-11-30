@@ -47,6 +47,7 @@ Run these SQL migrations in order in the new project's SQL Editor:
 23. `supabase/migrations/202611100017_attendance_roster_ids_and_finalize_audit.sql`
 24. `supabase/migrations/20261114131555_poll_respondent_details.sql`
 25. `supabase/migrations/20261124180000_attendance_roster_registration_number.sql`
+26. `supabase/migrations/20261130120554_crew_operations_extensions_20261130.sql`
 
 The migrations must be applied in the listed order. They create the crew tables and permission-checked APIs, add unique usernames and profile editing, implement QR/OTP attendance and event finalization, seed the initial operator role, add the feature suite (rehearsals, leave, expenses, memories, auditions, polls, chat and achievements), and add push-subscription storage. All application tables are prefixed `crew_`.
 
@@ -108,6 +109,10 @@ The Super Admin can then promote the intended Admin account from Crew Directory.
 - Credits and app information page
 - Attendance status controls (present, absent, not attending), finalization lock, audit history and Super Admin reopening
 - Dark neon UI, responsive mobile layout, and installable PWA shell
+- New-member onboarding checklist for accounts created after the operations rollout
+- Wardrobe stock quantities, member issue/return tracking and inventory history using the existing Wardrobe module
+- Emergency announcements with critical priority and member acknowledgement using the existing announcements and push pipeline
+- Super Admin encrypted application-data export and missing-record recovery
 
 ## Remaining integrations
 
@@ -115,6 +120,8 @@ The Super Admin can then promote the intended Admin account from Crew Directory.
 - SMS OTP/alerts require an SMS provider and verified sender configuration.
 - A native Android APK/AAB has not been built; the current mobile delivery is an installable PWA.
 - Event editing/deletion and additional management workflows remain future implementation work.
+- The in-app encrypted backup covers selected application records only; it excludes Auth credentials, private chat messages, push tokens, PIN/security hashes and Storage file bytes. It is not a full PostgreSQL or media backup.
+- Full database and Storage recovery still requires a separate off-project Supabase backup process.
 
 ## Security notes
 
