@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080914">
+<title>CREW RUNNER · KINETIC CREW</title>
+<link rel="stylesheet" href="/crew-runner.css?v=20261130-1">
+</head>
+<body>
+<main class="runner-shell">
+  <header class="runner-top">
+    <a class="runner-back" href="/?view=fun-zone-games">← Back to Mini Games</a>
+    <div class="runner-brand">KINETIC <b>CREW</b></div>
+  </header>
+  <section class="runner-hero">
+    <div><span class="runner-kicker">KINETIC CREW ORIGINAL</span><h1>CREW <em>RUNNER</em></h1><p>Jump in. Collect coins. Beat the crew.</p></div>
+    <div class="runner-user"><img id="userAvatar" alt="" hidden><span id="userInitials">KC</span><div><b id="userName">Loading member…</b><small>CREW PLAYER</small></div></div>
+  </section>
+  <section class="runner-stage-card">
+    <div class="runner-stage-head"><span>WORLD 01 · REHEARSAL RUN</span><span class="runner-live"><i></i> CREW LEADERBOARD LIVE</span></div>
+    <div class="runner-canvas-wrap">
+      <canvas id="gameCanvas" width="960" height="420" aria-label="Crew Runner platform game. Tap or press space to jump."></canvas>
+      <div id="gameOverlay" class="runner-overlay">
+        <div class="runner-overlay-card"><span class="runner-kicker">READY, CREW?</span><h2 id="overlayTitle">Your next high score starts here.</h2><p id="overlayText">Jump over the obstacles and collect KC coins. Tap the game or press Space to jump.</p><button id="startGame" class="runner-primary">START RUN</button></div>
+      </div>
+    </div>
+    <div class="runner-hud"><div><small>DISTANCE</small><b id="distanceValue">0 m</b></div><div><small>KC COINS</small><b id="coinValue">0</b></div><div><small>RUN SCORE</small><b id="scoreValue">0</b></div><button id="jumpButton" class="runner-jump" type="button">JUMP ↑</button></div>
+  </section>
+  <section class="runner-lower">
+    <article class="runner-panel">
+      <div class="runner-panel-head"><div><span class="runner-kicker">YOUR PLAYER</span><h2>Character</h2></div><button id="changeCharacter" class="runner-ghost">Change</button></div>
+      <div class="runner-character-row"><div class="runner-character-preview" id="characterPreview"><span>KC</span></div><div><b id="characterName">Crew Hero</b><p id="characterDescription">Your KINETIC CREW avatar</p></div></div>
+      <div class="runner-tip">Your profile photo is used only as the in-game character portrait when you choose it. You can switch to a built-in character anytime.</div>
+    </article>
+    <article class="runner-panel leaderboard-panel">
+      <div class="runner-panel-head"><div><span class="runner-kicker">ALL MEMBERS · SHARED SCORES</span><h2>Crew leaderboard</h2></div><button id="refreshBoard" class="runner-ghost">Refresh ↻</button></div>
+      <div id="leaderboardList" class="runner-board"><div class="runner-empty">Loading crew scores…</div></div>
+      <small class="runner-sync" id="syncStatus">Connecting to live scores…</small>
+    </article>
+  </section>
+  <footer>PLAY FAIR · RESPECT THE CREW · KEEP MOVING</footer>
+</main>
+<div id="characterModal" class="runner-modal" hidden>
+  <div class="runner-modal-card" role="dialog" aria-modal="true" aria-labelledby="characterModalTitle">
+    <button id="closeCharacterModal" class="runner-modal-close" aria-label="Close">×</button>
+    <span class="runner-kicker">PICK YOUR PLAYER</span><h2 id="characterModalTitle">Who’s running today?</h2>
+    <div class="runner-choice-grid">
+      <button class="runner-choice" id="useProfileCharacter" type="button"><span class="runner-choice-avatar" id="profileChoiceAvatar">KC</span><b>My profile face</b><small>Use your existing crew profile photo</small></button>
+      <button class="runner-choice" id="useClassicCharacter" type="button"><span class="runner-choice-classic">★</span><b>Classic KC hero</b><small>Play with the built-in character</small></button>
+    </div>
+    <p class="runner-consent">Your profile photo stays in your profile. The game displays it locally as your character portrait; it does not create a face-recognition identity or separate face database.</p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+<script src="/supabase-client.js"></script>
+<script src="/crew-runner.js?v=20261130-1"></script>
+</body>
+</html>
