@@ -1,17 +1,12 @@
 {
-  "redirects": [],
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/about.html"
-    },
-    {
       "source": "/app",
-      "destination": "/index.html"
+      "destination": "/app.html"
     },
     {
       "source": "/app/",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ]
 }
