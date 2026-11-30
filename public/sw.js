@@ -100,7 +100,7 @@ self.addEventListener("fetch",event=>{
     return;
   }
   if(url.pathname===BASE+"app.js"){event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(request,{cache:"no-store"});if(response.ok)cache.put(url.pathname,response.clone()).catch(()=>{});return response;}catch(error){return (await cache.match(url.pathname))||Response.error();}})());return;}
-  const cacheable=ASSETS.includes(url.pathname)||/\\.(?:js|css|svg|webmanifest|json|png|jpe?g|webp|woff2?)$/i.test(url.pathname);
+  const cacheable=ASSETS.includes(url.pathname)||/\.(?:js|css|svg|webmanifest|json|png|jpe?g|webp|woff2?)$/i.test(url.pathname);
   if(request.mode==="navigate"){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
