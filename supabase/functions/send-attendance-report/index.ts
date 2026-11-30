@@ -115,7 +115,7 @@ Deno.serve(async(req:Request)=>{
    if(role==="member"&&!own)return json({error:"You must be registered for this event to request your attendance statement."},403);
    scope=role==="member"?"personal":"complete";if(scope==="personal")roster=[own];event=oneEvent;
   }else{
-   const requestedScope=String(body.scope||"personal");
+   const requestedScope=String(body.scope||(role==="member"?"personal":"complete"));
    if(requestedScope==="complete" && role!=="member"){
        const [{data:events,error:eventError},{data:registrations,error:regError},{data:attendanceRows,error:attError},{data:finalizedRows,error:finalError}]=await Promise.all([
         db.from("crew_events").select("id,title,description,location,starts_at").order("starts_at",{ascending:true}),
