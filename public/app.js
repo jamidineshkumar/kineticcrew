@@ -2025,16 +2025,17 @@ if(S.view==='overview'){
     if(!box.classList.contains('is-started')){
      box.classList.add('is-started');
      box.hidden=false;
-     box.innerHTML='<strong>EVENT STARTED</strong>';
+     const startedLabel=slide.dataset.eventMode==='rehearsals'?'REHEARSAL STARTED':'EVENT STARTED';
+      box.innerHTML='<strong>'+startedLabel+'</strong>';
      const justStarted=true;
      let alreadyShown=false;
-     try{alreadyShown=localStorage.getItem('kc-event-started-'+slide.dataset.eventId)==='1';}catch{}
+     try{alreadyShown=localStorage.getItem('kc-start-celebration-v2-'+slide.dataset.eventId)==='1';}catch{}
      if(justStarted&&!alreadyShown){
-      try{localStorage.setItem('kc-event-started-'+slide.dataset.eventId,'1');}catch{}
+      try{localStorage.setItem('kc-start-celebration-v2-'+slide.dataset.eventId,'1');}catch{}
       const celebration=document.createElement('div');celebration.className='kc-countdown-celebration';celebration.setAttribute('aria-hidden','true');
-      celebration.innerHTML='<strong>EVENT STARTED</strong><div class="kc-countdown-confetti">'+Array.from({length:24},(_,i)=>'<i style="--x:'+((i*37+9)%100)+'%;--i:'+i+';--drift:'+(i%2?24:-24)+'px"></i>').join('')+'</div>';
+      celebration.innerHTML='<div class="kc-countdown-party-mark">🎉</div><strong>'+startedLabel+'</strong><span class="kc-countdown-party-caption">'+(slide.dataset.eventMode==='rehearsals'?'Time to practice. Your rehearsal is starting now!':'The moment is here. Your event is starting now!')+'</span><div class="kc-countdown-confetti">'+Array.from({length:36},(_,i)=>'<i style="--x:'+((i*37+9)%100)+'%;--i:'+i+';--drift:'+(i%2?24:-24)+'px"></i>').join('')+'</div>';
       slide.appendChild(celebration);slide.classList.add('is-celebrating');
-      setTimeout(()=>{slide.classList.remove('is-celebrating');celebration.remove();},3200);
+      setTimeout(()=>{slide.classList.remove('is-celebrating');celebration.remove();},5200);
      }
     }
     return;
