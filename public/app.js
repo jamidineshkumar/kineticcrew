@@ -2216,7 +2216,7 @@ function developerPage(){
  return '<section class="kc-developer-profile" aria-label="Developer profile">'+
  '<div class="kc-developer-cover">'+(photo?'<img class="kc-developer-cover-photo" src="'+esc(photo)+'" alt="Jami Dinesh Kumar" loading="eager" onerror="this.hidden=true">':'<div class="kc-developer-cover-placeholder" aria-hidden="true"></div>')+
  '<button type="button" class="kc-developer-back" data-view="settings" aria-label="Back to settings">‹</button>'+
- (superadmin()?'<label class="kc-developer-photo-edit" for="kcDeveloperPhotoInput">✎ Edit photo</label><input id="kcDeveloperPhotoInput" class="kc-developer-photo-input" type="file" accept="image/jpeg,image/png,image/webp">':'')+
+ (superadmin()?'<button type="button" class="kc-developer-photo-edit" data-kc-developer-photo-pick>✎ Edit photo</button><input id="kcDeveloperPhotoInput" class="kc-developer-photo-input" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose developer photo">':'')+
  '<span class="kc-developer-cover-mark">KINETIC CREW</span></div>'+
  '<div class="kc-developer-profile-body">'+
  '<h1>JAMI DINESH KUMAR</h1><p class="kc-developer-handle">@dinuvox</p><span class="kc-developer-role">FOUNDER · DEVELOPER</span>'+
@@ -3250,13 +3250,15 @@ window.addEventListener('error',event=>{console.error('Kinetic Crew runtime erro
 window.addEventListener('unhandledrejection',event=>{console.error('Kinetic Crew async error:',event.reason);});
 
 
-/* Open the native file picker from a real user gesture on the edit-photo control. */
+/* Open Android/Chrome's native picker directly from the button gesture. */
 document.addEventListener('click',event=>{
- const trigger=event.target.closest('.kc-developer-photo-edit');
+ const trigger=event.target.closest('[data-kc-developer-photo-pick]');
  if(!trigger)return;
- if(!superadmin()){event.preventDefault();notice('Only the Super Admin can edit the developer photo.');return;}
+ if(!superadmin()){notice('Only the Super Admin can edit the developer photo.');return;}
  const input=document.getElementById('kcDeveloperPhotoInput');
- if(input)input.value='';
+ if(!input){notice('Photo picker is unavailable. Refresh Kinetic Crew and try again.');return;}
+ input.value='';
+ input.click();
 });
 
 /* Developer cover photo: upload and persist the full, uncropped image. */
@@ -3267,11 +3269,11 @@ document.addEventListener('change',async event=>{
  if(!file)return;
  if(!superadmin()){notice('Only the Super Admin can edit the developer photo.');input.value='';return;}
  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){notice('Choose a JPG, PNG or WebP image.');input.value='';return;}
- if(file.size>5*1024*1024){notice('Photo must be 8 MB or smaller.');input.value='';return;}
+ if(file.size>5*1024*1024){notice('Photo must be 5 MB or smaller.');input.value='';return;}
  const label=document.querySelector('.kc-developer-photo-edit');
  const oldText=label?.textContent||'✎ Edit photo';
  let uploadedPath='';
- if(label){label.textContent='Uploading…';label.style.pointerEvents='none';}
+ if(label){label.textContent='Uploading…';label.disabled=true;label.style.pointerEvents='none';}
  try{
   const userId=S.user?.auth_id||S.user?.id;
   if(!userId)throw Error('Your crew session expired. Sign in again.');
@@ -3280,7 +3282,7 @@ document.addEventListener('change',async event=>{
   const uploaded=await client.storage.from('crew-avatars').upload(uploadedPath,file,{upsert:false,contentType:file.type,cacheControl:'3600'});
   if(uploaded.error)throw uploaded.error;
   const publicUrl=client.storage.from('crew-avatars').getPublicUrl(uploadedPath).data.publicUrl+'?v='+Date.now();
-  const saved=await rpc('crew_set_app_setting',{p_key:'developer_photo_url',p_value:publicUrl});
+  const saved=await rpc('crew_set_developer_photo',{p_photo_url:publicUrl});
   if(saved.error)throw saved.error;
   S.appSettings={...(S.appSettings||{}),developer_photo_url:publicUrl};
   uploadedPath='';
@@ -3289,7 +3291,7 @@ document.addEventListener('change',async event=>{
  }catch(error){
   if(uploadedPath){try{await client.storage.from('crew-avatars').remove([uploadedPath]);}catch{}}
   notice(error.message||'Could not update the developer photo.');
-  if(label){label.textContent=oldText;label.style.pointerEvents='';}
+  if(label){label.textContent=oldText;label.disabled=false;label.style.pointerEvents='';}
  }finally{input.value='';}
 });
 
