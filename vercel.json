@@ -1,11 +1,5 @@
 {
-  "redirects": [
-    {
-      "source": "/about.html",
-      "destination": "/",
-      "permanent": true
-    }
-  ],
+  "redirects": [],
   "rewrites": [
     {
       "source": "/",
