@@ -1,12 +1,11 @@
 {
-  "version": "1.7.10",
-  "updated_at": "2026-11-30T18:00:00+05:30",
-  "release_notes": "Added emergency crew alerts with acknowledgements, wardrobe stock tracking, new-member onboarding and encrypted application-data backup. Fixed the More-page brand banner and service-worker caching.",
+  "version": "1.7.11",
+  "updated_at": "2026-11-30T18:45:00+05:30",
+  "release_notes": "Added Kinetic Music with member song requests, admin approval, voting, licensed audio uploads, rehearsal playlists and performance setlists. Added home-screen feature shortcuts.",
   "releaseNotes": [
-    "Emergency announcements now support critical priority and member acknowledgements.",
-    "Kinetic Wardrobe now tracks stock, issues, returns and inventory history.",
-    "New members receive a short onboarding checklist.",
-    "Super Admin can export and restore encrypted application-data backups.",
-    "Fixed the More-page banner and repaired PWA service-worker asset caching."
+    "Kinetic Music is a separate feature for song suggestions, voting and approved tracks.",
+    "Admins can upload licensed audio and create rehearsal playlists and performance setlists.",
+    "Home-screen shortcuts now provide quick access to core crew features including Wardrobe.",
+    "Existing app modules and Kinetic Gram remain in place."
   ]
 }
