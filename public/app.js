@@ -1454,7 +1454,8 @@ function home(){
  '<section class="kc-home-reference-section kc-home-latest-section"><div class="kc-home-reference-section-head"><h2>Latest from your crew</h2><button type="button" data-view="notifications">See all <span>→</span></button></div><div class="kc-exact-update-row">'+updates+'</div></section>'+
  
   '<section class="kc-fun-people kc-home-online-crew" aria-label="Crew members online" '+(onlinePeople.length?'':'hidden')+'><div class="kc-fun-section-title"><div><small>LIVE PRESENCE</small><h2>Crew online <span class="kc-online-count">'+onlinePeople.length+'</span></h2></div></div><div class="kc-fun-people-rail">'+onlinePeople.map(p=>'<button type="button" class="kc-fun-person is-online" data-open-profile="'+esc(p.auth_id)+'">'+avatarMarkup(p)+'<i class="kc-online-dot" aria-label="Online"></i><b>'+esc((p.name||'Crew').split(' ')[0])+'</b></button>').join('')+'</div></section>'+
-  '<section class="kc-home-bottom-actions" aria-label="Quick actions"><button type="button" data-view="music"><span>♫</span><b>Kinetic Music</b></button><button type="button" data-view="kc-connect"><span>↗</span><b>Refer a Friend</b></button><button type="button" data-kc-open-wardrobe><span>◇</span><b>Wardrobe</b></button></section>'+\n  '<div class="kc-fun-hub-foot">ONE CREW. MANY WAYS TO HAVE FUN. <span>✦</span></div>'+
+  '<section class="kc-home-bottom-actions" aria-label="Quick actions"><button type="button" data-view="music"><span>♫</span><b>Kinetic Music</b></button><button type="button" data-view="kc-connect"><span>↗</span><b>Refer a Friend</b></button><button type="button" data-kc-open-wardrobe><span>◇</span><b>Wardrobe</b></button></section>'+
+  '<div class="kc-fun-hub-foot">ONE CREW. MANY WAYS TO HAVE FUN. <span>✦</span></div>'+
  '</div>';
 }
 function morePage(){
