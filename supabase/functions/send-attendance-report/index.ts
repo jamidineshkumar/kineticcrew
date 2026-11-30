@@ -20,6 +20,75 @@ async function buildPersonalPdf(person:any, rows:any[], stats:any, attendanceRat
  pdf.setTitle("Personal Attendance Report - "+String(person.name||"Kinetic Crew Member"));
  pdf.setAuthor("KINETIC CREW");
  const regular=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
+ const logo=await pdf.embedJpg(Uint8Array.from(atob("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
+EREAEREAf/9k
+"),ch=>ch.charCodeAt(0)));
  const W=595.28,H=841.89,m=42;
  const c=(v:string)=>hex(v),white=c("#FFFFFF"),ink=c("#24232B"),muted=c("#77747E"),purple=c("#42105F"),magenta=c("#B51C62"),pink=c("#F078A8"),paper=c("#F4F1F5"),soft=c("#E9E3EC");
  const fit=(v:unknown,font:any,size:number,width:number)=>{let t=safePdf(v);while(t.length>3&&font.widthOfTextAtSize(t,size)>width)t=t.slice(0,-4)+"...";return t;};
@@ -29,9 +98,9 @@ async function buildPersonalPdf(person:any, rows:any[], stats:any, attendanceRat
   page.drawRectangle({x:0,y:H-218,width:W,height:218,color:purple});
   for(let i=-8;i<34;i++){const x=i*25;line(page,x,H-5,x+205,H-215,magenta,.65);line(page,x+205,H-5,x,H-215,pink,.45);}
   page.drawRectangle({x:28,y:H-190,width:W-56,height:140,color:ink,borderColor:magenta,borderWidth:1.6});
-  page.drawText("KINETIC CREW",{x:48,y:H-88,size:13,font:bold,color:pink,characterSpacing:2});
-  page.drawText(continued?"PERSONAL ATTENDANCE / CONTINUED":"PERSONAL ATTENDANCE REPORT",{x:48,y:H-125,size:19,font:bold,color:white});
-  page.drawText("OFFICIAL MEMBER STATEMENT",{x:49,y:H-148,size:7.5,font:bold,color:c("#D9C9DD"),characterSpacing:1.2});
+  const logoSize=logo.scaleToFit(112,48);page.drawImage(logo,{x:48,y:H-105,width:logoSize.width,height:logoSize.height});
+  page.drawText(continued?"PERSONAL ATTENDANCE / CONTINUED":"PERSONAL ATTENDANCE REPORT",{x:48,y:H-143,size:18,font:bold,color:white});
+  page.drawText("OFFICIAL MEMBER STATEMENT",{x:49,y:H-164,size:7.5,font:bold,color:c("#D9C9DD"),characterSpacing:1.2});
   page.drawRectangle({x:0,y:0,width:W,height:48,color:ink});
   page.drawText("KINETIC CREW  |  PRIVATE MEMBER RECORD",{x:42,y:20,size:7,font:bold,color:c("#E8DDEB"),characterSpacing:.5});
   page.drawText("Generated "+stampLabel(new Date().toISOString()),{x:W-190,y:20,size:6.5,font:regular,color:c("#C4BBC9")});
