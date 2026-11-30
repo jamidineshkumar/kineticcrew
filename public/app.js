@@ -1642,7 +1642,8 @@ function socialFeedPage(){
   const visible=tab==='posts'?posts.filter(p=>p.post_type!=='reel'):posts;
   body='<section class="kg-feed-section"><div class="kg-section-head"><h2>'+(tab==='posts'?'Posts':'For the crew')+'</h2><span>'+visible.length+' POSTS</span></div><div class="social-feed-list">'+(visible.map(socialPostCard).join('')||empty)+'</div></section>';
  }
- return '<div class="kc-feed-page kg-page">'+header+nav+(tab==='home'?storyRail:'')+body+'</div>';
+ const runnerCard=tab==='home'?'<section class="kc-game-panel kc-runner-launch kg-runner-launch"><div class="kc-game-panel-top"><span>KINETIC GRAM · CREW GAME</span><span class="kc-game-live"><i></i> SHARED LEADERBOARD</span></div><div class="kc-runner-launch-copy"><div><h2>Crew Runner</h2><p>Jump, dodge obstacles and compete with the crew on one shared leaderboard.</p></div><a class="primary" href="/crew-runner.html">PLAY CREW RUNNER ↗</a></div><div class="kc-runner-launch-meta"><span>PROFILE CHARACTER</span><span>LIVE CREW SCORES</span></div></section>':'';
+ return '<div class="kc-feed-page kg-page">'+header+nav+runnerCard+(tab==='home'?storyRail:'')+body+'</div>';
 }
 
 function updatesPage(){return welcome('Crew updates','Announcements, changes, and the latest from your people.',admin()?button('＋ New update','new-update'):'')+'<div class="twoCol"><div class="announcements">'+(S.announcements.map(announcement).join('')||empty('It is quiet in here','Updates will appear here when published.'))+'</div>'+(admin()?updateForm():'')+'</div>';}
