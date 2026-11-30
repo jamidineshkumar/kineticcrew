@@ -32,10 +32,10 @@ module.exports = async function handler(req, res) {
     console.warn('Using the fallback Kinetic Crew PWA icon:', error);
   }
   res.status(200).json({
-    id: '/',
+    id: '/app',
     name: 'Kinetic Crew',
     short_name: 'Kinetic Crew',
-    start_url: '/',
+    start_url: '/app',
     scope: '/',
     display: 'standalone',
     display_override: ['standalone', 'minimal-ui'],
@@ -44,7 +44,7 @@ module.exports = async function handler(req, res) {
     description: 'Kinetic Crew — crew events, updates and attendance',
     icons: [{ src: icon, sizes: '512x512', type: icon.endsWith('.svg') ? 'image/svg+xml' : 'image/png', purpose: 'any maskable' }],
     share_target: {
-      action: '/?share_target=1',
+      action: '/app?share_target=1',
       method: 'GET',
       enctype: 'application/x-www-form-urlencoded',
       params: { title: 'title', text: 'text', url: 'url' }
