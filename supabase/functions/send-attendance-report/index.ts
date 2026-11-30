@@ -92,7 +92,7 @@ Deno.serve(async(req:Request)=>{
   const {data:{user},error:authError}=await userClient.auth.getUser();
   if(authError||!user)return json({error:"Sign in required."},401);
   const db=createClient(url,service);
-  const {data:profile,error:profileError}=await db.from("crew_profiles").select("auth_id,role,name,email").eq("auth_id",user.id).maybeSingle();
+  const {data:profile,error:profileError}=await db.from("crew_profiles").select("auth_id,role,name,email,created_at").eq("auth_id",user.id).maybeSingle();
   if(profileError||!profile)return json({error:"Crew profile not found."},403);
   const role=String(profile.role||"");
   if(!["member","admin","super_admin"].includes(role))return json({error:"Your role cannot request attendance reports."},403);
@@ -102,6 +102,7 @@ Deno.serve(async(req:Request)=>{
   if(!recipientEmail||! /^\S+@\S+\.\S+$/.test(recipientEmail))return json({error:role==="member"?"Your authenticated account does not have a valid email address.":"Enter a valid report email address."},400);
   if(role==="member"&&requestedEmail&&requestedEmail!==ownEmail)return json({error:"Members can send personal attendance histories only to their account email."},403);
   let event:any,roster:any[],scope:"complete"|"personal";
+  let historyStartAt:string|null=null;
   if(eventId){
    const {data:oneEvent,error:eventError}=await db.from("crew_events").select("id,title,description,location,starts_at").eq("id",eventId).maybeSingle();
    if(eventError||!oneEvent)return json({error:"Event not found."},404);
@@ -113,33 +114,69 @@ Deno.serve(async(req:Request)=>{
    const own=roster.find((r:any)=>r.member_id===user.id);
    if(role==="member"&&!own)return json({error:"You must be registered for this event to request your attendance statement."},403);
    scope=role==="member"?"personal":"complete";if(scope==="personal")roster=[own];event=oneEvent;
-  }else{
-   const [{data:events,error:eventError},{data:registrations,error:regError},{data:attendanceRows,error:attError},{data:finalizedRows,error:finalError}]=await Promise.all([
-    db.from("crew_events").select("id,title,description,location,starts_at").order("starts_at",{ascending:true}),
-    db.from("crew_registrations").select("event_id,member_id,registered_at,crew_profiles!inner(auth_id,name,email)"),
-    db.from("crew_attendance").select("event_id,member_id,status,marked_at"),
-    db.from("crew_event_finalizations").select("event_id")
-   ]);
-   if(eventError)throw eventError;if(regError)throw regError;if(attError)throw attError;if(finalError)throw finalError;
-   const eventMap=new Map((events||[]).map((e:any)=>[String(e.id),e]));
-   const attendanceMap=new Map((attendanceRows||[]).map((a:any)=>[String(a.event_id)+"|"+String(a.member_id),a]));
-   const finalizedSet=new Set((finalizedRows||[]).map((x:any)=>String(x.event_id)));
-   let allRows=(registrations||[]).map((r:any)=>{const p=r.crew_profiles||{},ev=eventMap.get(String(r.event_id)),a=attendanceMap.get(String(r.event_id)+"|"+String(r.member_id));if(!ev)return null;return {member_id:String(r.member_id),name:String(ev.title||"Kinetic Crew event")+" — "+String(p.name||"Crew member"),status:String(a?.status||(finalizedSet.has(String(r.event_id))?"absent":"pending")),marked_at:a?.marked_at||null,event_date:ev.starts_at||r.registered_at||null};}).filter(Boolean);
-   scope=role==="member"?"personal":"complete";
-   if(scope==="personal")allRows=allRows.filter((r:any)=>r.member_id===user.id);
-   if(!allRows.length)return json({error:"No recorded attendance history was found yet."},404);
-   const dates=allRows.map((r:any)=>r.event_date).filter(Boolean).sort();
-   event={id:"all-events",title:"Complete Kinetic Crew attendance history",description:"All recorded events",location:"All crew venues",starts_at:dates[0]||new Date().toISOString()};
-   roster=allRows;
+
+   const requestedScope=String(body.scope||"personal");
+   if(requestedScope==="complete" && role!=="member"){
+    ,error:eventError},{data:registrations,error:regError},{data:attendanceRows,error:attError},{data:finalizedRows,error:finalError}]=await Promise.all([
+        db.from("crew_events").select("id,title,description,location,starts_at").order("starts_at",{ascending:true}),
+        db.from("crew_registrations").select("event_id,member_id,registered_at,crew_profiles!inner(auth_id,name,email)"),
+        db.from("crew_attendance").select("event_id,member_id,status,marked_at"),
+        db.from("crew_event_finalizations").select("event_id")
+       ]);
+       if(eventError)throw eventError;if(regError)throw regError;if(attError)throw attError;if(finalError)throw finalError;
+       const eventMap=new Map((events||[]).map((e:any)=>[String(e.id),e]));
+       const attendanceMap=new Map((attendanceRows||[]).map((a:any)=>[String(a.event_id)+"|"+String(a.member_id),a]));
+       const finalizedSet=new Set((finalizedRows||[]).map((x:any)=>String(x.event_id)));
+       let allRows=(registrations||[]).map((r:any)=>{const p=r.crew_profiles||{},ev=eventMap.get(String(r.event_id)),a=attendanceMap.get(String(r.event_id)+"|"+String(r.member_id));if(!ev)return null;return {member_id:String(r.member_id),name:String(ev.title||"Kinetic Crew event")+" — "+String(p.name||"Crew member"),status:String(a?.status||(finalizedSet.has(String(r.event_id))?"absent":"pending")),marked_at:a?.marked_at||null,event_date:ev.starts_at||r.registered_at||null};}).filter(Boolean);
+       scope=role==="member"?"personal":"complete";
+       if(scope==="personal")allRows=allRows.filter((r:any)=>r.member_id===user.id);
+       if(!allRows.length)return json({error:"No recorded attendance history was found yet."},404);
+       const dates=allRows.map((r:any)=>r.event_date).filter(Boolean).sort();
+       event={id:"all-events",title:"Complete Kinetic Crew attendance history",description:"All recorded events",location:"All crew venues",starts_at:dates[0]||new Date().toISOString()};
+       roster=allRows;
+   }else{
+    scope="personal";
+    historyStartAt=String(profile.created_at||user.created_at||"");
+    const joinedAt=historyStartAt&&Number.isFinite(new Date(historyStartAt).getTime())?new Date(historyStartAt).toISOString():null;
+    const nowIso=new Date().toISOString();
+    const [{data:events,error:eventError},{data:registrations,error:regError},{data:attendanceRows,error:attError},{data:finalizedRows,error:finalError}]=await Promise.all([
+     db.from("crew_events").select("id,title,location,starts_at").lte("starts_at",nowIso).order("starts_at",{ascending:true}),
+     db.from("crew_registrations").select("event_id,member_id,registered_at").eq("member_id",user.id),
+     db.from("crew_attendance").select("event_id,member_id,status,marked_at").eq("member_id",user.id),
+     db.from("crew_event_finalizations").select("event_id")
+    ]);
+    if(eventError)throw eventError;if(regError)throw regError;if(attError)throw attError;if(finalError)throw finalError;
+    const eventMap=new Map((events||[]).map((e:any)=>[String(e.id),e]));
+    const attendanceMap=new Map((attendanceRows||[]).map((a:any)=>[String(a.event_id),a]));
+    const finalizedSet=new Set((finalizedRows||[]).map((x:any)=>String(x.event_id)));
+    const todayMs=Date.now();
+    roster=(registrations||[]).map((r:any)=>{
+     const ev=eventMap.get(String(r.event_id));
+     if(!ev)return null;
+     const when=ev.starts_at||r.registered_at||null;
+     const eventMs=when?new Date(when).getTime():NaN;
+     if(!Number.isFinite(eventMs)||eventMs>todayMs||(joinedAt&&eventMs<new Date(joinedAt).getTime()))return null;
+     // Exclude internal test fixtures from member-facing attendance statements.
+     if(/\\btest\\b/i.test(String(ev.title||"")))return null;
+     const a:any=attendanceMap.get(String(r.event_id));
+     return {member_id:user.id,event_id:String(r.event_id),event_title:String(ev.title||"Crew event"),event_date:when,status:String(a?.status||(finalizedSet.has(String(r.event_id))?"absent":"pending")),marked_at:a?.marked_at||null};
+    }).filter(Boolean).sort((a:any,b:any)=>new Date(b.event_date).getTime()-new Date(a.event_date).getTime());
+    if(!roster.length)return json({error:"No past attendance history was found for your Kinetic Crew account yet."},404);
+    const firstDate=joinedAt||roster[roster.length-1].event_date;
+    event={id:"personal-history",title:"Your Kinetic Crew attendance journey",description:"Personal attendance history",location:"All crew events",starts_at:nowIso,joined_at:firstDate};
+   }
   }
   const rows=roster;
   const stats={total:rows.length,present:rows.filter((r:any)=>r.status==="present").length,absent:rows.filter((r:any)=>r.status==="absent").length,pending:rows.filter((r:any)=>r.status==="pending").length,notAttending:rows.filter((r:any)=>r.status==="not_attending").length};
+  const decided=stats.present+stats.absent;
+  const attendanceRate=decided?Math.round(stats.present/decided*100):0;
+  const reportThrough=new Date();
   const smtpUser=Deno.env.get("SMTP_USER")||"kineticcreww@gmail.com",smtpPass=Deno.env.get("SMTP_PASS");
   if(!smtpPass)return json({error:"Gmail SMTP is not configured. Add SMTP_PASS to Supabase Edge Function secrets."},503);
   const mailer=nodemailer.createTransport({host:"smtp.gmail.com",port:465,secure:true,auth:{user:smtpUser,pass:smtpPass}});
   try{await mailer.verify();}catch(error){const detail=String(error instanceof Error?error.message:"SMTP authentication failed");console.error("attendance report SMTP verification failed:",detail);return json({error:/535|BadCredentials|Username and Password not accepted|Invalid login/i.test(detail)?"Gmail rejected SMTP authentication. Update SMTP_USER and the Google App Password in Supabase function secrets.":"Could not connect to Gmail SMTP. Check SMTP_USER and SMTP_PASS."},503);}
-  const pdfBytes=await buildPdf(event,rows,stats,scope,String(profile.name||"Kinetic Crew"));
-  const subject=(scope==="complete"?"Full attendance report":"Personal attendance report")+" | Kinetic Crew";
+  const pdfBytes=scope==="complete"?await buildPdf(event,rows,stats,scope,String(profile.name||"Kinetic Crew")):null;
+  const subject=scope==="complete"?"Complete Kinetic Crew attendance report":"Your Kinetic Crew attendance snapshot";
   const summary=[["Registered members",stats.total],["Present",stats.present],["Absent",stats.absent],["Pending",stats.pending],["Not attending",stats.notAttending]];
   const summaryHtml=summary.map(([label,value])=>"<tr><td style='padding:8px 10px;border-bottom:1px solid #e8e8e8;color:#555'>"+label+"</td><td align='right' style='padding:8px 10px;border-bottom:1px solid #e8e8e8;font-weight:bold'>"+value+"</td></tr>").join("");
   const rowsHtml=rows.map((r:any)=>"<tr><td style='padding:8px 10px;border-bottom:1px solid #e8e8e8'>"+esc(r.name)+"</td><td style='padding:8px 10px;border-bottom:1px solid #e8e8e8'>"+esc(statusLabel(r.status))+"</td><td style='padding:8px 10px;border-bottom:1px solid #e8e8e8'>"+esc(stampLabel(r.marked_at))+"</td></tr>").join("");
@@ -148,10 +185,10 @@ Deno.serve(async(req:Request)=>{
    eyebrow:"OFFICIAL ATTENDANCE REPORT",
    title:heading,
    subtitle:event.title+" · "+dateLabel(event.starts_at)+" · "+timeLabel(event.starts_at),
-   contentHtml:'<p style="margin:0 0 16px;color:#e5e1e8;font-size:14px;line-height:1.65;">Dear '+esc(profile.name||"Kinetic Crew recipient")+',</p><p style="margin:0 0 20px;color:#c2bec8;font-size:13px;line-height:1.7;">Please find attached the '+heading+' for <b>'+esc(event.title)+'</b>. This email includes the attendance summary and a PDF copy for your records.</p><h2 style="font-size:15px;color:#ffad7c;margin:20px 0 8px;">Attendance summary</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;color:#eee;font-size:13px;">'+summary.map(([label,value])=>"<tr><td style='padding:9px 10px;border-bottom:1px solid #ffffff20;color:#c2bec8'>"+label+"</td><td align='right' style='padding:9px 10px;border-bottom:1px solid #ffffff20;font-weight:bold;color:#fff'>"+value+"</td></tr>").join("")+'</table><h2 style="font-size:15px;color:#ffad7c;margin:22px 0 8px;">'+(scope==="complete"?"Registered member details":"Your attendance status")+'</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-size:12px;color:#eee;"><tr style="background:#ffffff12;font-weight:bold;"><td style="padding:8px 10px;">Name</td><td style="padding:8px 10px;">Status</td><td style="padding:8px 10px;">Check-in</td></tr>'+rows.map((r:any)=>"<tr><td style='padding:8px 10px;border-bottom:1px solid #ffffff20'>"+esc(r.name)+"</td><td style='padding:8px 10px;border-bottom:1px solid #ffffff20'>"+esc(statusLabel(r.status))+"</td><td style='padding:8px 10px;border-bottom:1px solid #ffffff20'>"+esc(stampLabel(r.marked_at))+"</td></tr>").join("")+'</table><p style="font-size:13px;line-height:1.6;color:#c2bec8;margin-top:24px;">This is an automatically generated Kinetic Crew record. Contact the event administrator if any attendance detail needs correction.</p><p style="font-size:13px;font-weight:bold;color:#f4f0f5;margin-top:18px;">Regards,<br>Kinetic Crew</p>',
-   footerNote:"The attendance report PDF is attached to this email."
+   contentHtml:scope==="personal"?'<p style="margin:0 0 18px;color:#e5e1e8;font-size:14px;line-height:1.7;">Hi '+esc(profile.name||"Crew member")+',</p><p style="margin:0 0 22px;color:#c2bec8;font-size:13px;line-height:1.7;">Here is your personal Kinetic Crew attendance snapshot, covering your recorded crew journey from <b>'+dateLabel(historyStartAt||user.created_at||new Date().toISOString())+'</b> through <b>'+dateLabel(reportThrough.toISOString())+'</b>.</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:6px;"><tr><td width="50%" style="padding:16px 14px;border:1px solid #41404c;border-radius:14px;background:#24232d;"><div style="font-size:11px;color:#bcb4c7;">ATTENDANCE RATE</div><div style="font-size:30px;font-weight:800;color:#ff9a72;">'+attendanceRate+'%</div><div style="font-size:10px;color:#aaa5b1;">'+stats.present+' attended / '+decided+' decided events</div></td><td width="50%" style="padding:16px 14px;border:1px solid #41404c;border-radius:14px;background:#24232d;"><div style="font-size:11px;color:#bcb4c7;">TOTAL PAST EVENTS</div><div style="font-size:30px;font-weight:800;color:#f5f2f7;">'+stats.total+'</div><div style="font-size:10px;color:#aaa5b1;">Your registered crew events</div></td></tr><tr><td style="padding:14px;border:1px solid #315c50;border-radius:14px;background:#172b29;"><div style="font-size:11px;color:#9bd9c2;">PRESENT</div><div style="font-size:24px;font-weight:800;color:#8ce0bd;">'+stats.present+'</div></td><td style="padding:14px;border:1px solid #633c47;border-radius:14px;background:#302027;"><div style="font-size:11px;color:#e8a4ae;">ABSENT</div><div style="font-size:24px;font-weight:800;color:#ffabb3;">'+stats.absent+'</div></td></tr><tr><td style="padding:14px;border:1px solid #5a5034;border-radius:14px;background:#2c281e;"><div style="font-size:11px;color:#e6cf8b;">PENDING</div><div style="font-size:24px;font-weight:800;color:#f3d98e;">'+stats.pending+'</div></td><td style="padding:14px;border:1px solid #42404c;border-radius:14px;background:#24232d;"><div style="font-size:11px;color:#c5bdcf;">NOT ATTENDING</div><div style="font-size:24px;font-weight:800;color:#e5dced;">'+stats.notAttending+'</div></td></tr></table><div style="margin:18px 0 8px;padding:15px 16px;border-radius:14px;background:#24232d;border:1px solid #41404c;"><div style="font-size:11px;letter-spacing:1px;color:#ffad7c;font-weight:700;">YOUR ATTENDANCE PROGRESS</div><div style="height:9px;margin:12px 0 8px;border-radius:20px;background:#41404c;overflow:hidden;"><div style="height:9px;width:'+attendanceRate+'%;border-radius:20px;background:linear-gradient(90deg,#ff8b69,#d879b5,#9278ee);"></div></div><div style="font-size:11px;color:#aaa5b1;">Rate is calculated from events with a final Present or Absent status. Pending and Not attending records are excluded.</div></div><p style="margin:20px 0 0;color:#c2bec8;font-size:13px;line-height:1.7;">This is your complete personal attendance summary. It does not list individual test events or expose other members’ attendance records.</p><p style="margin:20px 0 0;color:#f4f0f5;font-size:13px;font-weight:700;">Keep showing up. Keep moving.<br>KINETIC CREW</p>':'<p style="margin:0 0 16px;color:#e5e1e8;font-size:14px;line-height:1.65;">Dear '+esc(profile.name||"Kinetic Crew recipient")+',</p><p style="margin:0 0 20px;color:#c2bec8;font-size:13px;line-height:1.7;">Please find attached the '+heading+' for <b>'+esc(event.title)+'</b>. This email includes the attendance summary and a PDF copy for your records.</p><h2 style="font-size:15px;color:#ffad7c;margin:20px 0 8px;">Attendance summary</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;color:#eee;font-size:13px;">'+summary.map(([label,value])=>"<tr><td style='padding:9px 10px;border-bottom:1px solid #ffffff20;color:#c2bec8'>"+label+"</td><td align='right' style='padding:9px 10px;border-bottom:1px solid #ffffff20;font-weight:bold;color:#fff'>"+value+"</td></tr>").join("")+'</table><h2 style="font-size:15px;color:#ffad7c;margin:22px 0 8px;">'+(scope==="complete"?"Registered member details":"Your attendance status")+'</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-size:12px;color:#eee;"><tr style="background:#ffffff12;font-weight:bold;"><td style="padding:8px 10px;">Name</td><td style="padding:8px 10px;">Status</td><td style="padding:8px 10px;">Check-in</td></tr>'+rows.map((r:any)=>"<tr><td style='padding:8px 10px;border-bottom:1px solid #ffffff20'>"+esc(r.name)+"</td><td style='padding:8px 10px;border-bottom:1px solid #ffffff20'>"+esc(statusLabel(r.status))+"</td><td style='padding:8px 10px;border-bottom:1px solid #ffffff20'>"+esc(stampLabel(r.marked_at))+"</td></tr>").join("")+'</table><p style="font-size:13px;line-height:1.6;color:#c2bec8;margin-top:24px;">This is an automatically generated Kinetic Crew record. Contact the event administrator if any attendance detail needs correction.</p><p style="font-size:13px;font-weight:bold;color:#f4f0f5;margin-top:18px;">Regards,<br>Kinetic Crew</p>',
+   footerNote:scope==="complete"?"The complete crew attendance PDF is attached to this email.":"Personal attendance snapshot · Generated securely for your account."
   })
-  await mailer.sendMail({from:'"KINETIC CREW" <'+smtpUser+'>',to:recipientEmail,subject,html,attachments:[{filename:"kinetic-crew-attendance-report.pdf",content:Buffer.from(pdfBytes),contentType:"application/pdf"}]});
-  return json({ok:true,sent:1,scope,reportRows:rows.length,summary});
+  await mailer.sendMail({from:'"KINETIC CREW" <'+smtpUser+'>',to:recipientEmail,subject,html,...(pdfBytes?{attachments:[{filename:"kinetic-crew-attendance-report.pdf",content:Buffer.from(pdfBytes),contentType:"application/pdf"}]}:{})});
+  return json({ok:true,sent:1,scope,reportRows:rows.length,summary:stats,attendanceRate,rangeStart:historyStartAt,rangeEnd:reportThrough.toISOString(),pdfAttached:!!pdfBytes});
  }catch(error){console.error("send-attendance-report:",error);return json({error:error instanceof Error?error.message:"Attendance report email failed."},500);}
 });
