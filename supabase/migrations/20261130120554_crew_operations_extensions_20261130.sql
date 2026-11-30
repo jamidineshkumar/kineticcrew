@@ -359,6 +359,9 @@ begin
   if coalesce(p_backup->>'format','')<>'kc-core-v1' or jsonb_typeof(p_backup->'tables')<>'object' then
     raise exception 'This is not a supported Kinetic Crew backup file.';
   end if;
+  if coalesce(p_backup->>'project_ref','')<>'lkdfjiweqxshbbcadfna' then
+    raise exception 'This backup belongs to a different Kinetic Crew project.';
+  end if;
   if pg_column_size(p_backup)>10000000 then
     raise exception 'Backup is too large for an in-app restore. Use the Supabase database restore workflow for larger exports.';
   end if;
