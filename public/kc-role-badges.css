@@ -1,4 +1,4 @@
-/* Kinetic Crew role identity badges — semantic colours with restrained motion. */
+/* Kinetic Crew role identity badges — President signature gradient, animated Admin blue, clean Member red. */
 .role-pill,.roletag{
   position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
   gap:7px!important;isolation:isolate;overflow:hidden;white-space:nowrap;
@@ -19,20 +19,29 @@
   animation:kcRoleShimmer 5.5s ease-in-out infinite;pointer-events:none;z-index:-1;
 }
 .role-pill.super_admin,.roletag.super_admin{
-  color:#ffe6a0!important;border:1px solid rgba(255,207,105,.48)!important;
-  background-image:linear-gradient(115deg,rgba(114,74,24,.55),rgba(115,67,151,.48),rgba(174,119,46,.52))!important;
-  box-shadow:0 0 0 1px rgba(255,214,126,.06),0 0 17px rgba(240,183,81,.16),inset 0 1px rgba(255,255,255,.12)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.48)!important;
+  background-image:linear-gradient(115deg,#ff3f9b,#a855f7,#397bff,#16c8cf,#ff9b42,#ff3f9b)!important;
+  background-size:320% 320%!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 22px rgba(196,92,255,.28),0 0 34px rgba(51,190,255,.14),inset 0 1px rgba(255,255,255,.24)!important;
+  animation:kcRoleGradient 4.2s ease-in-out infinite,kcPresidentGlow 2.8s ease-in-out infinite!important;
 }
+.role-pill.super_admin::before,.roletag.super_admin::before,
+.role-pill.super_admin::after,.roletag.super_admin::after{display:none!important}
+@keyframes kcPresidentGlow{0%,100%{filter:brightness(1);box-shadow:0 0 16px rgba(196,92,255,.2),inset 0 1px rgba(255,255,255,.2)}50%{filter:brightness(1.22);box-shadow:0 0 27px rgba(255,83,190,.34),0 0 34px rgba(51,190,255,.2),inset 0 1px rgba(255,255,255,.28)}}
 .role-pill.admin,.roletag.admin{
-  color:#a8eaff!important;border:1px solid rgba(89,202,255,.42)!important;
+  color:#bceeff!important;border:1px solid rgba(89,202,255,.42)!important;
   background-image:linear-gradient(115deg,rgba(21,91,133,.5),rgba(41,117,151,.38),rgba(74,77,165,.45))!important;
   box-shadow:0 0 0 1px rgba(104,212,255,.05),0 0 15px rgba(62,185,245,.13),inset 0 1px rgba(255,255,255,.12)!important;
 }
+.role-pill.admin::before,.roletag.admin::before{display:none!important}
 .role-pill.member,.roletag.member{
-  color:#a9f5d2!important;border:1px solid rgba(88,226,165,.38)!important;
-  background-image:linear-gradient(115deg,rgba(25,112,83,.48),rgba(37,126,103,.36),rgba(44,111,134,.42))!important;
-  box-shadow:0 0 0 1px rgba(102,237,177,.04),0 0 14px rgba(61,207,145,.11),inset 0 1px rgba(255,255,255,.1)!important;
+  color:#ffb0b0!important;border:1px solid rgba(255,104,104,.42)!important;
+  background:#482326!important;background-image:none!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.06)!important;
+  animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
+.role-pill.member::before,.roletag.member::before,
+.role-pill.member::after,.roletag.member::after{display:none!important}
 .role-pill.audition_participant,.roletag.audition_participant{
   color:#ffc2e8!important;border:1px solid rgba(246,128,207,.42)!important;
   background-image:linear-gradient(115deg,rgba(137,54,120,.5),rgba(146,70,147,.4),rgba(91,78,159,.45))!important;
