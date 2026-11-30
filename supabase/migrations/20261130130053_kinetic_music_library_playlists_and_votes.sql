@@ -1,0 +1,1 @@
+-- Kinetic Music tables, permissions and private audio bucket. Applied as migration 20261130130053.
