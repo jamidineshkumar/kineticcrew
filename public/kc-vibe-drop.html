@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090812"><meta name="description" content="KC Vibe Drop — little reasons to open Kinetic Crew.">
+<title>KC Vibe Drop | Kinetic Crew</title>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/kc-vibe-drop.css?v=20261130-v1">
+</head>
+<body>
+<main class="vibe-shell">
+  <header class="vibe-top"><a class="vibe-brand" href="/"><span class="vibe-mark">K</span><span><b>KINETIC CREW</b><small>THE DAILY VIBE</small></span></a><a class="vibe-back" href="/">Back to app ↗</a></header>
+  <section class="vibe-hero"><span class="vibe-eyebrow"><i></i> YOUR DAILY ENERGY BOOST</span><h1>KC <em>VIBE DROP</em></h1><p>Not another notification. A little spark for your day.</p><div class="vibe-orbit orbit-one"></div><div class="vibe-orbit orbit-two"></div></section>
+  <nav class="vibe-tabs" aria-label="Vibe categories">
+    <button data-kind="pickup" class="active">💗 Pickup line</button><button data-kind="challenge">⚡ Challenge</button><button data-kind="fact">💡 Music fact</button><button data-kind="quiz">🎧 Quick quiz</button>
+  </nav>
+  <section id="vibeCard" class="vibe-card" aria-live="polite">
+    <span id="vibeKicker" class="vibe-kicker">TODAY'S PICKUP LINE</span><div id="vibeArt" class="vibe-art">✦</div>
+    <h2 id="vibeTitle">Loading today's vibe…</h2><p id="vibeBody"></p><div id="vibeAction" class="vibe-action"></div>
+    <div class="vibe-reactions"><span>How's the vibe?</span><div><button data-reaction="smooth">❤️ Smooth</button><button data-reaction="cringe">😂 Cringe</button><button data-reaction="fire">🔥 Fire</button></div></div>
+    <p id="vibeFeedback" class="vibe-feedback" role="status"></p>
+  </section>
+  <footer class="vibe-footer">KINETIC CREW <span>·</span> BUILT TO MOVE TOGETHER</footer>
+</main>
+<script>
+(function(){
+ const sets={
+ pickup:{kicker:"TODAY'S PICKUP LINE",art:"♡",title:["Are you a beat drop?","Are you a spotlight?","Are you a perfect eight-count?"],body:["Because my heart skips every time you appear. 👀","Because the whole room gets brighter when you walk in. ✨","Because everything just falls into place when you're around. 💗"]},
+ challenge:{kicker:"TODAY'S CREW CHALLENGE",art:"⚡",title:["The 8-count switch-up","No-mirror freestyle","One-song energy"],body:["Pick any song and create an 8-count combo. Change the level or direction halfway through.","Freestyle for 30 seconds without checking your reflection. Trust your movement.","Choose a track outside your usual genre and dance to the first 20 seconds. No skipping."]},
+ fact:{kicker:"DANCE & MUSIC FACT",art:"♫",title:["Feel the tempo","The power of syncopation","Why warm-ups matter"],body:["BPM means beats per minute. It describes a song's tempo — a useful starting point when planning choreography.","Syncopation places emphasis on unexpected beats. It is one reason a groove can feel surprising and exciting.","A progressive warm-up prepares muscles and joints for movement. Start gently before increasing intensity."]},
+ quiz:{kicker:"QUICK MUSIC QUIZ",art:"?",title:["Which tempo is fastest?","What does a DJ usually mean by 'BPM'?","Which count completes a common 8-count phrase?"],body:["Choose the highest beats-per-minute value.","Pick the meaning of BPM.","Choose the final count in the phrase."]}
+ };
+ const answers=[["60 BPM","90 BPM","140 BPM"],["Beats per minute","Bass per melody","Bars per mix"],["6","8","10"]];
+ const correct=[2,0,1],explain=["140 BPM is the fastest tempo here.","BPM stands for beats per minute.","An 8-count phrase runs from 1 through 8."];
+ const day=Math.floor(Date.now()/86400000),params=new URLSearchParams(location.search);let kind=params.get("type")||"pickup",quizIndex=day%3;
+ const $=id=>document.getElementById(id);
+ function show(next){
+  kind=sets[next]?next:"pickup";document.querySelectorAll("[data-kind]").forEach(b=>b.classList.toggle("active",b.dataset.kind===kind));
+  const set=sets[kind],index=day%set.title.length;$("vibeKicker").textContent=set.kicker;$("vibeArt").textContent=set.art;$("vibeTitle").textContent=set.title[index];$("vibeBody").textContent=kind==="quiz"?"Three quick choices. Trust your music instincts.":set.body[index];$("vibeFeedback").textContent="";
+  if(kind==="quiz"){$("vibeAction").innerHTML=answers[quizIndex].map((a,i)=>'<button class="vibe-answer" data-answer="'+i+'">'+a+'</button>').join("");}
+  else if(kind==="challenge"){$("vibeAction").innerHTML='<button class="vibe-primary" id="vibeComplete">I took the challenge ✓</button>';}
+  else {$("vibeAction").innerHTML='<button class="vibe-primary" id="vibeNext">Give me another ✨</button>';}
+ }
+ document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.kind)));
+ $("vibeAction").addEventListener("click",e=>{
+  const answer=e.target.closest("[data-answer]");
+  if(answer){const picked=Number(answer.dataset.answer),ok=picked===correct[quizIndex];$("vibeFeedback").textContent=ok?"Correct. You know your sound. 🔥":explain[quizIndex];document.querySelectorAll(".vibe-answer").forEach((b,i)=>{b.disabled=true;if(i===correct[quizIndex])b.classList.add("correct");else if(i===picked)b.classList.add("incorrect");});return;}
+  if(e.target.id==="vibeComplete"){$("vibeFeedback").textContent="Challenge accepted. Keep moving, crew. ⚡";e.target.textContent="Completed ✓";e.target.disabled=true;}
+  if(e.target.id==="vibeNext"){const set=sets[kind],idx=(day+1)%set.title.length;$("vibeTitle").textContent=set.title[idx];$("vibeBody").textContent=set.body[idx];}
+ });
+ document.querySelectorAll("[data-reaction]").forEach(b=>b.addEventListener("click",()=>{const key="kc-vibe-reaction-"+day+"-"+kind;try{localStorage.setItem(key,b.dataset.reaction);}catch{}document.querySelectorAll("[data-reaction]").forEach(x=>x.classList.toggle("selected",x===b));$("vibeFeedback").textContent="Vibe received. Thanks for keeping the energy up!";}));
+ show(kind);
+})();
+</script>
+</body></html>
