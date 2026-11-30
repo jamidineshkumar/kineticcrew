@@ -1,269 +1,91 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<base href="/">
-<meta name="theme-color" content="#05050b">
-<meta name="description" content="Kinetic Crew — members, events, attendance and crew updates.">
-<meta name="google-site-verification" content="wEa8uQTHMc6lKoqIW4GDRWHEP0VFw_OvHMcCsnY285A">
-<link rel="manifest" href="/api/manifest">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261116-kc-notification-routing1">
-<link rel="apple-touch-icon" href="kinetic-crew-logo.jpg?v=20261114-kc-pwa-icon2">
-<link rel="stylesheet" href="styles.css?v=poll-builder-20261114-1">
-<link rel="stylesheet" href="mobile.css?v=20261110-rebuild-v4">
-<link rel="stylesheet" href="theme-overrides.css?v=20261122-directory-compact1">
-<title>KINETIC CREW App | Members, Events & Attendance</title>
-<link rel="canonical" href="https://kineticcrew.vercel.app/app">
-<meta name="robots" content="noindex,nofollow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="KINETIC CREW | Dance & Performance Community at VIT-AP">
-<meta property="og:description" content="Meet KINETIC CREW, the dance and performance community at VIT-AP University. Discover crew activities, performances, events and audition updates.">
-<meta property="og:url" content="https://kineticcrew.vercel.app/app">
-<meta property="og:image" content="https://kineticcrew.vercel.app/kinetic-crew-logo.svg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="KINETIC CREW | VIT-AP">
-<meta name="twitter:description" content="Dance, performances, events and audition updates from KINETIC CREW at VIT-AP University.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "KINETIC CREW",
-  "url": "https://kineticcrew.vercel.app/",
-  "logo": "https://kineticcrew.vercel.app/kinetic-crew-logo.svg",
-  "description": "The dance and performance community at VIT-AP University."
-}
-</script>
-<link rel="stylesheet" href="crew-enhancements.css?v=20261110-v7">
-<link rel="stylesheet" href="stumagz-redesign.css?v=20261111-vibeui2">
-<link rel="stylesheet" href="vibe-home.css?v=20261111-vibeui2">
-<link rel="stylesheet" href="approved-mobile-shell.css?v=20261112-nav-cleanup1">
-<link rel="stylesheet" href="kc-home-glass-tiles.css?v=20261111-tileglass1">
-<link rel="stylesheet" href="kc-admin-shortcuts.css?v=20261114-admin-shortcuts1">
-<link rel="stylesheet" href="kc-exact-home.css?v=20261113-polls1">
-<link rel="stylesheet" href="more-menu-reference.css?v=20261111-more-ref3">
-<link rel="stylesheet" href="kc-more-neumorphic.css?v=20261114-remove-watermark-sparkle1">
-<link rel="stylesheet" href="kc-more-event-ads.css?v=20261128-announcement-layout-v3">
-<link rel="stylesheet" href="kc-more-ads-manager.css?v=20261125-ad-media-fallback2">
-<link rel="stylesheet" href="kc-transition.css?v=20261112-smoothfade2">
-<link rel="stylesheet" href="kc-profile-liquid.css?v=20261112-qr-fit2">
-<link rel="stylesheet" href="kc-visitor-profile.css?v=20261114-profile-hero2">
-<link rel="stylesheet" href="student-tribe-interface.css?v=20261111-stcomplete3">
-<link rel="stylesheet" href="global-search.css?v=20261112-feature-recent-search1">
-<link rel="stylesheet" href="events-experience.css?v=20261127-orange-booking1">
-<link rel="stylesheet" href="kc-admin-ticket-mailer.css?v=20261112-recipient-picker2">
-<link rel="stylesheet" href="kc-global-frosted.css?v=20261111-darkfrosted1">
-<link rel="stylesheet" href="kc-editorial-glass.css?v=20261111-editorial1">
-<link rel="stylesheet" href="kc-reference-glass.css?v=20261112-home-lightdark">\n<link rel="stylesheet" href="kc-home-featured-carousel.css?v=20261130-rehearsal-start-celebration3">
-<link rel="stylesheet" href="kc-neumorphic-pages.css?v=20261112-neumorphic1">
-<link rel="stylesheet" href="kc-fun-zone-polish.css?v=20261112-funzone1">
-<link rel="stylesheet" href="gram-onboarding.css?v=20261112-one-video2">
-<link rel="stylesheet" href="kinetic-gram-experience.css?v=20261114-instagram-crop2">
-<link rel="stylesheet" href="kinetic-gram-chat.css?v=20261128-chat-actions1">
-<link rel="stylesheet" href="kinetic-gram-navigation-fixes.css?v=20261128-gram-navfix1">
-<link rel="stylesheet" href="kc-header-alignment-fix.css?v=20261112-headerfix1">
-<link rel="stylesheet" href="kc-home-visibility-fix.css?v=20261112-visibility1">
-<link rel="stylesheet" href="kc-home-final-polish.css?v=20261112-homefinal1">\n<link rel="stylesheet" href="kc-home-header-greeting-refresh.css?v=20261112-logo-size132">
-<link rel="stylesheet" href="kc-dock-final.css?v=20261112-glass-gradient3">
-<link rel="stylesheet" href="kc-memories-sharing.css?v=20261112-memory-share2">
-<link rel="stylesheet" href="kc-notifications-inbox.css?v=20261117-empty-motion1">
-<link rel="stylesheet" href="kc-home-logo-menu-dedupe.css?v=20261112-logo-menu1">
-<link rel="stylesheet" href="kc-profile-single-edit.css?v=20261114-registration-photo1">
-<link rel="stylesheet" href="kc-profile-activity.css?v=20261112-profile-activity1">
-
-<link rel="stylesheet" href="kc-member-remove.css?v=20261112-member-remove1">
-<link rel="stylesheet" href="kc-member-action-ring.css?v=20261114-smooth-members1">
-<link rel="stylesheet" href="kc-profile-flip-hint.css?v=20261112-flip-hint1">
-<link rel="stylesheet" href="kc-app-neumorphic-system.css?v=20261112-home-strip-header-fix1">
-<link rel="stylesheet" href="brand-logo-admin.css?v=20261124-share-card-brand1">
-<link rel="stylesheet" href="kc-attendance-report.css?v=20261112-report-mailer1">
-<link rel="stylesheet" href="kc-editorial-global.css?v=20261112-global-heading-style1">
-<link rel="stylesheet" href="kc-search-events-polish.css?v=20261112-search-onefield1">
-<link rel="stylesheet" href="kc-profile-activity-fix.css?v=20261112-profile-activity-fix2">\n<link rel="stylesheet" href="kc-meet.css?v=20261123-meet-category-conditional1">
-<link rel="stylesheet" href="kc-light-mode-fix.css?v=20261112-light-mode-fix5">
-<link rel="stylesheet" href="kc-home-hero-dock-refine.css?v=20261112-hero-dock1">
-<link rel="stylesheet" href="kc-mobile-text-layout-fix.css?v=20261114-text-layout1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About KINETIC CREW | VIT-AP</title>
+<meta name="description" content="KINETIC CREW is the student dance and performance community at VIT-AP University. Explore the official crew app, auditions and advertising enquiries.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kineticcrew.vercel.app/">
+<link rel="icon" href="/icon.svg?v=20261201-brand2" type="image/svg+xml"><link rel="apple-touch-icon" href="/kinetic-crew-logo.jpg?v=20261201-brand2">
+<meta name="theme-color" content="#09070e">
+<meta name="application-name" content="KINETIC CREW">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KINETIC CREW">
+<meta property="og:title" content="About KINETIC CREW | VIT-AP">
+<meta property="og:description" content="Student dance and performance community at VIT-AP University.">
+<meta property="og:url" content="https://kineticcrew.vercel.app/">
+<meta property="og:image" content="https://kineticcrew.vercel.app/kinetic-crew-share-card.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KINETIC CREW","alternateName":["Kinetic Crew"],"url":"https://kineticcrew.vercel.app/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KINETIC CREW","url":"https://kineticcrew.vercel.app/","logo":"https://kineticcrew.vercel.app/kinetic-crew-logo.svg","description":"Student dance and performance community at VIT-AP University.","parentOrganization":{"@type":"CollegeOrUniversity","name":"VIT-AP University"}}</script>
 <style>
-@media(max-width:900px){#kcMobileDock .dock-label{display:block!important;color:#f4f2f8!important;opacity:1!important;visibility:visible!important;text-shadow:0 1px 3px rgba(0,0,0,.45)!important}#kcMobileDock .kc-dock-home.active .dock-label,#kcMobileDock .kc-dock-group-item.active .dock-label{color:#fff!important}#kcMobileDock.kc-mobile-dock{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;z-index:1500!important}#kcMobileDock .kc-dock-home,#kcMobileDock .kc-dock-group-item{min-height:58px!important;overflow:visible!important}}
-.kc-start-loading{min-height:48vh;display:grid;place-content:center;justify-items:center;gap:12px;color:#f4f2f8;text-align:center;font:500 14px system-ui,sans-serif}.kc-start-loading:before{content:"";width:28px;height:28px;border:2px solid #ffffff30;border-top-color:#d6a4ff;border-radius:50%;animation:kcStartSpin .8s linear infinite}@keyframes kcStartSpin{to{transform:rotate(360deg)}}
-/* The mobile dock is the primary shortcut for Home and Events; keep those destinations out of the slide-out menu to avoid duplicate navigation. */@media(max-width:900px){#nav .nav-group[data-nav-group-panel="overview"]{display:none!important}#nav .navitem[data-view="events"]{display:none!important}}
+:root{color-scheme:dark;--bg:#09070e;--panel:#13101b;--text:#f7f4fb;--muted:#bcb5c7;--pink:#f34ca9;--cyan:#42d9dc;--line:#ffffff20;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 15% 0%,#52236555,transparent 38%),radial-gradient(ellipse at 90% 65%,#07575b38,transparent 34%),var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);background:#09070edb;backdrop-filter:blur(16px)}
+nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.13em;font-size:.84rem}
+.brand img{width:42px;height:42px;object-fit:contain;border-radius:10px}
+.brand span{background:linear-gradient(105deg,#fff 0%,#ff83ca 28%,#c3a0ff 52%,#65e3df 76%,#fff 100%);background-size:240% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:brandGradient 6s linear infinite}
+@keyframes brandGradient{to{background-position:240% center}}
+.navlinks{display:flex;align-items:center;gap:24px}.navlinks a{font-size:.88rem;color:#d8d1e1}.navlinks a:hover{color:var(--cyan)}
+.navlinks .app{padding:10px 17px;border-radius:30px;background:linear-gradient(100deg,var(--pink),#b78cff,var(--cyan));color:#100b17;font-weight:850}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center;padding:105px 0 95px;min-height:570px}
+.eyebrow{font-size:.7rem;letter-spacing:.19em;font-weight:850;color:#e9a9e6;text-transform:uppercase}
+h1{font-size:clamp(3rem,6.2vw,5.4rem);line-height:.98;letter-spacing:-.07em;margin:20px 0}
+h1 span{display:inline-block;white-space:nowrap;font-size:.88em}
+h1 span{background:linear-gradient(100deg,#ff8acb,#bca0ff 55%,#65e3df);background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{max-width:590px;font-size:1.12rem;color:#c9c2d2;line-height:1.8;margin:0}
+.heroActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:30px;font-size:.9rem;font-weight:800}
+.primary{background:linear-gradient(100deg,var(--pink),#b78cff,var(--cyan));color:#100b17}.secondary{border:1px solid #ffffff3b;color:#f5eff9}
+.logoPanel{display:grid;place-items:center;min-height:330px;position:relative}
+.logoPanel:before,.logoPanel:after{content:"";position:absolute;width:min(90%,320px);aspect-ratio:1;border:1px solid #a98bff55;border-radius:50%;pointer-events:none}
+.logoPanel:before{box-shadow:0 0 0 24px #ffffff06,0 0 0 48px #ffffff03;animation:logoRipple 4.2s ease-out infinite}
+.logoPanel:after{border-color:#42d9dc55;animation:logoRipple 4.2s ease-out 2.1s infinite}
+@keyframes logoRipple{0%{transform:scale(.72);opacity:.8}75%,100%{transform:scale(1.22);opacity:0}}
+.logoPanel img{animation:logoFloat 5s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}
+.logoPanel img{position:relative;width:min(70%,230px);aspect-ratio:1;object-fit:contain;border-radius:22px;filter:drop-shadow(0 24px 40px #0009)}
+.info{border-top:1px solid var(--line);padding:55px 0 65px}
+.info h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.05em;margin:10px 0}
+.info p{max-width:760px;color:var(--muted);font-size:1.02rem;margin:0}
+.linksSection{padding:25px 0 100px}.linksSection h2{font-size:1.65rem;letter-spacing:-.04em;margin:0 0 20px}
+.officialLinks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.linkCard{display:flex;min-height:112px;flex-direction:column;justify-content:space-between;padding:20px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);transition:transform .2s,border-color .2s}
+.linkCard:hover{transform:translateY(-4px);border-color:#d78bdc88}.linkCard strong{font-size:1rem}.linkCard span{font-size:.82rem;color:var(--muted)}.arrow{color:var(--cyan);font-size:1.15rem}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#9992a4;font-size:.82rem;display:flex;justify-content:space-between;gap:16px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}h1{font-size:clamp(2.7rem,10vw,4.5rem)}h1 span{white-space:normal}.navlinks{gap:13px}.navlinks a{font-size:.78rem}.hero{grid-template-columns:1fr;padding:72px 0 60px;gap:10px;min-height:auto}.logoPanel{min-height:260px}.logoPanel img{width:175px}.officialLinks{grid-template-columns:1fr}.linkCard{min-height:88px}.info{padding:42px 0}.linksSection{padding:12px 0 65px}}
+@media(max-width:430px){h1{font-size:clamp(2.45rem,11vw,3.2rem)}h1 span{white-space:normal}.brand{font-size:.72rem;letter-spacing:.08em}.brand img{width:36px;height:36px}.navlinks{gap:10px}.navlinks a{font-size:.72rem}.navlinks .app{padding:8px 11px}.heroActions a{width:100%}footer{flex-direction:column}}
 </style>
-<link rel="stylesheet" href="kc-admin-role-tools.css?v=20261114-roletools1">
-<link rel="stylesheet" href="kc-admin-menu-shortcuts.css?v=20261114-admin-menu1">
-<link rel="stylesheet" href="kc-custom-alerts.css?v=20261125-scheduled-alerts1">\n<link rel="stylesheet" href="kc-global-minimal-ui.css?v=20261114-more-spacing2">\n<link rel="stylesheet" href="kc-dialog-system.css?v=20261124-unified-dialogs2">
-<link rel="stylesheet" href="polls-redesign.css?v=20261114-polls2">
-<link rel="stylesheet" href="attendance-pages.css?v=20261114-attendance2">
-<link rel="stylesheet" href="kc-profile-history.css?v=20261119-biometric1">
-<link rel="stylesheet" href="kc-feature-page-navigation.css?v=20261114-feature-pages2">
-<link rel="stylesheet" href="qr-scanner-focus.css?v=20261114-qr-focus1">
-<link rel="stylesheet" href="kc-dock-premium.css?v=20261114-premium-dock1">
-<link rel="stylesheet" href="kc-home-poll-layout.css?v=20261127-poll-announcement-redesign1">
-<link rel="stylesheet" href="kc-poll-visual-refresh.css?v=20261126-poll-refresh1">\n<link rel="stylesheet" href="kc-developer-photo.css?v=20261130-android-picker-fix1">\n<link rel="stylesheet" href="kc-home-artifact-cleanup.css?v=20261114-home-cleanup1">
-<link rel="stylesheet" href="kc-account-switcher.css?v=20261115-account-remove2">
-<link rel="stylesheet" href="kc-performance.css?v=20261116-mobile-performance-fix3">\n<link rel="stylesheet" href="kc-unified-neumorphic-finish.css?v=20261116-graphite-finish1">
-<link rel="stylesheet" href="kc-more-video-reference.css?v=20261116-hamburger-more-reference1">
-<link rel="stylesheet" href="kc-light-contrast.css?v=20261117-comfort-pass2">
-<link rel="stylesheet" href="kc-theme-feature-compat.css?v=20261117-kc-rewards2">
-<link rel="stylesheet" href="kc-referral-rewards-fix.css?v=20261122-reward-upload-layout2">
-<link rel="stylesheet" href="kc-settings-menu-match.css?v=20261117-settings-menu1">
-<link rel="stylesheet" href="kc-dock-reference-match.css?v=20261117-floating-capsule1">
-<link rel="stylesheet" href="kc-event-editor-upload.css?v=20261117-event-crop1">
-<link rel="stylesheet" href="kc-memory-media-picker.css?v=20261118-plus-preview1">
-<link rel="stylesheet" href="kc-memory-viewer.css?v=20261125-memory-social-zoom2">
-<link rel="stylesheet" href="kc-event-home-banner-fix.css?v=20261122-single-layer-watermark-polish2">
-<link rel="stylesheet" href="kc-event-banner-layout-fix.css?v=20261122-rectangle-banner1">
-<link rel="stylesheet" href="kc-global-watermark.css?v=20261122-large-mark-remove-footer2">
-<link rel="stylesheet" href="kc-about-app-ads.css?v=20261122-sponsored-formats2">
-<link rel="stylesheet" href="kc-ads-manager.css?v=20261124-share-card-edit2">
-<link rel="stylesheet" href="kc-ad-experiences.css?v=20261124-fullscreen-frequency1">
-<link rel="stylesheet" href="kc-event-crop-ratios.css?v=20261122-shape-selector1">
-<link rel="stylesheet" href="kc-home-compact-glass-overlay.css?v=20261123-carousel-image-contain2">
-<link rel="stylesheet" href="kc-profile-flip-render-fix.css?v=20261123-backface-flash1">
-<link rel="stylesheet" href="kc-home-event-banner-corrective.css?v=20261123-noimage-slide-center2">
-<link rel="stylesheet" href="kc-home-carousel-final.css?v=20261123-fullbleed-fallback1">
-
-<link rel="stylesheet" href="desktop-mobile-parity.css?v=20261126-mobile-guard1">
-<link rel="stylesheet" href="desktop-workspace.css?v=20261126-mobile-guard1">
-
-<link rel="stylesheet" href="kc-event-banner-separation.css?v=20261124-banner-copy-separation1">
-<link rel="stylesheet" href="kc-event-banner-polish.css?v=20261124-banner-polish2">
-<link rel="stylesheet" href="kc-home-media-fit-final.css?v=20261124-fullwidth-square-banner-avatar1">
-<link rel="stylesheet" href="kc-home-more-recovery.css?v=20261124-recovery-home-more-layout1">
-<link rel="stylesheet" href="kc-compact-text-carousels.css?v=20261124-compact-home-more1">
-<link rel="stylesheet" href="kc-compact-event-cards-v2.css?v=20261124-compact-v2">
-<link rel="stylesheet" href="kc-home-layout-fix.css?v=20261124-home-flat1">
-<link rel="stylesheet" href="kc-dynamic-island-status.css?v=20261127-soft-chime5">
-<link rel="stylesheet" href="kc-mobile-visual-glitch-fix.css?v=20261124-visual-fix2">
-<link rel="stylesheet" href="kc-home-profile-motion-cleanup.css?v=20261124-motion-cleanup1">
-<link rel="stylesheet" href="kc-final-mobile-motion-polish.css?v=20261124-home-event-carousel-fix1">
-<link rel="stylesheet" href="kc-profile-card-visibility-fix.css?v=20261125-profile-visible1">
-<link rel="stylesheet" href="kc-more-brand-animation-fix.css?v=20261125-more-brand-centering1">
-<link rel="stylesheet" href="kc-home-carousel-artwork-final.css?v=20261125-home-artwork3">
-<link rel="stylesheet" href="kc-home-cinematic-carousel.css?v=20261125-cinematic1">
-<link rel="stylesheet" href="kc-profile-premium-face-fix.css?v=20261126-qr-frame-tight2">
-<link rel="stylesheet" href="kc-home-more-premium-fix.css?v=20261125-event-start-confetti2">
-<link rel="stylesheet" href="kc-more-menu-banner-recovery.css?v=20261125-visible-brand-banner1">
-<link rel="stylesheet" href="kc-desktop-hamburger-more-reference.css?v=20261126-desktop-menu-ref1">
-<link rel="stylesheet" href="kc-mobile-hamburger-more-reference.css?v=20261126-mobile-menu-ref1">
-<link rel="stylesheet" href="kc-native-touch-behavior.css?v=20261125-native-touch1">
-<link rel="stylesheet" href="kc-final-android-render-fix.css?v=20261126-final1">
-<link rel="stylesheet" href="kc-desktop-final-parity.css?v=20261126-mobile-drawer-redesign1">
-<link rel="stylesheet" href="kc-desktop-complete-redesign.css?v=20261126-desktop-complete1">
-  <link rel="stylesheet" href="kc-mobile-drawer-final.css?v=20261128-drawer-watermark1">
-<link rel="stylesheet" href="events-reference-ui.css?v=20261127-ref-ui1">
-<link rel="stylesheet" href="kc-home-feed-card-polish.css?v=20261127-feed-polish1">\n<link rel="stylesheet" href="kc-more-cinematic-carousel.css?v=20261128-announcement-layout-v3">
-<link rel="stylesheet" href="kc-event-card-mobile-fix.css?v=20261127-mobile-card-fix1">
-<link rel="stylesheet" href="kc-rehearsals-visual-isolation.css?v=20261127-rehearsal-isolation1">
-<link rel="stylesheet" href="kc-more-android-layout-hotfix.css?v=20261128-more-android-fix1">
-<link rel="stylesheet" href="kc-events-rehearsals-mobile-polish.css?v=20261128-mobile-events-rehearsals1">
-<link rel="stylesheet" href="kc-attendance-status-colors.css?v=20261128-attendance-semantic-colors1">
-<link rel="stylesheet" href="kc-memory-collapsed-composer.css?v=20261128-add-memory-button1">
-<link rel="stylesheet" href="kc-birthday-celebration.css?v=20261130-birthday-card1">
-<link rel="stylesheet" href="kc-vibe-drop.css?v=20261130-v1">
-<link rel="stylesheet" href="kc-role-badges.css?v=20261130-role-textflow3">
-<link rel="stylesheet" href="crew-runner-launch.css?v=20261130-1">
-<link rel="stylesheet" href="kc-operations-upgrades.css?v=20261130-operations1">
-<link rel="stylesheet" href="kinetic-music.css?v=20261130-homequick1">
 </head>
 <body>
-<div id="appRoot">
-  <div class="shell">
-    <header class="kc-mobile-topbar" aria-label="App controls">
-      <button type="button" id="menuToggle" class="kc-menu-button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-      <div class="kc-header-actions"><button type="button" class="kc-header-notifications" data-view="notifications" aria-label="Notifications"></button><button type="button" class="kc-header-profile" data-view="profile" aria-label="Your profile">KC</button></div>
-    </header>
-    <aside class="side" id="sidebar">
-      <div class="brand"><img class="brand-logo" src="kinetic-crew-logo.svg" alt="Kinetic Crew" width="44" height="44" decoding="async" fetchpriority="high"><div><b>KINETIC <i>CREW</i></b><small>KINETIC CREW / 01</small></div>
-      </div>
-      <div class="workspace"><span>⌘</span><div><b>Main Crew Space</b><small>Dance · Community</small></div><span>⌄</span></div>
-      <div class="navtitle">WORKSPACE</div>
-      <nav id="nav"></nav>
-      <div class="sidebottom"><div class="motto"><span>✦</span><b>Keep the energy up.</b><p>Every rehearsal is a step toward something bigger.</p><div class="meter"><i></i></div></div><div class="profile"><div class="avatar" id="avatar">KC</div><div><b id="profileName">Crew Member</b><small id="profileRole">Member</small></div><button id="logout" title="Sign out">↗</button></div></div>
-    </aside>
-    <div id="navShade" class="navshade"></div>
-    <main>
-      <section id="app" class="content" aria-live="polite"><div class="kc-start-loading">Opening Kinetic Crew…</div></section>
-      <footer><span><img class="brand-logo" src="kinetic-crew-logo.svg" alt="Kinetic Crew" width="44" height="44" decoding="async" fetchpriority="high"> KINETIC CREW · BUILT TO MOVE TOGETHER</span><span>KINETIC CREW <b>v1.4.8</b></span><span><a href="/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">About KINETIC CREW</a></span></footer>
-    </main>
-  </div>
-</div>
-<div id="modalRoot"></div>
-<div id="toast" class="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-<script src="config.js" defer></script>
-<script src="supabase-client.js?v=20261112-persistent-session1" defer></script>
-<script src="kc-offline-vault.js?v=20261117-v1" defer></script>
-<script src="brand-logo.js?v=20261124-share-card-brand1" defer></script>
-<script src="theme.js?v=20261117-moon-sun1" defer></script>
-<script type="module" src="push-notifications.js?v=20261128-alert-redirect2"></script>
-<script>
-window.addEventListener('error',function(e){
- if(e.filename&&/app\.js(?:\?|$)/.test(e.filename)){
-  const root=document.getElementById('app');
-  if(root&&root.textContent.includes('Opening Kinetic Crew')){
-   const detail=String(e.message||'Unknown JavaScript error')+' (line '+String(e.lineno||'?')+', column '+String(e.colno||'?')+')';
-   root.innerHTML='<div class="kc-start-error" role="alert"><strong>Kinetic Crew could not start</strong><p>The startup script raised an error. Share the diagnostic below with the administrator.</p><pre id="kc-start-diagnostic" style="white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font-size:12px;max-width:100%;opacity:.85"></pre><button type="button" onclick="location.reload()">Reload app</button></div>';
-   const detailNode=document.getElementById('kc-start-diagnostic');if(detailNode)detailNode.textContent=detail;
-  }
- }
-},true);
-window.addEventListener('unhandledrejection',function(e){
- const root=document.getElementById('app');
- if(root&&root.textContent.includes('Opening Kinetic Crew')){
-  const detail=String(e.reason?.stack||e.reason?.message||e.reason||'Unknown promise rejection');
-  root.innerHTML='<div class="kc-start-error" role="alert"><strong>Kinetic Crew could not start</strong><p>Startup promise failed. Share this diagnostic with the administrator.</p><pre id="kc-start-diagnostic" style="white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font-size:12px;max-width:100%;opacity:.85"></pre><button type="button" onclick="location.reload()">Reload app</button></div>';
-  const detailNode=document.getElementById('kc-start-diagnostic');if(detailNode)detailNode.textContent=detail.slice(0,1200);
- }
-});
-</script>
-<script src="kc-transition.js?v=20261112-smoothfade3" defer></script>
-<script src="kc-profile-liquid.js?v=20261111-liquidprofile1" defer></script>
-<script src="kc-file-export.js?v=20261124-native-xlsx1"></script>
-<script src="app.js?v=20261130-developer-photo-picker-fix2" defer></script>
-<script src="kc-voice.js?v=20261123-stable-language-wake1" defer></script>
-<script src="kc-more-ads-admin.js?v=20261122-promotions-admincopy1" defer></script>
-<script src="kc-ads-manager.js?v=20261126-portrait-story-final2" defer></script>
-<script>
-setTimeout(function(){const root=document.getElementById('app');if(root&&root.textContent.includes('Opening Kinetic Crew')){root.innerHTML='<div class="kc-start-error" role="alert"><strong>Kinetic Crew is taking too long to start</strong><p>The app script did not finish loading. Check your connection and retry.</p><button type="button" onclick="location.reload()">Reload app</button></div>'; }},22000);
-</script>
-\n<script src="kc-meet.js?v=20261123-meet-category-conditional1" defer></script>
-<script src="kc-more-event-ads.js?v=20261128-announcement-layout-v3" defer></script>
-<script src="kc-ad-experiences.js?v=20261124-fullscreen-frequency1" defer></script>
-<script src="kinetic-gram-experience.js?v=20261116-gram-chat1" defer></script>
-<script src="kinetic-gram-chat.js?v=20261128-chat-actions1" defer></script>
-<script src="gram-onboarding.js?v=20261112-one-video2" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
-<script src="global-search.js?v=20261112-recent-five1" defer></script>
-<script src="crew-enhancements.js?v=20261130-operations1" defer></script>
-<script src="kinetic-music.js?v=20261130-music1" defer></script>
-<script src="mobile-dock.js?v=20261128-gram-dock-navigation1" defer></script>
-<script src="desktop-mobile-parity.js?v=20261126-mobile-guard1" defer></script>
-<script>
-(function(){
- function clean(node){
-  if(!node)return;
-  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
-  const remove=[];
-  while(walker.nextNode()){
-   const t=walker.currentNode;
-   if(/\\\\[nr]/.test(t.nodeValue||'') && /^[\\s\\\\nr]+$/.test(t.nodeValue||''))remove.push(t);
-  }
-  remove.forEach(t=>t.parentNode&&t.parentNode.removeChild(t));
- }
- function start(){
-  clean(document.body);
-  new MutationObserver(records=>records.forEach(r=>{
-   r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE){if(/\\\\[nr]/.test(n.nodeValue||'')&&/^[\\s\\\\nr]+$/.test(n.nodeValue||''))n.remove();}else if(n.nodeType===Node.ELEMENT_NODE)clean(n);});
-  })).observe(document.body,{childList:true,subtree:true});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();
-</script>
-<script>
-(()=>{const slash=String.fromCharCode(92);const clean=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){const n=w.currentNode,v=n.nodeValue||'';const z=v.split(slash+'n').join('').split(slash+'r').join('');if(z.trim()===''&&z!==v)nodes.push(n);}nodes.forEach(n=>n.remove());};clean(document.body);new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE){const v=n.nodeValue||'',z=v.split(slash+'n').join('').split(slash+'r').join('');if(z.trim()===''&&z!==v)n.remove();}else if(n.nodeType===Node.ELEMENT_NODE)clean(n);}))).observe(document.body,{childList:true,subtree:true});})();
-</script>
-<script src="kc-home-text-cleanup.js?v=20261114-home-cleanup1" defer></script>
-<script src="kc-vibe-drop-studio.js?v=20261130-v1" defer></script>
-</body>
-</html>
+<header><nav class="wrap" aria-label="Official KINETIC CREW navigation">
+<a class="brand" href="/" aria-label="KINETIC CREW home"><img src="/kinetic-crew-logo.svg" alt="KINETIC CREW logo"><span>KINETIC CREW</span></a>
+<div class="navlinks"><a href="#about">About</a><a href="#connect">Official links</a><a class="app" href="/app">Crew App ↗</a></div>
+</nav></header>
+<main>
+<section class="wrap hero">
+<div><div class="eyebrow">VIT-AP UNIVERSITY · STUDENT COMMUNITY</div>
+<h1>Move as one.<br><span>KINETIC CREW.</span></h1>
+<p class="lead">A student dance and performance community at VIT-AP University. Built around practice, performances and teamwork.</p>
+<div class="heroActions"><a class="primary" href="/app">Open Crew App ↗</a><a class="secondary" href="/audition-info.html">Audition process</a></div></div>
+<div class="logoPanel"><img src="/kinetic-crew-logo.svg" alt="Official KINETIC CREW logo"></div>
+</section>
+<section class="wrap linksSection" id="connect" style="padding-top:0"><h2>Connect with KINETIC CREW</h2>
+<div class="officialLinks">
+<a class="linkCard" href="https://www.youtube.com/@kinetic_crew" target="_blank" rel="noopener noreferrer"><strong><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg> YouTube</strong><span>@kinetic_crew</span></a>
+<a class="linkCard" href="https://www.instagram.com/kinetic.crew_/" target="_blank" rel="noopener noreferrer"><strong><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg> Instagram</strong><span>@kinetic.crew_</span></a>
+<a class="linkCard" href="https://mail.google.com/mail/?view=cm&fs=1&to=kineticcreww@gmail.com" target="_blank" rel="noopener noreferrer"><strong><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg> Email</strong><span>kineticcreww@gmail.com</span></a>
+<a class="linkCard" href="https://maps.app.goo.gl/8nwfdvsG5zJKKW7s9" target="_blank" rel="noopener noreferrer"><strong><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg> Campus location</strong><span>VIT-AP University · Open Maps</span></a>
+</div></section>
+<section class="wrap info" id="about"><div class="eyebrow">ABOUT THE CREW</div><h2>Dance. Perform. Connect.</h2><p>KINETIC CREW brings students together through dance and shared campus activities. Members practise, prepare performances and build their skills as a team.</p></section>
+<section class="wrap linksSection" id="official"><h2>Official pages</h2>
+<div class="officialLinks">
+<a class="linkCard" href="/"><strong>Crew App <span class="arrow">↗</span></strong><span>Member access and crew updates</span></a>
+<a class="linkCard" href="/audition-application.html"><strong>Auditions <span class="arrow">↗</span></strong><span>Audition application information</span></a>
+<a class="linkCard" href="/ads-request.html"><strong>Advertise with us <span class="arrow">↗</span></strong><span>Official advertising enquiries</span></a>
+</div></section>
+</main>
+<footer class="wrap"><span>© <span id="year">2026</span> KINETIC CREW · VIT-AP UNIVERSITY</span><a href="/">Crew App ↗</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="/config.js" defer></script><script src="/supabase-client.js?v=20261112-persistent-session1" defer></script><script src="/brand-logo.js?v=20261129-global-logo-publish1" defer></script>
+<script>document.getElementById('year').textContent=String(new Date().getFullYear());</script>
+</body></html>
