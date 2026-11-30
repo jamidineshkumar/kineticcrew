@@ -1,0 +1,45 @@
+/* Kinetic Crew role identity badges — semantic colours with restrained motion. */
+.role-pill,.roletag{
+  position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;isolation:isolate;overflow:hidden;white-space:nowrap;
+  min-height:32px;padding:7px 13px!important;border-radius:999px!important;
+  font-size:12px!important;font-weight:750!important;letter-spacing:.015em;
+  line-height:1.15!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background-size:220% 220%!important;
+  animation:kcRoleGradient 7s ease-in-out infinite,kcRoleGlow 3.8s ease-in-out infinite;
+  transition:transform .22s ease,filter .22s ease,border-color .22s ease;
+}
+.role-pill::before,.roletag::before{
+  content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;
+  background:currentColor;box-shadow:0 0 9px currentColor;opacity:.95;
+}
+.role-pill::after,.roletag::after{
+  content:"";position:absolute;inset:-60% auto -60% -45%;width:32%;
+  transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);
+  animation:kcRoleShimmer 5.5s ease-in-out infinite;pointer-events:none;z-index:-1;
+}
+.role-pill.super_admin,.roletag.super_admin{
+  color:#ffe6a0!important;border:1px solid rgba(255,207,105,.48)!important;
+  background-image:linear-gradient(115deg,rgba(114,74,24,.55),rgba(115,67,151,.48),rgba(174,119,46,.52))!important;
+  box-shadow:0 0 0 1px rgba(255,214,126,.06),0 0 17px rgba(240,183,81,.16),inset 0 1px rgba(255,255,255,.12)!important;
+}
+.role-pill.admin,.roletag.admin{
+  color:#a8eaff!important;border:1px solid rgba(89,202,255,.42)!important;
+  background-image:linear-gradient(115deg,rgba(21,91,133,.5),rgba(41,117,151,.38),rgba(74,77,165,.45))!important;
+  box-shadow:0 0 0 1px rgba(104,212,255,.05),0 0 15px rgba(62,185,245,.13),inset 0 1px rgba(255,255,255,.12)!important;
+}
+.role-pill.member,.roletag.member{
+  color:#a9f5d2!important;border:1px solid rgba(88,226,165,.38)!important;
+  background-image:linear-gradient(115deg,rgba(25,112,83,.48),rgba(37,126,103,.36),rgba(44,111,134,.42))!important;
+  box-shadow:0 0 0 1px rgba(102,237,177,.04),0 0 14px rgba(61,207,145,.11),inset 0 1px rgba(255,255,255,.1)!important;
+}
+.role-pill.audition_participant,.roletag.audition_participant{
+  color:#ffc2e8!important;border:1px solid rgba(246,128,207,.42)!important;
+  background-image:linear-gradient(115deg,rgba(137,54,120,.5),rgba(146,70,147,.4),rgba(91,78,159,.45))!important;
+  box-shadow:0 0 0 1px rgba(255,142,219,.05),0 0 15px rgba(231,94,190,.13),inset 0 1px rgba(255,255,255,.12)!important;
+}
+.role-pill:hover,.roletag:hover{transform:translateY(-1px);filter:brightness(1.12)}
+@keyframes kcRoleGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes kcRoleGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@keyframes kcRoleShimmer{0%,72%,100%{left:-45%;opacity:0}78%{opacity:.9}92%{left:125%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.role-pill,.roletag,.role-pill::after,.roletag::after{animation:none!important;transition:none!important}}
