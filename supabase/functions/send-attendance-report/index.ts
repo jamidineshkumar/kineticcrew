@@ -127,7 +127,8 @@ Deno.serve(async(req:Request)=>{
        const eventMap=new Map((events||[]).map((e:any)=>[String(e.id),e]));
        const attendanceMap=new Map((attendanceRows||[]).map((a:any)=>[String(a.event_id)+"|"+String(a.member_id),a]));
        const finalizedSet=new Set((finalizedRows||[]).map((x:any)=>String(x.event_id)));
-       let allRows=(registrations||[]).map((r:any)=>{const p=r.crew_profiles||{},ev=eventMap.get(String(r.event_id)),a=attendanceMap.get(String(r.event_id)+"|"+String(r.member_id));if(!ev)return null;return {member_id:String(r.member_id),name:String(ev.title||"Kinetic Crew event")+" — "+String(p.name||"Crew member"),status:String(a?.status||(finalizedSet.has(String(r.event_id))?"absent":"pending")),marked_at:a?.marked_at||null,event_date:ev.starts_at||r.registered_at||null};}).filter(Boolean);
+       const nowMs=Date.now();
+       let allRows=(registrations||[]).map((r:any)=>{const p=r.crew_profiles||{},ev=eventMap.get(String(r.event_id)),a:any=attendanceMap.get(String(r.event_id)+"|"+String(r.member_id));if(!ev)return null;const eventDate=ev.starts_at||r.registered_at||null,eventMs=eventDate?new Date(eventDate).getTime():NaN,markedMs=a?.marked_at?new Date(a.marked_at).getTime():NaN;if(!Number.isFinite(eventMs)||(eventMs>nowMs&&(!Number.isFinite(markedMs)||markedMs>nowMs)))return null;return {member_id:String(r.member_id),name:String(ev.title||"Kinetic Crew event")+" — "+String(p.name||"Crew member"),status:String(a?.status||(finalizedSet.has(String(r.event_id))?"absent":"pending")),marked_at:a?.marked_at||null,event_date:eventDate};}).filter(Boolean);
        scope=role==="member"?"personal":"complete";
        if(scope==="personal")allRows=allRows.filter((r:any)=>r.member_id===user.id);
        if(!allRows.length)return json({error:"No recorded attendance history was found yet."},404);
@@ -140,7 +141,7 @@ Deno.serve(async(req:Request)=>{
     const joinedAt=historyStartAt&&Number.isFinite(new Date(historyStartAt).getTime())?new Date(historyStartAt).toISOString():null;
     const nowIso=new Date().toISOString();
     const [{data:events,error:eventError},{data:registrations,error:regError},{data:attendanceRows,error:attError},{data:finalizedRows,error:finalError}]=await Promise.all([
-     db.from("crew_events").select("id,title,location,starts_at").lte("starts_at",nowIso).order("starts_at",{ascending:true}),
+     db.from("crew_events").select("id,title,location,starts_at").order("starts_at",{ascending:true}),
      db.from("crew_registrations").select("event_id,member_id,registered_at").eq("member_id",user.id),
      db.from("crew_attendance").select("event_id,member_id,status,marked_at").eq("member_id",user.id),
      db.from("crew_event_finalizations").select("event_id")
@@ -155,9 +156,9 @@ Deno.serve(async(req:Request)=>{
      if(!ev)return null;
      const when=ev.starts_at||r.registered_at||null;
      const eventMs=when?new Date(when).getTime():NaN;
-     if(!Number.isFinite(eventMs)||eventMs>todayMs||(joinedAt&&eventMs<new Date(joinedAt).getTime()))return null;
-     if(/\\btest\\b/i.test(String(ev.title||"")))return null;
      const a:any=attendanceMap.get(String(r.event_id));
+     const markedMs=a?.marked_at?new Date(a.marked_at).getTime():NaN;
+     if(!Number.isFinite(eventMs)||(eventMs>todayMs&&(!Number.isFinite(markedMs)||markedMs>todayMs))||(joinedAt&&eventMs<new Date(joinedAt).getTime()))return null;
      return {member_id:user.id,event_id:String(r.event_id),event_title:String(ev.title||"Crew event"),event_date:when,status:String(a?.status||(finalizedSet.has(String(r.event_id))?"absent":"pending")),marked_at:a?.marked_at||null};
     }).filter(Boolean).sort((a:any,b:any)=>new Date(b.event_date).getTime()-new Date(a.event_date).getTime());
     if(!roster.length)return json({error:"No past attendance history was found for your Kinetic Crew account yet."},404);
