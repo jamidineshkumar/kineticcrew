@@ -129,3 +129,12 @@ The Super Admin can then promote the intended Admin account from Crew Directory.
 - Password authentication is handled by Supabase Auth.
 - Username-to-email resolution happens inside the Edge Function using the server-side service-role secret.
 - Crew tables revoke direct browser-role access and use the server-side `crew_api` function for role-checked operations.
+
+
+## Kinetic Music (2026-11-30)
+
+- Added the separate Kinetic Music feature with member song suggestions, admin approval/rejection, member voting, and an approved shared library.
+- Supports YouTube and Spotify source links plus admin-only licensed audio uploads to the private `kc-music-audio` bucket (25 MB maximum).
+- Adds admin-managed general, rehearsal, performance, and event playlists/setlists, with song ordering controls and member visibility for published lists.
+- Database migration: `20261130130053_kinetic_music_library_playlists_and_votes.sql`. Tables use RLS; members can submit and vote, while playlist management and audio uploads are restricted to admins/super admins.
+- Home screen includes shortcuts to existing Events, Rehearsals, Crew Members, Kinetic Gram and Wardrobe features plus the new Kinetic Music page.
