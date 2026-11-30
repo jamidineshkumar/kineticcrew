@@ -19,3 +19,5 @@
 .kc-vibe-publish button{min-height:43px;font-size:11px}
 .kc-vibe-note{font-size:10px;line-height:1.45;color:var(--muted,#aaa6b3)}
 @media(max-width:420px){.kc-vibe-template-grid{grid-template-columns:1fr}.kc-vibe-publish{grid-template-columns:1fr}}
+
+.kc-vibe-status{min-height:18px;margin:0;color:#8ce9d2;font-size:11px;line-height:1.45}
