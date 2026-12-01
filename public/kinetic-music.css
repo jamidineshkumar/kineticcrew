@@ -15,3 +15,36 @@
 
 /* Home: keep the three requested shortcuts directly beneath the featured banner. */
 .kc-home-bottom-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 20px;width:100%}.kc-home-bottom-actions button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:13px 7px;border:1px solid var(--border,rgba(255,255,255,.14));border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));color:inherit;cursor:pointer}.kc-home-bottom-actions button span{font-size:21px;line-height:1;color:#ff9c83}.kc-home-bottom-actions button b{font-size:11px;line-height:1.2;text-align:center;white-space:nowrap}@media(min-width:700px){.kc-home-bottom-actions{max-width:560px}}
+
+/* Kinetic Music: compact, task-focused layout */
+.kc-music-page{max-width:760px;padding:14px}
+.kc-music-hero{padding:17px 20px;border-radius:17px;min-height:0}
+.kc-music-hero h1{font-size:clamp(27px,5vw,38px);margin:4px 0}
+.kc-music-hero p{font-size:12px}
+.kc-music-mark{font-size:48px}
+.kc-music-tabs{margin:10px 0;padding:5px;gap:6px}
+.kc-music-tabs button{flex:1;padding:9px 8px;font-size:12px}
+.kc-music-content{gap:9px}
+.kc-music-heading{margin:3px 0 7px;align-items:center}
+.kc-music-heading h2{font-size:19px;margin:0 0 3px}
+.kc-music-heading p{font-size:12px}
+.kc-music-track{padding:10px 12px;border-radius:13px;gap:10px}
+.kc-music-art{width:38px;height:38px;flex-basis:38px;font-size:21px;border-radius:10px}
+.kc-music-track-top b{font-size:13px}
+.kc-music-actions{margin-top:5px}
+.kc-music-actions a,.kc-music-actions button{padding:5px 8px;font-size:11px}
+.kc-music-form{padding:13px;gap:9px;border-radius:14px}
+.kc-music-form label{gap:5px;font-size:12px}
+.kc-music-form input{padding:10px 11px}
+.kc-music-button{padding:10px 13px}
+.kc-music-note{font-size:11px;color:#bcb5c4;margin:0}
+.kc-music-more{width:100%;padding:10px;border:1px solid #ffffff24;border-radius:11px;background:#ffffff08;color:inherit;font-weight:700}
+@media(max-width:600px){
+ .kc-music-page{padding:10px}
+ .kc-music-hero{padding:14px 15px}
+ .kc-music-mark{font-size:36px}
+ .kc-music-tabs button{font-size:11px;padding:9px 5px}
+ .kc-music-track{align-items:center}
+ .kc-music-track-info{min-width:0}
+ .kc-music-track-top{align-items:center}
+}
