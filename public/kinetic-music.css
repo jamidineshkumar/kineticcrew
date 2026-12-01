@@ -157,3 +157,11 @@
 .kc-queue-row:has(.kc-queue-event-request){align-items:flex-start}
 .kc-queue-row:has(.kc-queue-event-request)>.kc-queue-play{align-self:center}
 @media(max-width:600px){.kc-queue-event-request form{flex-direction:column}.kc-queue-event-request select,.kc-queue-event-request button{width:100%}}
+
+
+.kc-event-setlist{margin:7px 0;border:1px solid rgba(226,174,204,.15);border-radius:11px;background:rgba(255,255,255,.025);overflow:hidden}
+.kc-event-setlist summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;color:#eee0ec;font-size:11px;font-weight:700;cursor:pointer;list-style:none}
+.kc-event-setlist summary::-webkit-details-marker{display:none}
+.kc-event-setlist summary small{color:#b7a1b5;font-size:9px;font-weight:500}
+.kc-event-setlist>div{display:grid;gap:6px;padding:0 12px 10px}
+.kc-event-setlist>div span{padding:6px 8px;border-left:2px solid rgba(218,157,200,.45);background:rgba(255,255,255,.025);border-radius:0 6px 6px 0;color:#cfc4d0;font-size:10px}
