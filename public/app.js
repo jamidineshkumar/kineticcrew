@@ -221,8 +221,10 @@ function kcConfirmDialog({title='Are you sure?',message='This action cannot be u
 
 window.kcConfirmDialog=kcConfirmDialog;
 
-/* Multi-account menu: store account identifiers only; never persist passwords or refresh tokens. */
+/* Multi-account menu: keep account identifiers on-device; keep alternate sessions in memory only.
+   Passwords and refresh tokens are never written to localStorage or other persistent storage. */
 const KC_ACCOUNT_LIST_KEY='kc_saved_account_emails_v1';
+const kcAccountSessions=new Map();
 function kcRememberSignedInAccount(user){
  if(!user?.email)return;
  try{
@@ -232,15 +234,42 @@ function kcRememberSignedInAccount(user){
   localStorage.setItem(KC_ACCOUNT_LIST_KEY,JSON.stringify(next));
  }catch(error){console.warn('Could not save account list:',error);}
 }
+async function kcCacheCurrentAccountSession(){
+ try{
+  const result=await auth.getSession(),session=result?.data?.session;
+  const email=String(session?.user?.email||S.user?.email||'').trim().toLowerCase();
+  if(session?.access_token&&session?.refresh_token&&email)kcAccountSessions.set(email,session);
+ }catch(error){console.warn('Could not cache active profile session:',error);}
+}
+async function kcSwitchToCachedAccount(email){
+ const target=kcAccountSessions.get(email);
+ if(!target?.access_token||!target?.refresh_token)return false;
+ await kcCacheCurrentAccountSession();
+ try{
+  const result=await auth.setSession({access_token:target.access_token,refresh_token:target.refresh_token});
+  if(result.error)throw result.error;
+  if(result.data?.session)kcAccountSessions.set(email,result.data.session);
+  S.profileDashboard=null;S.profileSocial=null;
+  await refresh();
+  await kcCacheCurrentAccountSession();
+  notice('Switched to '+(S.user?.name||email)+'.');
+  return true;
+ }catch(error){
+  kcAccountSessions.delete(email);
+  console.warn('Saved profile session expired; sign-in is required again:',error);
+  return false;
+ }
+}
 function kcOpenAccountSwitcher(){
  const root=$('#modalRoot');if(!root||!S.user)return;
+ void kcCacheCurrentAccountSession();
  let accounts=[];
  try{const parsed=JSON.parse(localStorage.getItem(KC_ACCOUNT_LIST_KEY)||'[]');accounts=Array.isArray(parsed)?parsed:[];}catch{}
  const current=String(S.user.email||'').trim().toLowerCase();
  const valid=accounts.map(value=>String(value||'').trim().toLowerCase()).filter(email=>email.includes('@')&&email.split('@')[1]?.includes('.'));
  const rows=[...new Set([current,...valid].filter(Boolean))];
- localStorage.setItem(KC_ACCOUNT_LIST_KEY,JSON.stringify(rows));
- root.innerHTML='<div class="modalback" id="kcAccountBackdrop"><section class="modal kc-account-modal" role="dialog" aria-modal="true" aria-labelledby="kcAccountTitle"><button type="button" class="icon-button" id="kcAccountClose" aria-label="Close">×</button><span class="kc-confirm-kicker">KINETIC CREW / ACCOUNTS</span><h2 id="kcAccountTitle">Switch profile</h2><p class="hint">Choose an account or add another crew account. For security, enter its password when switching.</p><div class="kc-account-list">'+rows.map(email=>'<div class="kc-account-entry"><button type="button" class="kc-account-row" data-kc-account-email="'+esc(email)+'"><span class="kc-account-avatar">'+esc(initials(email.split('@')[0]))+'</span><span><b>'+esc(email===current?(S.user.name||email):email)+'</b><small>'+esc(email)+'</small></span><i>'+(email===current?'CURRENT':'↗')+'</i></button>'+(email!==current?'<button type="button" class="kc-account-remove" data-kc-remove-account="'+esc(email)+'" aria-label="Remove '+esc(email)+' from saved profiles" title="Remove saved profile">Remove</button>':'')+'</div>').join('')+'</div><button type="button" class="primary full" id="kcAddAccount">＋ Add profile</button><form id="kcAccountLogin" class="kc-account-login" hidden><label class="field">Email address<input name="email" type="email" autocomplete="username" required></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary full">Continue to profile →</button><button type="button" class="outline full" id="kcAccountCancel">Cancel</button><p class="hint" id="kcAccountError" role="alert"></p></form></section></div>';
+ try{localStorage.setItem(KC_ACCOUNT_LIST_KEY,JSON.stringify(rows));}catch{}
+ root.innerHTML='<div class="modalback" id="kcAccountBackdrop"><section class="modal kc-account-modal" role="dialog" aria-modal="true" aria-labelledby="kcAccountTitle"><button type="button" class="icon-button" id="kcAccountClose" aria-label="Close">×</button><span class="kc-confirm-kicker">KINETIC CREW / ACCOUNTS</span><h2 id="kcAccountTitle">Switch profile</h2><p class="hint">Switch between profiles already signed in on this app without entering the password again. A profile may ask you to sign in once if its session has expired. Adding a new profile still requires sign-in.</p><div class="kc-account-list">'+rows.map(email=>'<div class="kc-account-entry"><button type="button" class="kc-account-row" data-kc-account-email="'+esc(email)+'"><span class="kc-account-avatar">'+esc(initials(email.split('@')[0]))+'</span><span><b>'+esc(email===current?(S.user.name||email):email)+'</b><small>'+esc(email)+'</small></span><i>'+(email===current?'CURRENT':(kcAccountSessions.has(email)?'READY':'SIGN IN'))+'</i></button>'+(email!==current?'<button type="button" class="kc-account-remove" data-kc-remove-account="'+esc(email)+'" aria-label="Remove '+esc(email)+' from saved profiles" title="Remove saved profile">Remove</button>':'')+'</div>').join('')+'</div><button type="button" class="primary full" id="kcAddAccount">＋ Add profile</button><form id="kcAccountLogin" class="kc-account-login" hidden><label class="field">Email address<input name="email" type="email" autocomplete="username" required></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary full">Continue to profile →</button><button type="button" class="outline full" id="kcAccountCancel">Cancel</button><p class="hint" id="kcAccountError" role="alert"></p></form></section></div>';
  const close=()=>{root.innerHTML='';};
  const form=$('#kcAccountLogin'),emailInput=form?.elements.namedItem('email');
  const showLogin=email=>{form.hidden=false;emailInput.value=email||'';emailInput.readOnly=!!email;form.elements.namedItem('password').value='';form.querySelector('input[type="password"]')?.focus();};
@@ -253,11 +282,16 @@ function kcOpenAccountSwitcher(){
   if(!await kcConfirmDialog({title:'Remove saved profile?',message:'Remove '+email+' from saved profiles on this device? The actual Kinetic Crew account will not be deleted.',confirmText:'Remove profile',danger:true}))return;
   const saved=rows.filter(item=>item!==email);
   try{localStorage.setItem(KC_ACCOUNT_LIST_KEY,JSON.stringify(saved));}catch(error){console.warn('Could not remove saved account:',error);}
+  kcAccountSessions.delete(email);
   kcOpenAccountSwitcher();
  }));
- root.querySelectorAll('[data-kc-account-email]').forEach(button=>button.addEventListener('click',()=>{
+ root.querySelectorAll('[data-kc-account-email]').forEach(button=>button.addEventListener('click',async()=>{
   const email=button.dataset.kcAccountEmail;
   if(email===current){close();go('profile');return;}
+  button.disabled=true;
+  const switched=await kcSwitchToCachedAccount(email);
+  if(switched){close();return;}
+  button.disabled=false;
   showLogin(email);
  }));
  $('#kcAddAccount')?.addEventListener('click',()=>showLogin(''));
@@ -269,11 +303,14 @@ function kcOpenAccountSwitcher(){
   if(!email||!password)return;
   submit.disabled=true;submit.textContent='Signing in…';errorNode.textContent='';
   try{
+   await kcCacheCurrentAccountSession();
    const result=await auth.signInWithPassword({email,password});
    if(result.error)throw result.error;
    kcRememberSignedInAccount(result.data?.user||{email});
+   if(result.data?.session)kcAccountSessions.set(email,result.data.session);
    close();S.profileDashboard=null;S.profileSocial=null;
    await refresh();
+   await kcCacheCurrentAccountSession();
    notice('Switched to '+(S.user?.name||email)+'.');
   }catch(error){errorNode.textContent=error.message||'Could not sign in to this profile.';}
   finally{if(submit.isConnected){submit.disabled=false;submit.textContent='Continue to profile →';}}
