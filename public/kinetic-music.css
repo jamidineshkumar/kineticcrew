@@ -144,3 +144,16 @@
 
 .kc-queue-reject{border:1px solid rgba(238,133,133,.25);border-radius:9px;background:rgba(185,77,77,.09);color:#efaaaa;padding:7px 9px;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer}
 .kc-queue-row button:disabled,.kc-queue-upload:has(input:disabled){opacity:.55;pointer-events:none}
+
+
+/* Compact event-list request controls */
+.kc-queue-event-request{margin-top:5px;min-width:0}
+.kc-queue-event-request summary{display:inline-flex;align-items:center;cursor:pointer;color:#dfacd1;font-size:10px;font-weight:700;list-style:none}
+.kc-queue-event-request summary::-webkit-details-marker{display:none}
+.kc-queue-event-request form{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.kc-queue-event-request select{flex:1;min-width:140px;max-width:100%;padding:8px 9px;border:1px solid rgba(226,174,204,.22);border-radius:9px;background:#17151c;color:#eee;font-size:11px}
+.kc-queue-event-request button{padding:8px 10px;border:1px solid rgba(222,171,210,.24);border-radius:9px;background:rgba(210,151,194,.1);color:#e8b5d9;font-size:10px;font-weight:700}
+.kc-queue-request-state{color:#dfb88c!important;font-size:9px!important}
+.kc-queue-row:has(.kc-queue-event-request){align-items:flex-start}
+.kc-queue-row:has(.kc-queue-event-request)>.kc-queue-play{align-self:center}
+@media(max-width:600px){.kc-queue-event-request form{flex-direction:column}.kc-queue-event-request select,.kc-queue-event-request button{width:100%}}
