@@ -141,3 +141,6 @@
  .kc-now-volume input{width:48px}
  .kc-queue-row{padding:9px}
 }
+
+.kc-queue-reject{border:1px solid rgba(238,133,133,.25);border-radius:9px;background:rgba(185,77,77,.09);color:#efaaaa;padding:7px 9px;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer}
+.kc-queue-row button:disabled,.kc-queue-upload:has(input:disabled){opacity:.55;pointer-events:none}
