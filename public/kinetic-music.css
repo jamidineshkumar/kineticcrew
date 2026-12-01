@@ -192,3 +192,105 @@
 .kc-now-player.kc-youtube-track .kc-now-visual{opacity:.9}
 .kc-now-player.kc-youtube-track .kc-now-art{box-shadow:0 0 24px rgba(220,151,206,.25)}
 .kc-now-player.kc-youtube-track .kc-now-controls>button{min-width:42px;min-height:42px}
+
+
+/* KINETIC MUSIC — glass music studio inspired by the supplied three-screen reference */
+.kc-music-studio-page{max-width:1180px!important;padding:10px 14px 22px!important;color:#f8f3ff!important}
+.kc-studio-appbar{display:flex;align-items:center;justify-content:space-between;padding:8px 5px 13px}
+.kc-studio-appbar>div{display:grid;gap:3px}
+.kc-studio-appbar span:first-child{font-size:9px;font-weight:800;letter-spacing:.2em;color:#c7a8ee}
+.kc-studio-appbar b{font-size:23px;letter-spacing:-.04em}
+.kc-studio-appbar b em{font-style:normal;color:#e2a9e8}
+.kc-studio-appmark{font-size:27px;color:#e2a9e8;text-shadow:0 0 20px #be61ff}
+.kc-music-studio-page .kc-music-tabs{margin:0 0 13px;padding:4px;gap:5px;border-radius:15px;background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.13);backdrop-filter:blur(18px)}
+.kc-music-studio-page .kc-music-tabs button{flex:1;padding:8px 9px;font-size:11px;border-radius:11px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08);color:#ddd2ed}
+.kc-music-studio-page .kc-music-tabs button.active{background:linear-gradient(135deg,#bd8de9,#8061c7);color:#fff;box-shadow:0 5px 20px #8e5bd855}
+.kc-music-studio-page .kc-music-content{gap:10px}
+.kc-music-studio{position:relative;isolation:isolate;overflow:hidden;padding:14px 10px 16px;border-radius:24px;background:radial-gradient(ellipse at 13% 10%,rgba(175,91,209,.48),transparent 42%),radial-gradient(ellipse at 82% 84%,rgba(209,68,166,.33),transparent 40%),linear-gradient(135deg,#211044 0%,#27145a 45%,#17102d 100%);box-shadow:0 18px 50px #07030e88,inset 0 1px #ffffff20}
+.kc-music-studio:before,.kc-music-studio:after{content:"";position:absolute;z-index:-1;pointer-events:none;filter:blur(34px);border-radius:50%}
+.kc-music-studio:before{width:190px;height:190px;left:-80px;bottom:2%;background:#a83fb8aa}
+.kc-music-studio:after{width:210px;height:210px;right:-90px;top:-50px;background:#4c55d6aa}
+.kc-studio-heading{display:grid;gap:4px;padding:1px 7px 13px}
+.kc-studio-heading>span{font-size:9px;font-weight:900;letter-spacing:.22em;color:#e6b5ed}
+.kc-studio-heading>b{font-size:20px;letter-spacing:-.025em;color:#fff}
+.kc-studio-heading>small{font-size:9px;letter-spacing:.13em;color:#d0bde3}
+.kc-studio-panels{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) minmax(0,.92fr);gap:12px;align-items:stretch}
+.kc-studio-panel{position:relative;min-width:0;min-height:500px;overflow:hidden;border:1px solid rgba(255,255,255,.42);border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.24),rgba(231,214,255,.11) 52%,rgba(255,255,255,.08));box-shadow:inset 0 1px rgba(255,255,255,.32),0 14px 30px #08031535;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:15px 12px}
+.kc-studio-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,rgba(255,255,255,.12),transparent 42%,rgba(255,255,255,.035))}
+.kc-studio-panel>*{position:relative;z-index:1}
+.kc-studio-panel-head{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:9px;font-weight:900;letter-spacing:.12em;color:#fff}
+.kc-studio-panel-head small{font-size:8px;color:#e4d3f1;letter-spacing:.06em}
+.kc-library-tools{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px;color:#fff;font-size:11px;font-weight:800}
+.kc-library-list{display:grid;gap:3px}
+.kc-library-list .kc-queue-heading{display:none}
+.kc-library-list .kc-queue-row{display:grid;grid-template-columns:27px minmax(0,1fr);gap:8px;margin:5px 0;padding:8px 5px;border:0;border-radius:12px;background:rgba(255,255,255,.09)}
+.kc-library-list .kc-queue-info{gap:3px}
+.kc-library-list .kc-queue-info b{font-size:10px;color:#fff}
+.kc-library-list .kc-queue-info small{font-size:8px;color:#e2d3ef}
+.kc-library-list .kc-queue-play{grid-column:2;justify-self:start;padding:5px 9px;font-size:9px;background:rgba(174,92,220,.35);border-color:#ffffff30;color:#fff}
+.kc-library-list .kc-queue-remove,.kc-library-list .kc-queue-event-request,.kc-library-list .kc-queue-request-state{display:none!important}
+.kc-library-list .kc-music-more{grid-column:1/-1}
+.kc-library-empty{padding:22px 8px;color:#f0dff9;font-size:12px;line-height:1.5;text-align:center}
+.kc-studio-panel .kc-music-upload{margin-top:12px}
+.kc-studio-panel .kc-music-upload summary{color:#f1c5f0;font-size:10px}
+.kc-center-panel{padding:16px 13px;display:flex;flex-direction:column;justify-content:flex-start}
+.kc-center-player-label{display:flex;justify-content:space-between;gap:5px;font-size:9px;font-weight:900;letter-spacing:.13em;color:#fff}
+.kc-center-player-label span{font-size:8px;color:#f2d0f0;white-space:nowrap}
+.kc-center-panel .kc-now-player{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:440px;margin-top:13px;padding:5px 2px 10px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+.kc-center-panel .kc-now-player:after{display:none}
+.kc-center-panel .kc-now-visual{inset:0;opacity:.42}
+.kc-center-panel .kc-player-top{display:none}
+.kc-center-panel .kc-player-art-wrap{display:grid;place-items:center;margin:20px auto 14px}
+.kc-player-art-ring{width:154px;height:154px;display:grid;place-items:center;border-radius:50%;padding:8px;border:2px solid rgba(255,255,255,.44);background:linear-gradient(140deg,rgba(255,255,255,.25),rgba(255,255,255,.05));box-shadow:0 0 0 6px rgba(255,255,255,.07),0 0 35px rgba(223,165,255,.3)}
+.kc-center-panel .kc-now-art{width:100%;height:100%;border-radius:50%;overflow:hidden;border:0;background:radial-gradient(circle,#8c5eaf,#23153c);font-size:42px}
+.kc-center-panel .kc-now-art img{width:100%;height:100%;object-fit:cover}
+.kc-center-panel .kc-now-meta{text-align:center;gap:4px;margin:0 0 12px}
+.kc-center-panel .kc-now-meta b{font-size:17px;white-space:normal}
+.kc-center-panel .kc-now-meta small{font-size:10px;color:#e3d5ef}
+.kc-player-wave{height:48px;display:flex;align-items:center;justify-content:center;gap:2px;margin:3px 0 13px;overflow:hidden}
+.kc-player-wave span{display:block;width:2px;min-width:2px;height:var(--h,18px);border-radius:3px;background:linear-gradient(180deg,#fff,#d7a8f1 65%,#a76bdd);opacity:.9;transform-origin:center;animation:kcWave 850ms ease-in-out infinite alternate;animation-delay:var(--d,0ms)}
+.kc-player-wave span:nth-child(3n){--h:31px}.kc-player-wave span:nth-child(4n){--h:39px}.kc-player-wave span:nth-child(5n){--h:14px}.kc-player-wave span:nth-child(7n){--h:25px}.kc-player-wave span:nth-child(2n){--d:-220ms}.kc-player-wave span:nth-child(3n){--d:-420ms}.kc-player-wave span:nth-child(4n){--d:-610ms}
+@keyframes kcWave{from{transform:scaleY(.35);opacity:.55}to{transform:scaleY(1);opacity:1}}
+.kc-now-player:not(.kc-on-beat) .kc-player-wave span{animation-play-state:paused;transform:scaleY(.55);opacity:.7}
+.kc-center-panel .kc-now-progress{margin-top:auto}
+.kc-center-panel .kc-now-progress input{accent-color:#e7b5f3}
+.kc-center-panel .kc-now-progress>div{font-size:9px;color:#eee0fa}
+.kc-center-panel .kc-now-controls{gap:19px;margin:12px 0 7px}
+.kc-center-panel .kc-now-controls>button{width:32px;height:32px;font-size:15px;color:#fff}
+.kc-center-panel .kc-now-controls>.kc-now-play{width:46px;height:46px;background:linear-gradient(145deg,#f4d4ff,#b45be8);color:#341147;box-shadow:0 0 22px #cf79ff88}
+.kc-center-panel .kc-now-volume{justify-content:center;gap:8px;color:#e8d6f3;font-size:8px;letter-spacing:.1em}
+.kc-center-panel .kc-now-volume input{width:76px;accent-color:#e4b4fa}
+.kc-center-panel .kc-now-embed{position:absolute!important;left:-10000px!important;top:0!important;width:200px!important;height:200px!important;opacity:0!important;pointer-events:none!important}
+.kc-center-panel .kc-now-embed iframe{width:200px!important;height:200px!important}
+.kc-center-panel .kc-now-player.kc-external-track .kc-now-progress{display:flex!important}
+.kc-center-panel .kc-now-player.kc-youtube-track .kc-now-progress{display:none!important}
+.kc-lyrics-panel{text-align:center;display:flex;flex-direction:column;align-items:center}
+.kc-lyrics-art{width:100%;height:165px;display:grid;place-items:center;border-radius:13px;margin:14px 0 18px;background:radial-gradient(circle at 55% 35%,rgba(250,111,157,.8),rgba(110,49,134,.5) 45%,rgba(27,13,53,.8));color:#f8d7ff;font-size:54px;box-shadow:inset 0 0 45px #160a2a66}
+.kc-lyrics-title{font-size:15px;font-weight:900;color:#fff}
+.kc-lyrics-artist{font-size:10px;color:#e1d1ee;margin-top:4px}
+.kc-lyrics-lines{display:grid;gap:11px;margin:auto 0;padding:25px 0;color:#f4eafa;font-size:13px;line-height:1.5;text-align:center}
+.kc-lyrics-lines span:first-child{font-weight:800}
+.kc-lyrics-lines i{font-style:normal;color:#e8b4ff;font-size:24px}
+.kc-lyrics-foot{font-size:8px;letter-spacing:.18em;color:#d3b9e6}
+.kc-studio-dots{display:none}
+.kc-music-studio-page .kc-queue-heading{margin-top:12px}
+@media(max-width:680px){
+ .kc-music-studio-page{padding:7px 10px 18px!important}
+ .kc-studio-appbar{padding:5px 5px 10px}
+ .kc-music-studio{padding:13px 0 12px;border-radius:22px}
+ .kc-studio-heading{padding:0 17px 12px}
+ .kc-studio-panels{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .kc-studio-panels::-webkit-scrollbar{display:none}
+ .kc-studio-panel{flex:0 0 100%;width:100%;min-height:510px;min-width:100%;scroll-snap-align:start;border-radius:19px;padding:16px 15px}
+ .kc-studio-panel:not(.kc-center-panel){min-height:510px}
+ .kc-center-panel{padding:16px 19px}
+ .kc-center-panel .kc-now-player{min-height:440px}
+ .kc-player-art-ring{width:174px;height:174px}
+ .kc-lyrics-art{height:205px}
+ .kc-studio-dots{display:flex;justify-content:center;gap:6px;padding:12px 0 0}
+ .kc-studio-dots span{width:6px;height:6px;border-radius:50%;background:#ffffff55;transition:width .2s,background .2s}
+ .kc-studio-dots span.active{width:20px;border-radius:9px;background:#f1c0fa}
+}
+@media(min-width:681px){
+ .kc-center-panel{transform:translateY(-3px);box-shadow:0 20px 45px #08031555,inset 0 1px #ffffff35}
+}
