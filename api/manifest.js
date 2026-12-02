@@ -42,7 +42,7 @@ module.exports = async function handler(req, res) {
     background_color: '#05050b',
     theme_color: '#05050b',
     description: 'Kinetic Crew — crew events, updates and attendance',
-    icons: [{ src: icon, sizes: '512x512', type: icon.endsWith('.svg') ? 'image/svg+xml' : 'image/png', purpose: 'any maskable' }],
+    icons: [{ src: icon, sizes: '512x512', type: icon.endsWith('.svg') ? 'image/svg+xml' : 'image/png', purpose: 'any' }],
     share_target: {
       action: '/app?share_target=1',
       method: 'GET',
