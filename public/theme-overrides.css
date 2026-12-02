@@ -543,8 +543,8 @@ button.primary:active,.primary:active,.home-hero .primary:active{transform:trans
 .toast{backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
 .brand-logo,.mobile-logo,.hero-brand-logo,.footer-brand-logo,.detail-brand-logo{
  display:block!important;object-fit:contain!important;object-position:center!important;
- background:#fff!important;border:1px solid #ffffffd9!important;border-radius:14px!important;
- padding:3px!important;box-shadow:0 7px 20px #00000018!important;opacity:1!important;visibility:visible!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ padding:0!important;box-shadow:none!important;opacity:1!important;visibility:visible!important;
 }
 .brand-logo{width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;flex:0 0 48px!important}
 .mobile-logo{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex:0 0 38px!important}
@@ -554,7 +554,7 @@ button.primary:active,.primary:active,.home-hero .primary:active{transform:trans
 .detail-brand-logo{width:68px;height:68px;border-radius:20px!important;margin:0 0 15px}
 .footer-brand-logo{width:27px;height:27px;border-radius:9px!important;display:inline-block!important;vertical-align:middle;margin-right:8px}
 .brand small{display:block}
-:root[data-theme="dark"] .brand-logo,:root[data-theme="dark"] .mobile-logo,:root[data-theme="dark"] .hero-brand-logo,:root[data-theme="dark"] .footer-brand-logo,:root[data-theme="dark"] .detail-brand-logo{background:#fff!important}
+:root[data-theme="dark"] .brand-logo,:root[data-theme="dark"] .mobile-logo,:root[data-theme="dark"] .hero-brand-logo,:root[data-theme="dark"] .footer-brand-logo,:root[data-theme="dark"] .detail-brand-logo{background:transparent!important}
 @media(max-width:900px){
  .side.open{backdrop-filter:blur(28px) saturate(155%)!important;-webkit-backdrop-filter:blur(28px) saturate(155%)!important}
  .hero-brand-logo{width:110px;height:110px;right:5%;top:24%;transform:none;opacity:.9!important}
