@@ -2713,7 +2713,10 @@ document.addEventListener('click',async event=>{
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Your browser could not prepare the logo image.');
   kcBrandClampPan();const p=kcBrandEditor,m=kcBrandMetrics(),img=p.image;
-  ctx.clearRect(0,0,512,512);ctx.translate(256+p.x,256+p.y);ctx.rotate(m.rot*Math.PI/180);ctx.scale(m.scale,m.scale);ctx.drawImage(img,-img.width/2,-img.height/2);ctx.setTransform(1,0,0,1,0,0);\n  // Remove near-white matte pixels from older JPG logos, then place the transparent mark on the intended dark launcher canvas.\n  const pixels=ctx.getImageData(0,0,512,512),data=pixels.data;for(let i=0;i<data.length;i+=4){const r=data[i],g=data[i+1],b=data[i+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b);if(r>218&&g>218&&b>218&&hi-lo<28)data[i+3]=0;}ctx.putImageData(pixels,0,0);\n  const clean=document.createElement('canvas');clean.width=512;clean.height=512;const cleanCtx=clean.getContext('2d');cleanCtx.fillStyle='#05050b';cleanCtx.fillRect(0,0,512,512);cleanCtx.drawImage(canvas,0,0);ctx.clearRect(0,0,512,512);ctx.drawImage(clean,0,0);
+  ctx.clearRect(0,0,512,512);ctx.translate(256+p.x,256+p.y);ctx.rotate(m.rot*Math.PI/180);ctx.scale(m.scale,m.scale);ctx.drawImage(img,-img.width/2,-img.height/2);ctx.setTransform(1,0,0,1,0,0);
+  // Remove near-white matte pixels from older JPG logos, then place the transparent mark on the intended dark launcher canvas.
+  const pixels=ctx.getImageData(0,0,512,512),data=pixels.data;for(let i=0;i<data.length;i+=4){const r=data[i],g=data[i+1],b=data[i+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b);if(r>218&&g>218&&b>218&&hi-lo<28)data[i+3]=0;}ctx.putImageData(pixels,0,0);
+  const clean=document.createElement('canvas');clean.width=512;clean.height=512;const cleanCtx=clean.getContext('2d');cleanCtx.fillStyle='#05050b';cleanCtx.fillRect(0,0,512,512);cleanCtx.drawImage(canvas,0,0);ctx.clearRect(0,0,512,512);ctx.drawImage(clean,0,0);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw Error('Could not export the edited logo. Try another image.');
   const storage=client.storage.from('crew-brand-assets');
