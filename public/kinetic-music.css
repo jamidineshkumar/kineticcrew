@@ -346,3 +346,35 @@
  .kc-library-list .kc-queue-event-request form{display:grid;grid-template-columns:1fr}
  .kc-library-list .kc-queue-event-request button{width:100%}
 }
+
+
+/* Keep the timestamp scrubber visible for audio-only YouTube playback */
+.kc-center-panel .kc-now-player.kc-youtube-track .kc-now-progress,
+.kc-now-player.kc-youtube-track .kc-now-progress{
+ display:block!important;
+ position:relative!important;
+ z-index:4!important;
+ width:100%!important;
+ margin:10px 0 2px!important;
+ visibility:visible!important;
+ opacity:1!important;
+}
+.kc-center-panel .kc-now-player.kc-youtube-track .kc-now-progress input,
+.kc-now-player.kc-youtube-track .kc-now-progress input{
+ display:block!important;
+ width:100%!important;
+ min-height:22px!important;
+ height:22px!important;
+ margin:0!important;
+ cursor:pointer!important;
+ accent-color:#efb6e7!important;
+ touch-action:pan-y!important;
+}
+.kc-center-panel .kc-now-player.kc-youtube-track .kc-now-progress>div,
+.kc-now-player.kc-youtube-track .kc-now-progress>div{
+ display:flex!important;
+ justify-content:space-between!important;
+ margin-top:3px!important;
+ color:#f5e5fa!important;
+ font-size:10px!important;
+}
