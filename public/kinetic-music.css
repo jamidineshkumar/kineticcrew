@@ -294,3 +294,27 @@
 @media(min-width:681px){
  .kc-center-panel{transform:translateY(-3px);box-shadow:0 20px 45px #08031555,inset 0 1px #ffffff35}
 }
+
+/* Seekable timeline for YouTube-backed tracks; native audio uses the same control. */
+.kc-now-player.kc-youtube-track .kc-now-progress{
+ display:block!important;position:relative!important;z-index:4!important;
+ width:100%;margin:14px 0 4px!important;padding:0 2px;
+}
+.kc-now-player.kc-youtube-track .kc-now-progress input,
+.kc-now-progress input{
+ -webkit-appearance:none;appearance:none;width:100%;height:5px!important;
+ border-radius:999px;background:linear-gradient(90deg,#e6a8f2,#a86be7);
+ outline:none;touch-action:pan-y;cursor:pointer;
+}
+.kc-now-player.kc-youtube-track .kc-now-progress input::-webkit-slider-thumb,
+.kc-now-progress input::-webkit-slider-thumb{
+ -webkit-appearance:none;width:15px;height:15px;border:2px solid #fff;
+ border-radius:50%;background:#d99cf0;box-shadow:0 0 12px #d99cf0aa;
+}
+.kc-now-player.kc-youtube-track .kc-now-progress input::-moz-range-thumb,
+.kc-now-progress input::-moz-range-thumb{
+ width:12px;height:12px;border:2px solid #fff;border-radius:50%;
+ background:#d99cf0;box-shadow:0 0 12px #d99cf0aa;
+}
+.kc-now-player.kc-youtube-track .kc-now-progress>div,
+.kc-now-progress>div{display:flex!important;justify-content:space-between;gap:12px;margin-top:7px;color:#f0e1f5;font:10px 'DM Mono',monospace}
