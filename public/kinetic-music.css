@@ -318,3 +318,31 @@
 }
 .kc-now-player.kc-youtube-track .kc-now-progress>div,
 .kc-now-progress>div{display:flex!important;justify-content:space-between;gap:12px;margin-top:7px;color:#f0e1f5;font:10px 'DM Mono',monospace}
+
+
+/* Event songs are a destination list, not a request inbox */
+.kc-music-studio-page .kc-music-tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.kc-music-studio-page .kc-music-tabs::-webkit-scrollbar{display:none}
+.kc-music-studio-page .kc-music-tabs button{flex:0 0 auto;white-space:nowrap}
+.kc-queue-x{width:28px;height:28px;min-width:28px;flex:0 0 28px;display:grid;place-items:center;padding:0!important;border-radius:50%!important;background:rgba(255,105,130,.13)!important;border:1px solid rgba(255,143,164,.35)!important;color:#ffc0cc!important;font-size:19px!important;line-height:1}
+.kc-queue-x:hover{background:rgba(255,105,130,.28)!important}
+.kc-library-list .kc-queue-x{grid-column:2;justify-self:end;margin-top:-29px;margin-right:1px}
+.kc-library-list .kc-queue-event-request{margin-top:7px}
+.kc-library-list .kc-queue-event-request summary{padding:5px 8px;border-radius:8px;background:rgba(198,143,255,.18);border:1px solid rgba(255,255,255,.18);color:#f1d5ff;font-size:9px}
+.kc-library-list .kc-queue-event-request form{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.kc-library-list .kc-queue-event-request select{min-width:0;max-width:100%;flex:1;padding:6px 7px;border:1px solid #ffffff35;border-radius:8px;background:#24143f;color:#fff;font-size:10px}
+.kc-library-list .kc-queue-event-request button{padding:6px 8px;border:1px solid #ffffff30;border-radius:8px;background:#a66bd4;color:#fff;font-size:9px;font-weight:800}
+.kc-event-setlist{margin:10px 0;padding:12px;border:1px solid rgba(255,255,255,.15);border-radius:15px;background:linear-gradient(130deg,rgba(168,117,220,.14),rgba(255,255,255,.045))}
+.kc-event-setlist-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 2px 8px;color:#fff}
+.kc-event-setlist-head b{font-size:13px}
+.kc-event-setlist-head small{font-size:9px;color:#dfc6ee}
+.kc-event-song-list .kc-queue-row{margin:5px 0;background:rgba(255,255,255,.065)}
+.kc-event-song-list .kc-queue-info b{color:#fff;font-size:11px}
+.kc-event-song-list .kc-queue-info small{font-size:9px;color:#d4c1e1}
+@media(max-width:680px){
+ .kc-music-studio-page .kc-music-tabs{justify-content:flex-start}
+ .kc-library-list .kc-queue-row{position:relative;padding-right:34px}
+ .kc-library-list .kc-queue-x{position:absolute;right:6px;top:7px;margin:0}
+ .kc-library-list .kc-queue-event-request form{display:grid;grid-template-columns:1fr}
+ .kc-library-list .kc-queue-event-request button{width:100%}
+}
