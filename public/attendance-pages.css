@@ -10,3 +10,12 @@
 #app .kc-attendance-home .kc-task-otp .kc-task-icon{background:linear-gradient(145deg,#e2c8b9,#b99b8d)!important;color:#352a27!important}
 #app .kc-attendance-home .kc-task-roster .kc-task-icon{background:linear-gradient(145deg,#c6e2d7,#8eafa3)!important;color:#20352f!important}
 @media(max-width:420px){#app .kc-attendance-home .kc-attendance-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}#app .kc-attendance-home .kc-attendance-feature-card{min-height:150px!important;padding:15px!important;border-radius:20px!important}}
+
+/* Event roster compact search and status filter */
+#app .kc-attendance-roster-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(128px,.62fr);gap:9px;align-items:end;margin:14px 0 12px}
+#app .kc-attendance-roster-tools .kc-attendance-search{display:flex;align-items:center;gap:9px;min-width:0;margin:0!important;padding:0 12px;min-height:48px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:rgba(12,13,17,.48)}
+#app .kc-attendance-roster-tools .kc-attendance-search input{width:100%;min-width:0;min-height:46px;margin:0;border:0!important;outline:0;background:transparent!important;color:inherit;font-size:13px}
+#app .kc-attendance-filter{display:grid;gap:4px;min-width:0}
+#app .kc-attendance-filter>span{font-size:8px;font-weight:800;letter-spacing:.14em;color:#bba9c9}
+#app .kc-attendance-filter select{width:100%;min-width:0;min-height:48px;padding:0 9px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:#202127;color:#f5f1f8;font-size:12px}
+@media(max-width:380px){#app .kc-attendance-roster-tools{grid-template-columns:1fr 116px;gap:7px}}
