@@ -1,10 +1,10 @@
 {
-  "version": "1.7.14",
-  "updated_at": "2026-12-10T20:00:00+05:30",
-  "release_notes": "Restored Kinetic Music library search, remove and move-to-event controls.",
+  "version": "1.7.15",
+  "updated_at": "2026-12-10T20:04:00+05:30",
+  "release_notes": "Restored Kinetic Music library controls and ensured search results persist after library refresh.",
   "releaseNotes": [
     "Restored the song remove button in the music library for admins.",
     "Restored the move-to-event action and event selection on every library track.",
-    "Added search across the music library, including songs beyond the first page."
+    "Added search across the full library and preserved search filtering after refreshes."
   ]
 }
