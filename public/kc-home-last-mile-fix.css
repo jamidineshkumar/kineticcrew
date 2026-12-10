@@ -1,0 +1,28 @@
+/* Home last-mile fixes: event description wrapping and reliable poll selection feedback. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-home-featured,
+ body.kc-home-screen #app .kc-home-featured-track,
+ body.kc-home-screen #app .kc-home-feature-slide,
+ body.kc-home-screen #app .kc-event-countdown-stage,
+ body.kc-home-screen #app .kc-event-countdown-content{
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{
+  min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>b,
+ body.kc-home-screen #app .kc-countdown-event-details>span,
+ body.kc-home-screen #app .kc-countdown-event-details>small{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;text-overflow:clip!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>small{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;
+  -webkit-line-clamp:3!important;overflow:hidden!important;line-height:1.45!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta{
+  display:inline-flex!important;width:max-content!important;max-width:100%!important;
+  white-space:nowrap!important;flex:0 0 auto!important;
+ }
+}
