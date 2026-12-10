@@ -161,3 +161,79 @@ html[data-theme="light"] body.kc-home-screen .kc-home-greeting h1{color:#20232a!
  body.kc-home-screen .kc-home-greeting h1{font-size:29px!important}
  body.kc-home-screen .kc-home-featured{height:238px!important;min-height:238px!important;max-height:238px!important}
 }
+
+
+/* Reference-accuracy corrections: compact weather illustration and event card composition. */
+@media(max-width:900px){
+ body.kc-home-screen .kc-home-weather{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  min-height:68px!important;overflow:visible!important;
+ }
+ body.kc-home-screen .kc-weather-scene{
+  flex:0 0 86px!important;width:86px!important;height:72px!important;
+  min-width:86px!important;overflow:visible!important;
+ }
+ body.kc-home-screen .kc-weather-cloud{
+  left:3px!important;top:29px!important;transform:scale(.78)!important;
+  transform-origin:top left!important;
+ }
+ body.kc-home-screen .kc-weather-cloud-back{
+  left:26px!important;top:16px!important;transform:scale(.68)!important;
+  transform-origin:top left!important;
+ }
+ body.kc-home-screen .kc-weather-sun{
+  left:26px!important;top:5px!important;transform:scale(.82)!important;
+  transform-origin:top left!important;
+ }
+ body.kc-home-screen .kc-weather-drops{left:8px!important;top:49px!important;transform:scale(.82)!important;transform-origin:top left!important}
+ body.kc-home-screen .kc-weather-snowflakes{left:8px!important;top:47px!important;transform:scale(.86)!important;transform-origin:top left!important}
+ body.kc-home-screen .kc-weather-bolt{left:37px!important;top:42px!important}
+ body.kc-home-screen .kc-weather-fog-lines{left:7px!important;top:47px!important;transform:scale(.85)!important;transform-origin:top left!important}
+ body.kc-home-screen .kc-weather-reading{flex:1 1 auto!important;min-width:0!important;gap:3px!important}
+ body.kc-home-screen .kc-weather-reading strong{font-size:clamp(24px,6vw,29px)!important;line-height:1.04!important}
+ body.kc-home-screen .kc-weather-reading small{font-size:12px!important;line-height:1.25!important}
+ body.kc-home-screen .kc-weather-reading em{font-size:10px!important;line-height:1.3!important}
+ body.kc-home-screen .kc-home-greeting{margin-bottom:18px!important}
+ body.kc-home-screen .kc-home-feature-slide:has(.kc-event-countdown.is-started) .kc-event-countdown-content{
+  position:absolute!important;inset:0!important;display:block!important;padding:0!important;
+ }
+ body.kc-home-screen .kc-home-feature-slide .kc-event-countdown.is-started{display:none!important}
+ body.kc-home-screen .kc-home-feature-slide:has(.kc-event-countdown.is-started) .kc-countdown-event-details{
+  position:absolute!important;left:22px!important;right:22px!important;top:126px!important;bottom:24px!important;
+  width:auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:20px 22px!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:9px!important;
+  border:1px solid rgba(255,255,255,.17)!important;border-radius:25px!important;
+  background:linear-gradient(112deg,rgba(21,22,34,.88),rgba(32,27,42,.84),rgba(52,35,43,.78))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 26px rgba(0,0,0,.18)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.2)!important;backdrop-filter:blur(22px) saturate(1.2)!important;
+  text-align:left!important;overflow:hidden!important;
+ }
+ body.kc-home-screen .kc-home-feature-slide:has(.kc-event-countdown.is-started) .kc-countdown-event-details>b{
+  display:block!important;margin:0 0 2px!important;font-size:clamp(25px,6vw,35px)!important;
+  line-height:1.1!important;font-weight:800!important;letter-spacing:-.045em!important;color:#f8f7fa!important;text-align:left!important;
+ }
+ body.kc-home-screen .kc-home-feature-slide:has(.kc-event-countdown.is-started) .kc-countdown-event-details>span:not(.kc-home-slide-cta){
+  display:block!important;margin:0!important;font-size:13px!important;line-height:1.35!important;color:rgba(238,234,243,.78)!important;text-align:left!important;
+ }
+ body.kc-home-screen .kc-home-feature-slide:has(.kc-event-countdown.is-started) .kc-countdown-event-details>small{
+  display:block!important;margin:1px 0 4px!important;font-size:13px!important;line-height:1.4!important;color:rgba(238,234,243,.72)!important;text-align:left!important;
+ }
+ body.kc-home-screen .kc-home-feature-slide:has(.kc-event-countdown.is-started) .kc-home-slide-cta{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+  min-height:48px!important;margin-top:7px!important;padding:0 19px!important;
+  border:1px solid rgba(226,174,255,.35)!important;border-radius:28px!important;
+  background:linear-gradient(105deg,rgba(125,78,157,.62),rgba(176,104,105,.52))!important;
+  color:#f7efff!important;font-size:13px!important;font-weight:600!important;letter-spacing:.01em!important;
+ }
+ body.kc-home-screen .kc-home-feature-slide:has(.kc-event-countdown.is-started) .kc-countdown-watermark{
+  position:absolute!important;right:-14px!important;top:-42px!important;left:auto!important;
+  font-size:clamp(180px,48vw,250px)!important;line-height:.85!important;font-weight:950!important;
+  letter-spacing:-.13em!important;color:rgba(190,150,224,.14)!important;opacity:1!important;
+  pointer-events:none!important;
+ }
+}
+@media(max-width:390px){
+ body.kc-home-screen .kc-weather-scene{flex-basis:76px!important;width:76px!important;min-width:76px!important}
+ body.kc-home-screen .kc-home-feature-slide:has(.kc-event-countdown.is-started) .kc-countdown-event-details{left:16px!important;right:16px!important;padding:17px 17px!important}
+}
