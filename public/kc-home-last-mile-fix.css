@@ -26,3 +26,52 @@
   white-space:nowrap!important;flex:0 0 auto!important;
  }
 }
+
+
+/* Reliable mobile event-copy sizing: force the details into a wrapping grid. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-event-countdown-stage{
+  box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;
+ }
+ body.kc-home-screen #app .kc-event-countdown-content{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;padding:0 12px!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  align-items:stretch!important;gap:7px!important;
+  width:100%!important;max-width:520px!important;min-width:0!important;
+  margin:0 auto!important;padding:13px 15px!important;
+  box-sizing:border-box!important;overflow:hidden!important;text-align:left!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>b,
+ body.kc-home-screen #app .kc-countdown-event-details>span,
+ body.kc-home-screen #app .kc-countdown-event-details>small{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;text-align:left!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>small{
+  display:block!important;line-height:1.45!important;max-height:4.35em!important;
+  overflow:hidden!important;-webkit-line-clamp:unset!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta{
+  justify-self:start!important;width:max-content!important;max-width:100%!important;
+ }
+}
+
+/* A saved answer stays bright and unmistakable while the request is settling. */
+body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-choice:disabled{
+ opacity:.82!important;
+}
+body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-choice.is-selected:disabled{
+ opacity:1!important;color:#fff!important;
+}
+body.kc-home-screen .kc-home-latest-section .kc-poll-saved-indicator{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;max-width:100%!important;padding:6px 10px!important;
+ border:1px solid rgba(216,164,233,.32)!important;border-radius:999px!important;
+ background:rgba(126,83,159,.18)!important;color:#e8c8f5!important;
+ font:800 9px/1.2 system-ui,sans-serif!important;letter-spacing:.08em!important;
+}
