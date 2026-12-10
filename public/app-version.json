@@ -1,11 +1,10 @@
 {
-  "version": "1.7.13",
-  "updated_at": "2026-12-10T19:55:00+05:30",
-  "release_notes": "Fixed home weather refresh and mobile layout; improved referral handoff; added wardrobe order email and push updates.",
+  "version": "1.7.14",
+  "updated_at": "2026-12-10T20:00:00+05:30",
+  "release_notes": "Restored Kinetic Music library search, remove and move-to-event controls.",
   "releaseNotes": [
-    "Fixed home weather rendering after dashboard refreshes and improved the mobile event banner and dock spacing.",
-    "Preserved referral codes between KC Connect and audition application submission.",
-    "Added member and admin email and push notifications for wardrobe order placement, status changes and cancellations.",
-    "Improved wardrobe order tracking and responsive store presentation."
+    "Restored the song remove button in the music library for admins.",
+    "Restored the move-to-event action and event selection on every library track.",
+    "Added search across the music library, including songs beyond the first page."
   ]
 }
