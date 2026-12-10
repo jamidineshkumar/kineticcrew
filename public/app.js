@@ -1313,7 +1313,7 @@ async function ensureGramStoryMedia(item,forceRefresh=false){
  if(!item)throw new Error('Story not found.');
  if(item.signed_media_url&&!forceRefresh)return item.signed_media_url;
  if(!item.storage_path){
-  if(item.media_url&&/^https?:\\/\\//i.test(String(item.media_url)))return item.signed_media_url=item.media_url;
+  if(item.media_url&&/^https?:\/\//i.test(String(item.media_url)))return item.signed_media_url=item.media_url;
   throw new Error('Story media path is missing.');
  }
  const {data,error}=await client.storage.from('crew-gram-media').createSignedUrl(item.storage_path,3600);
