@@ -411,3 +411,13 @@ body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-choic
  border-color:rgba(217,160,231,.85)!important;
  background:linear-gradient(110deg,rgba(137,91,181,.36),rgba(190,111,153,.23))!important;
 }
+
+
+/* Keep a selected poll readable after the server confirms the saved vote. */
+body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-choice:disabled{
+ opacity:1!important;filter:none!important;color:#f6f1f8!important;cursor:default!important;
+}
+body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-choice.is-selected:disabled{
+ opacity:1!important;border-color:rgba(217,160,231,.85)!important;
+ background:linear-gradient(110deg,rgba(137,91,181,.36),rgba(190,111,153,.23))!important;
+}
