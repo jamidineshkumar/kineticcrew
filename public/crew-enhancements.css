@@ -337,3 +337,15 @@ img.brand-logo{display:block!important;visibility:visible!important;opacity:1!im
  .kc-wardrobe-remove{top:10px!important;right:10px!important;width:36px!important;height:36px!important}
  .kc-wardrobe-viewer-overlay .kc-extra-panel{max-height:94dvh!important}
 }
+
+/* Ensure all roles, including admins, can submit wardrobe requests. */
+.kc-wardrobe-product-actions{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;gap:9px!important}
+.kc-wardrobe-product-actions>button{min-width:0!important;width:100%!important;min-height:44px!important}
+.kc-wardrobe-order-form{display:grid!important;gap:14px!important}
+.kc-wardrobe-order-form>label{display:grid!important;gap:7px!important;color:#d7ccdc!important;font-size:12px!important}
+.kc-wardrobe-order-form input,.kc-wardrobe-order-form select,.kc-wardrobe-order-form textarea{width:100%!important;min-height:46px!important;padding:12px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important;background:#100e15!important;color:#fff!important;font:inherit!important}
+.kc-wardrobe-order-form select{color-scheme:dark!important}
+.kc-wardrobe-order-form button[type=submit]{width:100%!important;min-height:48px!important}
+.kc-wardrobe-order-form button:disabled{opacity:.65!important}
+.kc-order-submit-feedback{margin:0!important;min-height:18px!important;color:#d7b5e9!important;font-size:11px!important;line-height:1.45!important}
+@media(max-width:640px){.kc-wardrobe-product-actions{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}}
