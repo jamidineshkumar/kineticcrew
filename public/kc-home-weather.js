@@ -3,7 +3,7 @@
  const SELECTOR='[data-kc-weather]';
  const WEATHER_URL='https://api.open-meteo.com/v1/forecast';
  const GEO_URL='https://api.bigdatacloud.net/data/reverse-geocode-client';
- let activeHost=null, loading=false, lastFetch=0, lastPosition=null;
+ let activeHost=null, loadingPromise=null, lastFetch=0, lastPosition=null, cachedWeather=null;
 
  const weatherType=code=>{
   if(code===0)return ['sunny','Clear sky'];
@@ -85,25 +85,40 @@
  async function load(host,{force=false}={}){
   if(!host)return;
   activeHost=host;
-  if(loading)return;
-  if(!force&&lastPosition&&Date.now()-lastFetch<5*60*1000)return;
-  loading=true;
-  render(host,{type:'partly',temp:'--',condition:'Finding local weather…',message:'Using device location, with an approximate-location fallback'});
-  try{
-   const position=await getBestLocation();
-   const {latitude,longitude,accuracy}=position.coords;
-   if(!Number.isFinite(latitude)||!Number.isFinite(longitude))throw new Error('Location coordinates are invalid.');
-   const [current,reversePlace]=await Promise.all([getWeather(latitude,longitude),position.place?Promise.resolve(position.place):getPlace(latitude,longitude)]);
-   const [type,condition]=weatherType(Number(current.weather_code));
-   const temp=Math.round(Number(current.temperature_2m));
-   const place=reversePlace||'Local area';
-   const approximate=Number(accuracy)>10000||Boolean(position.place);
-   render(host,{type,temp,condition,place:approximate?place+' · Approx. location':place,feels:Math.round(Number(current.apparent_temperature)),humidity:Math.round(Number(current.relative_humidity_2m)),wind:Math.round(Number(current.wind_speed_10m)),state:'ready'});
-   lastPosition={latitude,longitude,accuracy};
-   lastFetch=Date.now();
-  }catch(error){
-   render(host,{type:'cloudy',temp:'--',condition:'Weather temporarily unavailable',message:'Check your internet connection and tap the weather icon to retry.',state:'error'});
-  }finally{loading=false;}
+  // Every home render may create a fresh weather host. Repaint the last known
+  // result instead of leaving the replacement host empty during the cache window.
+  if(!force&&cachedWeather&&Date.now()-lastFetch<5*60*1000){
+   render(host,cachedWeather);
+   return;
+  }
+  // Coalesce concurrent home renders into one request, then paint the newest host.
+  if(loadingPromise){
+   await loadingPromise;
+   if(host.isConnected&&cachedWeather)render(host,cachedWeather);
+   return;
+  }
+  render(host,{type:'partly',temp:'--',condition:'Finding local weather…',message:'Using approximate local weather'});
+  loadingPromise=(async()=>{
+   try{
+    const position=await getBestLocation();
+    const {latitude,longitude,accuracy}=position.coords;
+    if(!Number.isFinite(latitude)||!Number.isFinite(longitude))throw new Error('Location coordinates are invalid.');
+    const [current,reversePlace]=await Promise.all([getWeather(latitude,longitude),position.place?Promise.resolve(position.place):getPlace(latitude,longitude)]);
+    const [type,condition]=weatherType(Number(current.weather_code));
+    const temp=Math.round(Number(current.temperature_2m));
+    const place=reversePlace||'Local area';
+    const approximate=Number(accuracy)>10000||Boolean(position.place);
+    cachedWeather={type,temp,condition,place:approximate?place+' · Approx. location':place,feels:Math.round(Number(current.apparent_temperature)),humidity:Math.round(Number(current.relative_humidity_2m)),wind:Math.round(Number(current.wind_speed_10m)),state:'ready'};
+    lastPosition={latitude,longitude,accuracy};
+    lastFetch=Date.now();
+   }catch(error){
+    cachedWeather={type:'cloudy',temp:'--',condition:'Weather temporarily unavailable',message:'Check your internet connection and tap the weather icon to retry.',state:'error'};
+    console.warn('Kinetic Crew weather:',error);
+   }
+   const target=activeHost&&activeHost.isConnected?activeHost:host;
+   if(target&&target.isConnected)render(target,cachedWeather);
+  })();
+  try{await loadingPromise;}finally{loadingPromise=null;}
  }
  const observe=()=>{
   const host=document.querySelector('#app '+SELECTOR);
