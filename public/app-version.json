@@ -1,11 +1,11 @@
 {
-  "version": "1.7.17",
-  "updated_at": "2026-12-10T20:18:00+05:30",
-  "release_notes": "Fixed home poll vote persistence and mobile event banner text wrapping.",
+  "version": "1.7.18",
+  "updated_at": "2026-12-10T20:26:00+05:30",
+  "release_notes": "Restored saved poll feedback on the Home screen and fixed mobile event description wrapping.",
   "releaseNotes": [
-    "Poll options now reload the member's saved choice from the database.",
-    "Single-choice voting accepts options with spaces after commas and reports save failures clearly.",
-    "Selected poll choices remain readable and can be changed while the poll is open.",
-    "Home event banner descriptions wrap inside the card without overflowing the screen."
+    "Home polls now display a clear 'Your vote is saved' status when the database has a saved response.",
+    "The selected poll option remains visually clear; changing an answer updates the existing vote rather than creating a duplicate.",
+    "Event banner descriptions are constrained to the card width and wrap into readable lines on mobile.",
+    "Updated asset versions to bypass stale browser CSS and JavaScript caches."
   ]
 }
