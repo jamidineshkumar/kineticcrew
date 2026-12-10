@@ -43,9 +43,21 @@
    '<small>'+escapeHTML(condition+location)+'</small><em>'+(extra?escapeHTML(extra):escapeHTML(message||'Using your device location'))+'</em></span>';
  };
  const getPosition=()=>new Promise((resolve,reject)=>{
-  if(!navigator.geolocation){reject(new Error('Location is not available in this browser.'));return;}
-  navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+  if(!navigator.geolocation){reject(new Error('Device location is unavailable.'));return;}
+  navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:8000,maximumAge:300000});
  });
+ const getIpPosition=async()=>{
+  const providers=[
+   async()=>{const r=await fetch('https://ipwho.is/',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('IP location unavailable');const d=await r.json();if(d.success===false||!Number.isFinite(Number(d.latitude))||!Number.isFinite(Number(d.longitude)))throw new Error('IP location unavailable');return {coords:{latitude:Number(d.latitude),longitude:Number(d.longitude),accuracy:25000},place:d.city||d.region||d.country||''};},
+   async()=>{const r=await fetch('https://ipapi.co/json/',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('IP location unavailable');const d=await r.json();if(d.error||!Number.isFinite(Number(d.latitude))||!Number.isFinite(Number(d.longitude)))throw new Error('IP location unavailable');return {coords:{latitude:Number(d.latitude),longitude:Number(d.longitude),accuracy:35000},place:d.city||d.region||d.country_name||''};}
+  ];
+  let last;for(const provider of providers){try{return await provider();}catch(error){last=error;}}throw last||new Error('Approximate location is unavailable.');
+ };
+ const getBestLocation=async()=>{
+  try{const position=await getPosition();const accuracy=Number(position.coords.accuracy)||Infinity;if(accuracy<=30000)return {...position,place:''};}
+  catch(_){}
+  return await getIpPosition();
+ };
  const getPlace=async(lat,lon)=>{
   try{
    const url=GEO_URL+'?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&localityLanguage=en';
@@ -69,25 +81,23 @@
   if(!host)return;
   activeHost=host;
   if(loading)return;
-  if(!force&&lastPosition&&Date.now()-lastFetch<5*60*1000){
-   return;
-  }
+  if(!force&&lastPosition&&Date.now()-lastFetch<5*60*1000)return;
   loading=true;
-  render(host,{type:'partly',temp:'--',condition:'Finding your location…',message:'Getting a fresh GPS reading'});
+  render(host,{type:'partly',temp:'--',condition:'Finding local weather…',message:'Using device location, with an approximate-location fallback'});
   try{
-   const position=await getPosition();
+   const position=await getBestLocation();
    const {latitude,longitude,accuracy}=position.coords;
-   if(!Number.isFinite(latitude)||!Number.isFinite(longitude))throw new Error('Your device did not return valid coordinates.');
-   const [current,place]=await Promise.all([getWeather(latitude,longitude),getPlace(latitude,longitude)]);
+   if(!Number.isFinite(latitude)||!Number.isFinite(longitude))throw new Error('Location coordinates are invalid.');
+   const [current,reversePlace]=await Promise.all([getWeather(latitude,longitude),position.place?Promise.resolve(position.place):getPlace(latitude,longitude)]);
    const [type,condition]=weatherType(Number(current.weather_code));
    const temp=Math.round(Number(current.temperature_2m));
-   render(host,{type,temp,condition,place,feels:Math.round(Number(current.apparent_temperature)),humidity:Math.round(Number(current.relative_humidity_2m)),wind:Math.round(Number(current.wind_speed_10m)),state:'ready'});
+   const place=reversePlace||'Local area';
+   const approximate=Number(accuracy)>10000||Boolean(position.place);
+   render(host,{type,temp,condition,place:approximate?place+' · Approx. location':place,feels:Math.round(Number(current.apparent_temperature)),humidity:Math.round(Number(current.relative_humidity_2m)),wind:Math.round(Number(current.wind_speed_10m)),state:'ready'});
    lastPosition={latitude,longitude,accuracy};
    lastFetch=Date.now();
   }catch(error){
-   const denied=error&&error.code===1;
-   const timeout=error&&error.code===3;
-   render(host,{type:'cloudy',temp:'--',condition:denied?'Location permission needed':timeout?'GPS is taking too long':'Weather unavailable',message:denied?'Allow location access in your browser or app settings, then tap to retry.':timeout?'Move to an area with a clearer GPS signal and tap to retry.':'Check your connection and tap the weather icon to try again.',state:'error'});
+   render(host,{type:'cloudy',temp:'--',condition:'Weather temporarily unavailable',message:'Check your internet connection and tap the weather icon to retry.',state:'error'});
   }finally{loading=false;}
  }
  const observe=()=>{
