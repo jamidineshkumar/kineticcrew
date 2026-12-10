@@ -48,7 +48,7 @@ function wardrobeStatusSteps(status){
 }
 async function signedWardrobeImage(path){
  if(!path)return '';
- if(/^https?:\\/\\//i.test(String(path)))return String(path);
+ if(/^https?:\/\//i.test(String(path)))return String(path);
  const {data,error}=await client().storage.from('crew-wardrobe').createSignedUrl(path,3600);
  return error?'':data?.signedUrl||'';
 }
