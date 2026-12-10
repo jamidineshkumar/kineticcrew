@@ -37,7 +37,7 @@ function wardrobeCard(item,index=0){
  const adminTools=isAdmin()?'<details class="kc-wardrobe-admin-tools"><summary>Inventory &amp; issue / return</summary><div class="kc-wardrobe-inventory"><div class="kc-wardrobe-stockline"><b>Available stock</b><span>'+esc(stockLabel)+'</span></div><form class="kc-wardrobe-move-form" data-item-id="'+esc(item.id)+'"><label>Member email<input name="member_email" type="email" required placeholder="member@college.edu"></label><label>Quantity<input name="quantity" type="number" min="1" max="10000" value="1" required></label><label>Note<input name="note" maxlength="500" placeholder="Event / size / return condition"></label><div class="kc-wardrobe-actions"><button type="button" class="outline" data-kc-wardrobe-action="issue">Issue</button><button type="button" class="outline" data-kc-wardrobe-action="return">Return</button></div></form><form class="kc-wardrobe-stock-form" data-item-id="'+esc(item.id)+'"><label>Total stock<input name="quantity" type="number" min="0" max="10000" value="'+total+'" required></label><button type="button" class="outline" data-kc-wardrobe-action="stock_adjustment">Update stock</button></form><button type="button" class="textlink" data-kc-wardrobe-history="'+esc(item.id)+'">View inventory history</button><div class="kc-wardrobe-history-list" data-kc-wardrobe-history-list></div></div></details>':'';
  const archiveButton=isAdmin()?'<button class="kc-wardrobe-remove" type="button" data-kc-archive-item="'+esc(item.id)+'" aria-label="Remove '+esc(item.title)+' from shop" title="Remove from shop">×</button>':'';
  const orderButton=available>0?'<button class="primary kc-wardrobe-order-button" type="button" data-kc-place-order="'+esc(item.id)+'">Order this item <span>→</span></button>':'<button class="primary kc-wardrobe-order-button" type="button" disabled>Currently unavailable</button>';
- return '<article class="kc-wardrobe-card" data-wardrobe-index="'+index+'" data-wardrobe-category="'+esc(String(item.category||'Wardrobe').toLowerCase())+'" data-wardrobe-search="'+esc([item.title,item.category,item.description].join(' ').toLowerCase())+'"><div class="kc-wardrobe-image">'+archiveButton+'<img src="'+esc(item.image_url)+'" alt="'+esc(item.title)+'" loading="lazy"><span>CREW DROP · NO ONLINE PAYMENT</span></div><div class="kc-wardrobe-info"><div class="kc-wardrobe-product-meta"><small>'+esc(item.category||'Wardrobe')+'</small><span class="kc-wardrobe-stock-chip '+(available>0?'is-available':'is-unavailable')+'">'+esc(stockLabel)+'</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'Official Kinetic Crew wardrobe item.')+'</p><div class="kc-wardrobe-product-actions"><button class="outline" type="button" data-kc-view-item="'+esc(item.id)+'">Preview in 3D</button>'+(!isAdmin()?orderButton:'')+'</div>'+adminTools+'</div></article>';
+ return '<article class="kc-wardrobe-card" data-wardrobe-index="'+index+'" data-wardrobe-category="'+esc(String(item.category||'Wardrobe').toLowerCase())+'" data-wardrobe-search="'+esc([item.title,item.category,item.description].join(' ').toLowerCase())+'"><div class="kc-wardrobe-image">'+archiveButton+'<img src="'+esc(item.image_url)+'" alt="'+esc(item.title)+'" loading="lazy"><span>CREW DROP · NO ONLINE PAYMENT</span></div><div class="kc-wardrobe-info"><div class="kc-wardrobe-product-meta"><small>'+esc(item.category||'Wardrobe')+'</small><span class="kc-wardrobe-stock-chip '+(available>0?'is-available':'is-unavailable')+'">'+esc(stockLabel)+'</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'Official Kinetic Crew wardrobe item.')+'</p><div class="kc-wardrobe-product-actions"><button class="outline" type="button" data-kc-view-item="'+esc(item.id)+'">Preview in 3D</button>'+orderButton+'</div>'+adminTools+'</div></article>';
 }
 function wardrobeStatusLabel(status){return ({placed:'Order placed',confirmed:'Confirmed',preparing:'Preparing',ready_for_pickup:'Ready for pickup',issued:'Collected',cancelled:'Cancelled',returned:'Returned'})[status]||String(status||'').replace(/_/g,' ');}
 function wardrobeStatusSteps(status){
@@ -77,7 +77,7 @@ async function openWardrobeOrders(){
  try{
   const {data,error}=await client().rpc('crew_wardrobe_orders_list');
   if(error)throw error;
-  const orders=Array.isArray(data)?data:[];
+  const orders=Array.isArray(data)?data:(Array.isArray(data?.orders)?data.orders:[]);
   const body=root.querySelector('.kc-extra-body');
   if(!orders.length){body.innerHTML='<div class="kc-wardrobe-empty"><b>No wardrobe orders yet.</b><p>When you order a crew item, its progress will appear here.</p><button class="primary" type="button" data-kc-back-to-wardrobe>Browse wardrobe</button></div>';return;}
   const cards=await Promise.all(orders.map(async order=>{
@@ -101,12 +101,31 @@ async function openWardrobeOrders(){
  }catch(error){root.querySelector('.kc-extra-body').innerHTML='<div class="kc-wardrobe-empty"><b>Orders could not load</b><p>'+esc(error.message||'Please try again.')+'</p></div>';}
 }
 async function openWardrobeOrderForm(item){
- const root=overlayShell('Place wardrobe order',item.title+' · choose your size and quantity.','<form class="kc-wardrobe-order-form" id="kcWardrobeOrderForm"><div class="kc-order-product-summary"><img src="'+esc(item.image_url)+'" alt="'+esc(item.title)+'"><div><b>'+esc(item.title)+'</b><small>'+esc(item.category||'Crew wardrobe')+'</small><span>'+Number(item.stock_available||0)+' available</span></div></div><label>Size<select name="size" required><option value="">Choose your size</option>'+['XS','S','M','L','XL','XXL','3XL','Free size'].map(x=>'<option value="'+x+'">'+x+'</option>').join('')+'</select></label><label>Quantity<input name="quantity" type="number" min="1" max="20" value="1" required></label><label>Order note <small>(optional)</small><textarea name="note" rows="3" maxlength="500" placeholder="Any size or collection details?"></textarea></label><div class="kc-order-policy-note">No payment is collected in this app. Your request is tracked from confirmation through preparation to collection.</div><button class="primary" type="submit">Place order request ↗</button></form>');
+ const available=Math.max(0,Number(item.stock_available||0));
+ if(available<1){toast('This item is currently out of stock.');return;}
+ const maxQuantity=Math.min(20,available);
+ const root=overlayShell('Place wardrobe order',item.title+' · choose your size and quantity.','<form class="kc-wardrobe-order-form" id="kcWardrobeOrderForm"><div class="kc-order-product-summary"><img src="'+esc(item.image_url)+'" alt="'+esc(item.title)+'"><div><b>'+esc(item.title)+'</b><small>'+esc(item.category||'Crew wardrobe')+'</small><span>'+available+' available · no online payment</span></div></div><label>Size<select name="size" required><option value="">Choose your size</option>'+['XS','S','M','L','XL','XXL','3XL','Free size'].map(x=>'<option value="'+x+'">'+x+'</option>').join('')+'</select></label><label>Quantity<input name="quantity" type="number" min="1" max="'+maxQuantity+'" value="1" required></label><label>Order note <small>(optional)</small><textarea name="note" rows="3" maxlength="500" placeholder="Any size or collection details?"></textarea></label><div class="kc-order-policy-note">No payment is collected in this app. Your request is tracked from confirmation through preparation to collection.</div><button class="primary" type="submit">Place order request ↗</button><p class="kc-order-submit-feedback" role="status" aria-live="polite"></p></form>');
  const form=root.querySelector('#kcWardrobeOrderForm');
  form.addEventListener('submit',async e=>{
-  e.preventDefault();const fd=new FormData(form),button=form.querySelector('[type=submit]');button.disabled=true;button.textContent='Placing order…';
-  try{const {data,error}=await client().rpc('crew_wardrobe_order_create',{p_item_id:item.id,p_quantity:Number(fd.get('quantity')),p_size:String(fd.get('size')),p_note:String(fd.get('note')||'')});if(error)throw error;const delivery=await notifyWardrobeOrder(data?.order_id);toast((data?.message||'Order placed.')+' · '+wardrobeDeliverySummary(delivery));await openWardrobeOrders();}
-  catch(error){button.disabled=false;button.textContent='Place order request ↗';toast(error.message||'Could not place this order.');}
+  e.preventDefault();if(!form.reportValidity())return;
+  const fd=new FormData(form),button=form.querySelector('[type=submit]'),feedback=form.querySelector('.kc-order-submit-feedback');
+  button.disabled=true;button.textContent='Placing order…';if(feedback)feedback.textContent='Saving your order securely…';
+  try{
+   await loadIdentity();if(!sessionUser)throw new Error('Your session expired. Please sign in again.');
+   const quantity=Number(fd.get('quantity')),size=String(fd.get('size')||'');
+   if(!Number.isInteger(quantity)||quantity<1||quantity>maxQuantity)throw new Error('Choose a quantity within the available stock.');
+   if(!size)throw new Error('Please choose a size.');
+   const {data,error}=await client().rpc('crew_wardrobe_order_create',{p_item_id:item.id,p_quantity:quantity,p_size:size,p_note:String(fd.get('note')||'')});
+   if(error)throw error;
+   if(!data?.order_id)throw new Error(data?.message||'The server did not confirm that your order was saved. Check My Orders before trying again.');
+   toast('Order '+(data.order_code||'placed')+' successfully. You can track it in My Orders.');
+   await openWardrobeOrders();
+   notifyWardrobeOrder(data.order_id).then(delivery=>{if(delivery.emailError||delivery.pushError)console.warn('Wardrobe order saved; notification issue:',delivery);}).catch(error=>console.warn('Wardrobe notification issue:',error));
+  }catch(error){
+   button.disabled=false;button.textContent='Place order request ↗';
+   if(feedback)feedback.textContent=error.message||'Could not place this order. Please try again.';
+   toast(error.message||'Could not place this order.');
+  }
  });
 }
 async function openWardrobe(){
