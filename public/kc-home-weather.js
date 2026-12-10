@@ -57,11 +57,12 @@
   // This is deliberately labelled approximate and never presented as precise GPS.
   return {coords:{latitude:16.574,longitude:80.357,accuracy:50000},place:'Amaravati, Andhra Pradesh'};
  };
- const getBestLocation=async()=>{
-  try{const position=await getPosition();const accuracy=Number(position.coords.accuracy)||Infinity;if(accuracy<=30000)return {...position,place:''};}
-  catch(_){}
-  return await getIpPosition();
- };
+ // Precise location is disabled for this user. Use the known Amaravati area estimate
+ // without triggering a browser location permission prompt.
+ const getBestLocation=async()=>({
+  coords:{latitude:16.574,longitude:80.357,accuracy:50000},
+  place:'Amaravati, Andhra Pradesh'
+ });
  const getPlace=async(lat,lon)=>{
   try{
    const url=GEO_URL+'?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&localityLanguage=en';
