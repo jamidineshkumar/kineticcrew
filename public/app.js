@@ -1482,7 +1482,7 @@ function home(){
  }).join('');
  return '<div class="kc-exact-home kc-home-reference">'+
  '<header class="kc-home-reference-header"><div class="kc-home-user"><span><small>YOUR KINETIC CREW SPACE</small><b>Welcome back, '+esc(name)+'</b></span></div><button type="button" class="kc-home-theme-toggle" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme"><span aria-hidden="true">'+(document.documentElement.dataset.theme==='dark'?'☀':'☾')+'</span></button></header>'+
- '<section class="kc-home-greeting"><div class="kc-home-greeting-copy"><h1>'+greeting+', <em>'+esc(name)+'.</em></h1><div class="kc-home-weather" data-kc-weather aria-live="polite"><span class="kc-weather-symbol" aria-hidden="true">☀️</span><span class="kc-weather-reading"><strong>--°C</strong><small>Getting local weather…</small><em>Allow location access to see current conditions</em></span></div></div><div class="kc-home-greeting-mark" aria-label="Kinetic Crew logo">'+brandMarkMarkup('kc-home-greeting-logo')+'</div></section>'+
+ '<section class="kc-home-greeting"><div class="kc-home-greeting-copy"><h1>'+greeting+', <em>'+esc(name)+'.</em></h1><div class="kc-home-weather" data-kc-weather aria-live="polite"><span class="kc-weather-symbol" aria-hidden="true">☀️</span><span class="kc-weather-reading"><strong>--°C</strong><small>Checking local weather…</small><em>Amaravati · Approximate location</em></span></div></div><div class="kc-home-greeting-mark" aria-label="Kinetic Crew logo">'+brandMarkMarkup('kc-home-greeting-logo')+'</div></section>'+
  +(S.profileCompletionPending?'<section class="kc-home-profile-pending" role="status"><div><b>Profile completion pending</b><small>Finish your profile to complete your Kinetic Crew setup.</small></div><button type="button" data-view="profile">Complete profile →</button></section>':'')+
  
  '<section class="kc-home-featured" aria-label="Featured crew updates"><div class="kc-home-featured-track">'+slideMarkup+'</div>'+(slides.length>1?'<div class="kc-home-featured-dots" aria-label="Featured carousel pages">'+slides.map((_,i)=>'<button type="button" data-home-slide-to="'+i+'" class="'+(i===0?'active':'')+'" aria-label="Show slide '+(i+1)+'"></button>').join('')+'</div>':'')+'</section>'+
@@ -2061,9 +2061,10 @@ if(S.view==='overview'){
    if(remaining<=0){
     if(!box.classList.contains('is-started')){
      box.classList.add('is-started');
-     box.hidden=false;
+     slide.classList.add('kc-event-started');
+     box.hidden=true;
+     box.innerHTML='';
      const startedLabel=slide.dataset.eventMode==='rehearsals'?'REHEARSAL STARTED':'EVENT STARTED';
-      box.innerHTML='<strong>'+startedLabel+'</strong>';
      const justStarted=true;
      let alreadyShown=false;
      try{alreadyShown=localStorage.getItem('kc-start-celebration-v2-'+slide.dataset.eventId)==='1';}catch{}
@@ -3505,4 +3506,87 @@ document.addEventListener('submit',async event=>{
 });
 
 boot().then(()=>{if(navigator.onLine){kcSyncOfflineAttendance().catch(()=>{});kcSyncOfflineOtp().catch(()=>{});}}).finally(()=>{});
+})();
+// Reliable Home weather mount. Uses the estimated Amaravati area without requesting GPS permission.
+(()=>{
+ if(window.__KCWeatherHomeBooted)return;
+ window.__KCWeatherHomeBooted=true;
+ const API='https://api.open-meteo.com/v1/forecast';
+ const LAT=16.574,LON=80.357,PLACE='Amaravati · Approx. location';
+ let lastData=null,lastAt=0,inFlight=false;
+ const weatherType=code=>{
+  if(code===0)return ['sunny','Clear sky'];
+  if(code===1)return ['sunny','Mainly clear'];
+  if(code===2)return ['partly','Partly cloudy'];
+  if(code===3)return ['cloudy','Overcast'];
+  if(code===45||code===48)return ['fog','Foggy'];
+  if([51,53,55,56,57].includes(code))return ['drizzle','Drizzle'];
+  if([61,63,65,66,67,80,81,82].includes(code))return ['rain','Rain'];
+  if([71,73,75,77,85,86].includes(code))return ['snow','Snow'];
+  if([95,96,99].includes(code))return ['storm','Thunderstorm'];
+  return ['cloudy','Current conditions'];
+ };
+ const scene=type=>{
+  const sun='<span class="kc-weather-sun"><i class="kc-weather-rays"></i><i class="kc-weather-core"></i></span>';
+  const cloud='<span class="kc-weather-cloud"><i></i><b></b></span>';
+  const drops='<span class="kc-weather-drops"><i></i><i></i><i></i><i></i><i></i></span>';
+  if(type==='sunny')return sun;
+  if(type==='partly')return sun+cloud;
+  if(type==='cloudy')return cloud+'<span class="kc-weather-cloud kc-weather-cloud-back"><i></i><b></b></span>';
+  if(type==='fog')return cloud+'<span class="kc-weather-fog-lines"><i></i><i></i><i></i></span>';
+  if(type==='drizzle'||type==='rain')return cloud+drops;
+  if(type==='snow')return cloud+'<span class="kc-weather-snowflakes"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></span>';
+  if(type==='storm')return cloud+drops+'<span class="kc-weather-bolt">ϟ</span>';
+  return cloud;
+ };
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const render=(host,data)=>{
+  if(!host||!host.isConnected)return;
+  const temp=Math.round(Number(data.temperature_2m));
+  const type=weatherType(Number(data.weather_code));
+  const feels=Math.round(Number(data.apparent_temperature));
+  const humidity=Math.round(Number(data.relative_humidity_2m));
+  const wind=Math.round(Number(data.wind_speed_10m));
+  const fahrenheit=Math.round(temp*9/5+32);
+  host.dataset.weatherState='ready';
+  host.innerHTML='<button class="kc-weather-scene is-'+type[0]+'" type="button" data-kc-weather-refresh aria-label="Refresh local weather" title="Refresh weather">'+scene(type[0])+'</button>'+
+   '<span class="kc-weather-reading"><strong>'+temp+'°C <small class="kc-weather-fahrenheit">'+fahrenheit+'°F</small></strong>'+
+   '<small>'+esc(type[1])+' · '+esc(PLACE)+'</small><em>Feels like '+feels+'°C · Humidity '+humidity+'% · Wind '+wind+' km/h</em></span>';
+ };
+ const refresh=async host=>{
+  if(!host||inFlight)return;
+  if(lastData&&Date.now()-lastAt<10*60*1000){render(host,lastData);return;}
+  inFlight=true;
+  host.dataset.weatherState='loading';
+  try{
+   const url=API+'?latitude='+LAT+'&longitude='+LON+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&temperature_unit=celsius&wind_speed_unit=kmh&timezone=auto';
+   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(10000)});
+   if(!response.ok)throw new Error('Weather service returned '+response.status);
+   const payload=await response.json(),data=payload.current;
+   if(!data||!Number.isFinite(Number(data.temperature_2m))||!Number.isFinite(Number(data.weather_code)))throw new Error('Incomplete weather data');
+   render(host,data);lastData=data;lastAt=Date.now();
+  }catch(error){
+   host.dataset.weatherState='error';
+   host.innerHTML='<button class="kc-weather-scene is-cloudy" type="button" data-kc-weather-refresh aria-label="Retry weather" title="Retry weather"><span class="kc-weather-cloud"><i></i><b></b></span></button><span class="kc-weather-reading"><strong>--°C</strong><small>Weather temporarily unavailable</small><em>Tap the cloud to retry · '+PLACE+'</em></span>';
+  }finally{inFlight=false;}
+ };
+ const mount=()=>{
+  const host=document.querySelector('#app [data-kc-weather]');
+  if(!host)return;
+  if(host.dataset.kcWeatherMounted==='1')return;
+  host.dataset.kcWeatherMounted='1';
+  if(lastData&&Date.now()-lastAt<10*60*1000)render(host,lastData);
+  else refresh(host);
+ };
+ document.addEventListener('click',event=>{
+  if(!event.target.closest('[data-kc-weather-refresh]'))return;
+  const host=event.target.closest('[data-kc-weather]');if(host){lastAt=0;refresh(host);}
+ });
+ const start=()=>{
+  mount();
+  const app=document.getElementById('app');
+  if(app)new MutationObserver(mount).observe(app,{childList:true,subtree:true});
+  setInterval(mount,1200);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
