@@ -1306,9 +1306,18 @@ function closeGramStoryViewer(){
  const root=$('#kgStoryViewer');if(root)root.remove();document.body.classList.remove('kg-story-viewer-open');
 }
 function gramViewerStories(){return kgStoryViewerState?.items||[];}
+function markGramStoryViewed(item){
+ if(!item||String(item.author_id)===String(S.user?.auth_id))return;
+ const exists=(S.socialStoryViews||[]).some(v=>String(v.story_id)===String(item.id)&&String(v.viewer_id)===String(S.user.auth_id));
+ if(exists)return;
+ client.from('crew_social_story_views').upsert({story_id:item.id,viewer_id:S.user.auth_id},{onConflict:'story_id,viewer_id',ignoreDuplicates:true}).then(result=>{
+  if(!result.error)S.socialStoryViews=[...(S.socialStoryViews||[]),{story_id:item.id,viewer_id:S.user.auth_id,viewed_at:new Date().toISOString()}];
+ }).catch(error=>console.warn('Could not record Gram story view:',error));
+}
 function renderGramStoryViewer(){
  const state=kgStoryViewerState;if(!state)return;
  const items=gramViewerStories(),item=items[state.index];if(!item){closeGramStoryViewer();return;}
+ markGramStoryViewed(item);
  clearTimeout(kgStoryViewerTimer);
  const person=(S.publicMembers||[]).find(p=>String(p.auth_id)===String(item.author_id))||{name:'Crew member'};
  const isVideo=String(item.media_mime_type||'').startsWith('video/');
@@ -1341,15 +1350,10 @@ function advanceGramStory(delta){
  if(next>=state.items.length){closeGramStoryViewer();return;}
  state.index=next;state.progress=0;kgStoryViewerPaused=false;renderGramStoryViewer();
 }
-async function openGramStoryGroup(items,index=0,mode='story'){
+function openGramStoryGroup(items,index=0,mode='story'){
  const active=(items||[]).filter(x=>new Date(x.expires_at).getTime()>Date.now()).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
  if(!active.length)return;
  kgStoryViewerState={items:active,index:Math.max(0,index),mode,progress:0};renderGramStoryViewer();
- const item=active[kgStoryViewerState.index];
- if(String(item.author_id)!==String(S.user?.auth_id)){
-  const exists=(S.socialStoryViews||[]).some(v=>String(v.story_id)===String(item.id)&&String(v.viewer_id)===String(S.user.auth_id));
-  if(!exists){const result=await client.from('crew_social_story_views').upsert({story_id:item.id,viewer_id:S.user.auth_id},{onConflict:'story_id,viewer_id',ignoreDuplicates:true});if(!result.error){S.socialStoryViews=[...(S.socialStoryViews||[]),{story_id:item.id,viewer_id:S.user.auth_id,viewed_at:new Date().toISOString()}];}}
- }
 }
 
 function socialPostCard(post){
@@ -1744,7 +1748,8 @@ function gramInstantCard(instant,people){
  return '<button type="button" class="kg-instant-card" data-gram-instant-open="'+esc(instant.id)+'"><span class="kg-instant-media">'+media+'<i>24H</i></span><span class="kg-instant-byline">'+avatarMarkup(person)+'<span><b>'+esc(person.name||'Crew member')+'</b><small>'+esc(dt(instant.created_at))+' · '+remaining+'h left</small></span></span>'+(instant.caption?'<span class="kg-instant-caption">'+esc(instant.caption)+'</span>':'')+'</button>';
 }
 function socialFeedPage(){
- const posts=S.socialPosts||[],stories=S.socialStories||[],instants=S.socialInstants||[],people=S.publicMembers||[],tab=S.gramTab||'home';
+ const posts=S.socialPosts||[],stories=S.socialStories||[],instants=S.socialInstants||[],people=S.publicMembers||[],tab=S.gramTab==='reels'?'home':(S.gramTab||'home');
+ if(S.gramTab==='reels')S.gramTab='home';
  window.__kcGramPosts=posts;window.__kcGramPeople=people;
  const tabs=[['home','Home'],['posts','Posts'],['instants','Instants'],['messages','Messages']];
  const nav='<nav class="kg-top-tabs" aria-label="Kinetic Gram navigation">'+tabs.map(([key,label])=>'<button type="button" data-gram-tab="'+key+'" class="'+(tab===key?'active':'')+'" aria-pressed="'+(tab===key)+'">'+label+'</button>').join('')+'</nav>';
@@ -3129,6 +3134,9 @@ let kcBackExitAt=0;window.addEventListener('popstate',event=>{if($('#sidebar')?.
 $('#nav')?.addEventListener('click',event=>{if(event.target.closest('[data-view], [data-audition-admin]'))setMobileMenu(false);});
 
 
+let kgStoryTouchStartY=0;
+document.addEventListener('touchstart',event=>{if(!event.target.closest('#kgStoryViewer'))return;kgStoryTouchStartY=event.touches?.[0]?.clientY||0;},{passive:true});
+document.addEventListener('touchend',event=>{if(!kgStoryViewerState||!kgStoryTouchStartY)return;const endY=event.changedTouches?.[0]?.clientY||kgStoryTouchStartY;if(endY-kgStoryTouchStartY>110)closeGramStoryViewer();kgStoryTouchStartY=0;},{passive:true});
 document.addEventListener('pointerdown',event=>{if(!event.target.closest('#kgStoryViewer'))return;kgStoryViewerPaused=true;clearTimeout(kgStoryViewerTimer);const video=$('.kg-story-media', $('#kgStoryViewer'));if(video?.tagName==='VIDEO')video.pause();const audio=$('.kg-story-audio',$('#kgStoryViewer'));audio?.pause();});
 document.addEventListener('pointerup',event=>{if(!event.target.closest('#kgStoryViewer')||!kgStoryViewerState)return;kgStoryViewerPaused=false;const item=gramViewerStories()[kgStoryViewerState.index];if(String(item?.media_mime_type||'').startsWith('video/'))$('.kg-story-media',$('#kgStoryViewer'))?.play().catch(()=>{});$('.kg-story-audio',$('#kgStoryViewer'))?.play().catch(()=>{});startGramStoryTimer(5500);});
 document.addEventListener('keydown',event=>{if(!kgStoryViewerState)return;if(event.key==='Escape')closeGramStoryViewer();else if(event.key==='ArrowRight')advanceGramStory(1);else if(event.key==='ArrowLeft')advanceGramStory(-1);});
