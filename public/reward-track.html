@@ -32,10 +32,10 @@ button{border:1px solid #ffffff30;border-radius:12px;background:#ffffff0c;color:
 const host=document.getElementById('tracking'),token=new URLSearchParams(location.search).get('token');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={pending:'Awaiting approval',approved:'Redemption confirmed',processing:'Processing',out_for_delivery:'Out for delivery',collect_from_admin:'Collect from admin',fulfilled:'Delivered',rejected:'Rejected'};
-const stages=['approved','processing','collect_from_admin','fulfilled'];
+const stages=['approved','processing','out_for_delivery','collect_from_admin','fulfilled'];
 let timer=null,busy=false;
 function draw(data){
- const status=data.status,idx=({pending:-1,approved:0,processing:1,out_for_delivery:2,collect_from_admin:2,fulfilled:3,rejected:-1})[status]??-1;
+ const status=data.status,idx=({pending:-1,approved:0,processing:1,out_for_delivery:2,collect_from_admin:3,fulfilled:4,rejected:-1})[status]??-1;
  const events=Array.isArray(data.events)?data.events:[];
  const timeline=events.map(e=>'<div class="event"><i></i><div><b>'+esc(labels[e.status]||e.status)+'</b><span>'+esc(e.note||'')+'</span><small>'+esc(new Date(e.created_at).toLocaleString())+'</small></div></div>').join('');
  host.innerHTML='<div class="gift">'+(data.image_url?'<img src="'+esc(data.image_url)+'" alt="'+esc(data.reward_title)+'">':'')+'<div><small>KC GIFT REDEMPTION</small><h2>'+esc(data.reward_title)+'</h2><p>'+esc(data.redemption_code)+' · '+Number(data.points_cost).toLocaleString('en-IN')+' points</p></div></div><div class="status">'+esc(labels[status]||status)+'</div><div class="steps">'+stages.map((step,i)=>'<div class="step '+(i<=idx?'done ':'')+(i===idx?'current':'')+'"><i>'+(i<idx?'✓':i+1)+'</i><span>'+esc(labels[step])+'</span></div>').join('')+'</div>'+(status==='out_for_delivery'?'<p class="muted">Your gift is on its way to the Kinetic Crew admin collection point.</p>':'')+(status==='rejected'?'<p class="muted">This gift redemption request was declined. Please contact the crew team if you need clarification.</p>':'')+(data.admin_note?'<p class="muted"><b>Latest update:</b> '+esc(data.admin_note)+'</p>':'')+'<div class="timeline"><h3>LIVE REDEMPTION UPDATES</h3>'+(timeline||'<p class="muted">No updates have been published yet.</p>')+'</div><p class="muted">Automatically refreshes every 30 seconds.</p><button class="refresh" id="refresh" type="button">Refresh tracking ↻</button>';
