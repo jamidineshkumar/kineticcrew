@@ -579,3 +579,118 @@
 @media(prefers-reduced-motion:reduce) {
   body.kc-home-screen .kc-exact-home:before {animation:none!important}
 }
+
+
+/* FINAL HOME CLEANUP — remove legacy decorative art and keep content fully visible. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-home-feature-slide.no-image .kc-home-featured-fallback-art,
+ body.kc-home-screen #app .kc-home-feature-slide.no-image .kc-fallback-eyebrow,
+ body.kc-home-screen #app .kc-home-feature-slide.no-image .kc-fallback-title,
+ body.kc-home-screen #app .kc-home-feature-slide.no-image .kc-fallback-orbit{
+  display:none!important;visibility:hidden!important;opacity:0!important;
+ }
+ body.kc-home-screen #app .kc-home-feature-slide:before,
+ body.kc-home-screen #app .kc-home-feature-slide:after{
+  content:none!important;display:none!important;background:none!important;
+ }
+ body.kc-home-screen #app .kc-event-countdown-stage{
+  background:
+   radial-gradient(ellipse at 88% 12%,rgba(91,91,142,.14),transparent 48%),
+   linear-gradient(145deg,rgba(24,25,36,.20),rgba(12,13,18,.26))!important;
+ }
+ body.kc-home-screen #app .kc-countdown-watermark{
+  top:-9px!important;right:7px!important;left:auto!important;
+  transform:none!important;font-size:clamp(100px,30vw,132px)!important;
+  line-height:.9!important;letter-spacing:-.12em!important;
+  color:rgba(190,172,218,.065)!important;
+  text-shadow:none!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{
+  left:13px!important;right:13px!important;bottom:13px!important;
+  width:auto!important;max-width:none!important;
+  min-height:0!important;max-height:none!important;height:auto!important;
+  gap:5px!important;padding:14px 15px 13px!important;
+  overflow:visible!important;border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(28,26,39,.90),rgba(25,22,31,.92))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px rgba(0,0,0,.26)!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>b{
+  font-size:21px!important;line-height:1.12!important;margin:0 0 2px!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>span:not(.kc-home-slide-cta){
+  font-size:11px!important;line-height:1.25!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>small{
+  -webkit-line-clamp:1!important;line-height:1.25!important;font-size:10px!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta{
+  min-height:31px!important;margin-top:2px!important;padding:0 13px!important;
+  font-size:9px!important;box-shadow:none!important;
+ }
+ body.kc-home-screen .kc-home-bottom-actions{gap:10px!important;margin-top:0!important}
+ body.kc-home-screen .kc-home-bottom-actions button{
+  min-height:88px!important;height:88px!important;gap:8px!important;
+  border-radius:21px!important;
+  background:linear-gradient(155deg,rgba(39,37,47,.82),rgba(22,21,27,.94))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 8px 18px rgba(0,0,0,.24)!important;
+ }
+ body.kc-home-screen .kc-home-bottom-actions button span{
+  display:grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;border-radius:11px!important;
+  background:linear-gradient(145deg,rgba(85,67,83,.54),rgba(38,34,45,.88))!important;
+  border:1px solid rgba(229,160,126,.25)!important;color:#e5a07e!important;
+ }
+ body.kc-home-screen .kc-home-bottom-actions button span svg{
+  display:block!important;width:19px!important;height:19px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+ }
+ body.kc-home-screen .kc-home-bottom-actions button b{
+  font-size:10px!important;letter-spacing:-.01em!important;
+ }
+ body.kc-home-screen .kc-home-latest-section{margin-bottom:28px!important}
+ body.kc-home-screen #kcMobileDock.kc-mobile-dock{
+  bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  z-index:1500!important;
+ }
+ body.kc-home-screen .content{
+  padding-bottom:calc(154px + env(safe-area-inset-bottom,0px))!important;
+ }
+}
+@media(max-width:390px){
+ body.kc-home-screen #app .kc-countdown-event-details{left:10px!important;right:10px!important;bottom:10px!important;padding:12px 13px 11px!important}
+ body.kc-home-screen .kc-home-bottom-actions button b{font-size:9px!important}
+}
+
+/* Smooth liquid-glass selection travels between dock destinations. */
+@media(max-width:900px){
+ #kcMobileDock.kc-dock-liquid-ready{position:fixed!important;isolation:isolate!important;overflow:hidden!important}
+ #kcMobileDock.kc-dock-liquid-ready:before{
+  content:""!important;position:absolute!important;z-index:0!important;
+  left:0!important;top:0!important;width:var(--kc-indicator-w,0px)!important;
+  height:var(--kc-indicator-h,0px)!important;
+  transform:translate3d(var(--kc-indicator-x,0px),var(--kc-indicator-y,0px),0)!important;
+  border:1px solid rgba(255,255,255,.20)!important;border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.055))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 4px 17px rgba(0,0,0,.20),0 0 16px rgba(184,128,218,.10)!important;
+  pointer-events:none!important;
+  transition:transform .56s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1),height .42s ease,border-radius .42s ease!important;
+ }
+ #kcMobileDock.kc-dock-liquid-ready .kc-dock-home,
+ #kcMobileDock.kc-dock-liquid-ready .kc-dock-group-item{
+  position:relative!important;z-index:1!important;
+  border-color:transparent!important;background:transparent!important;box-shadow:none!important;
+  transition:color .24s ease,transform .22s ease!important;
+ }
+ #kcMobileDock.kc-dock-liquid-ready .kc-dock-home.active,
+ #kcMobileDock.kc-dock-liquid-ready .kc-dock-group-item.active{
+  background:transparent!important;border-color:transparent!important;color:#fff!important;box-shadow:none!important;
+ }
+ #kcMobileDock.kc-dock-liquid-ready .kc-dock-home.active .dock-icon,
+ #kcMobileDock.kc-dock-liquid-ready .kc-dock-group-item.active .dock-icon{
+  background:transparent!important;box-shadow:none!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #kcMobileDock.kc-dock-liquid-ready:before{transition:none!important}
+}
