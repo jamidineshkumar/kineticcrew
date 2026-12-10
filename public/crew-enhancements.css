@@ -307,3 +307,33 @@ img.brand-logo{display:block!important;visibility:visible!important;opacity:1!im
 @media(prefers-reduced-motion:reduce){
  .kc-wardrobe-card,.kc-wardrobe-order-button{transition:none!important}
 }
+
+/* Product preview: show the uploaded artwork cleanly; never fabricate a mirrored shirt mesh. */
+.kc-3d-stage{
+ height:min(58dvh,560px)!important;min-height:320px!important;max-height:560px!important;
+ display:grid!important;place-items:center!important;overflow:hidden!important;
+ border:1px solid rgba(255,255,255,.12)!important;border-radius:20px!important;
+ background:radial-gradient(ellipse at 50% 42%,rgba(112,77,140,.16),transparent 62%),linear-gradient(150deg,#1b1821,#111016)!important;
+}
+.kc-product-image-preview{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;padding:clamp(10px,3vw,26px)!important;
+ box-sizing:border-box!important;filter:drop-shadow(0 16px 26px rgba(0,0,0,.28))!important;
+ user-select:none!important;-webkit-user-drag:none!important;
+}
+.kc-wardrobe-image{position:relative!important}
+.kc-wardrobe-remove{
+ position:absolute!important;top:12px!important;right:12px!important;z-index:4!important;
+ display:grid!important;place-items:center!important;width:34px!important;height:34px!important;
+ min-width:34px!important;padding:0!important;border:1px solid rgba(255,255,255,.28)!important;
+ border-radius:50%!important;background:rgba(20,13,22,.88)!important;color:#fff!important;
+ font-size:23px!important;line-height:1!important;font-weight:500!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.32)!important;cursor:pointer!important;
+}
+.kc-wardrobe-remove:active{transform:scale(.92)!important}
+.kc-wardrobe-remove:disabled{opacity:.55!important;cursor:wait!important}
+@media(max-width:640px){
+ .kc-3d-stage{height:min(54dvh,520px)!important;min-height:280px!important;max-height:520px!important}
+ .kc-wardrobe-remove{top:10px!important;right:10px!important;width:36px!important;height:36px!important}
+ .kc-wardrobe-viewer-overlay .kc-extra-panel{max-height:94dvh!important}
+}
