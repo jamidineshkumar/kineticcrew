@@ -169,3 +169,141 @@ img.brand-logo{display:block!important;visibility:visible!important;opacity:1!im
  #toast.toast,#toast.toast.show{transition:none!important}
  .kc-profile-hero,.kc-profile-metrics article,.kc-profile-shortcuts>button{animation:none!important}
 }
+
+
+/* KINETIC WARDROBE — responsive store, inventory and order tracking. */
+.kc-extra-overlay{align-items:center!important;justify-items:center!important;padding:12px!important;overscroll-behavior:contain!important}
+.kc-extra-panel{width:min(940px,100%)!important;max-height:min(92dvh,980px)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:thin!important}
+.kc-extra-panel>header{gap:14px!important;padding:22px 24px!important}
+.kc-extra-panel>header>div{min-width:0!important}
+.kc-extra-panel>header h2{line-height:1.08!important;letter-spacing:-.035em!important}
+.kc-extra-panel>header p{line-height:1.5!important}
+.kc-extra-body{min-width:0!important;padding:22px 24px!important}
+.kc-wardrobe-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px;padding:17px 18px;border:1px solid rgba(255,255,255,.12);border-radius:19px;background:radial-gradient(ellipse at 100% 0%,rgba(156,110,220,.20),transparent 48%),linear-gradient(145deg,rgba(37,34,49,.9),rgba(20,20,28,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 28px rgba(0,0,0,.20)}
+.kc-wardrobe-toolbar h3{margin:5px 0 4px;font-size:21px;letter-spacing:-.04em}
+.kc-wardrobe-toolbar p{margin:0;color:var(--muted,#aaa1b0);font-size:12px;line-height:1.45}
+.kc-wardrobe-toolbar>button{flex:0 0 auto;white-space:nowrap}
+.kc-wardrobe-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;align-items:start!important}
+.kc-wardrobe-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;overflow:hidden!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:22px!important;background:linear-gradient(155deg,rgba(42,39,53,.82),rgba(22,21,29,.96))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 15px 35px rgba(0,0,0,.25)!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important}
+.kc-wardrobe-image{height:250px!important;min-width:0!important;padding:18px!important;background:radial-gradient(ellipse at 50% 42%,rgba(126,81,150,.38),transparent 62%),linear-gradient(145deg,#211d2b,#15141c 72%)!important;border-bottom:1px solid rgba(255,255,255,.09)!important}
+.kc-wardrobe-image img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;filter:drop-shadow(0 18px 24px rgba(0,0,0,.42))!important}
+.kc-wardrobe-image span{top:13px!important;left:13px!important;background:linear-gradient(100deg,#d995bc,#b69af2)!important;color:#201426!important;box-shadow:0 5px 16px rgba(0,0,0,.22)!important}
+.kc-wardrobe-info{display:flex!important;flex-direction:column!important;gap:9px!important;min-width:0!important;padding:17px!important}
+.kc-wardrobe-product-meta{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:wrap!important}
+.kc-wardrobe-info>small,.kc-wardrobe-product-meta>small{color:#e6a6c7!important;text-transform:uppercase!important;letter-spacing:.14em!important;font-size:9px!important;font-weight:800!important}
+.kc-wardrobe-stock-chip{display:inline-flex!important;align-items:center!important;min-height:24px!important;padding:0 9px!important;border-radius:999px!important;font-size:9px!important;font-weight:750!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.11)!important;color:#c9c1d0!important}
+.kc-wardrobe-stock-chip.is-available{color:#8fe0c8!important;border-color:rgba(117,222,189,.24)!important;background:rgba(59,157,125,.12)!important}
+.kc-wardrobe-stock-chip.is-unavailable{color:#e7a3a9!important;border-color:rgba(231,130,143,.22)!important;background:rgba(164,66,81,.12)!important}
+.kc-wardrobe-info h3{margin:0!important;font-size:21px!important;line-height:1.15!important;letter-spacing:-.04em!important}
+.kc-wardrobe-info p{min-height:0!important;margin:0!important;color:var(--muted,#b8afbd)!important;font-size:12px!important;line-height:1.55!important}
+.kc-wardrobe-product-actions{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;gap:9px!important;margin-top:5px!important}
+.kc-wardrobe-product-actions>button{min-width:0!important;min-height:43px!important;padding:0 10px!important;border-radius:13px!important;font-size:11px!important}
+.kc-wardrobe-order-button{background:linear-gradient(105deg,#b67ce0,#d783a7 62%,#e9a17d)!important;color:#1d1320!important;border:1px solid rgba(255,255,255,.26)!important;box-shadow:0 8px 20px rgba(174,104,180,.19),inset 0 1px 0 rgba(255,255,255,.3)!important;font-weight:850!important}
+.kc-wardrobe-order-button:disabled{opacity:.45!important;filter:grayscale(.5)!important}
+.kc-wardrobe-admin-tools{margin-top:7px!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:15px!important;background:rgba(255,255,255,.035)!important;overflow:hidden!important}
+.kc-wardrobe-admin-tools>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:44px!important;padding:0 13px!important;cursor:pointer!important;list-style:none!important;color:#e6d8f1!important;font-size:11px!important;font-weight:750!important}
+.kc-wardrobe-admin-tools>summary::-webkit-details-marker{display:none!important}
+.kc-wardrobe-admin-tools>summary:after{content:"＋";font-size:15px;color:#d6a5e6}
+.kc-wardrobe-admin-tools[open]>summary:after{content:"−"}
+.kc-wardrobe-inventory{padding:13px!important;border-top:1px solid rgba(255,255,255,.08)!important}
+.kc-wardrobe-inventory form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin:0 0 12px!important}
+.kc-wardrobe-inventory label,.kc-wardrobe-order-form label{display:grid!important;gap:6px!important;min-width:0!important;color:var(--muted,#c0b7c4)!important;font-size:11px!important}
+.kc-wardrobe-inventory input,.kc-wardrobe-order-form input,.kc-wardrobe-order-form select,.kc-wardrobe-order-form textarea{width:100%!important;min-width:0!important;min-height:43px!important;padding:10px 12px!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:12px!important;background:rgba(10,10,15,.55)!important;color:#fff!important;font:inherit!important}
+.kc-wardrobe-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+.kc-wardrobe-actions button,.kc-wardrobe-stock-form button{min-height:40px!important;border-radius:12px!important;font-size:11px!important}
+.kc-wardrobe-stock-form{grid-template-columns:minmax(0,1fr) minmax(100px,.7fr)!important;align-items:end!important}
+.kc-wardrobe-stockline{display:flex!important;justify-content:space-between!important;gap:10px!important;margin-bottom:12px!important;padding:10px 12px!important;border-radius:12px!important;background:rgba(255,255,255,.045)!important;font-size:11px!important}
+.kc-wardrobe-stockline span{color:#a9d9ca!important;text-align:right!important}
+.kc-wardrobe-history-row{display:grid!important;gap:4px!important;padding:10px 0!important;border-bottom:1px solid rgba(255,255,255,.07)!important;font-size:10px!important}
+.kc-wardrobe-history-row span,.kc-wardrobe-history-row small{color:var(--muted,#aaa1b0)!important}
+.kc-wardrobe-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:4px 0 13px!important}
+.kc-wardrobe-heading h3{font-size:17px!important;letter-spacing:-.025em!important}
+.kc-wardrobe-heading span{font-size:10px!important;color:var(--muted,#a9a0af)!important}
+.kc-wardrobe-order-form{display:grid!important;gap:14px!important;padding:17px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:20px!important;background:linear-gradient(150deg,rgba(43,38,55,.82),rgba(22,21,29,.96))!important}
+.kc-order-product-summary{display:flex!important;align-items:center!important;gap:13px!important;padding:12px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:15px!important;background:rgba(255,255,255,.04)!important}
+.kc-order-product-summary img{width:76px!important;height:76px!important;object-fit:contain!important;border-radius:12px!important;background:rgba(255,255,255,.04)!important}
+.kc-order-product-summary>div{display:grid!important;gap:5px!important;min-width:0!important}
+.kc-order-product-summary b{font-size:15px!important}
+.kc-order-product-summary small,.kc-order-product-summary span{font-size:10px!important;color:var(--muted,#b6acbd)!important}
+.kc-order-policy-note{padding:12px 13px!important;border:1px solid rgba(132,213,187,.17)!important;border-radius:13px!important;background:rgba(65,155,124,.08)!important;color:#a9d9c8!important;font-size:11px!important;line-height:1.5!important}
+.kc-wardrobe-order-form>[type=submit]{min-height:48px!important;border-radius:14px!important}
+.kc-orders-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:14px!important;color:var(--muted,#b6adbd)!important;font-size:11px!important}
+.kc-orders-list{display:grid!important;gap:14px!important}
+.kc-order-card{min-width:0!important;padding:16px!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:20px!important;background:linear-gradient(150deg,rgba(42,38,53,.86),rgba(20,20,28,.96))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 28px rgba(0,0,0,.20)!important}
+.kc-order-card-head{display:grid!important;grid-template-columns:66px minmax(0,1fr)!important;gap:12px!important;align-items:center!important}
+.kc-order-card-head>img,.kc-order-image-fallback{width:66px!important;height:76px!important;object-fit:contain!important;border-radius:13px!important;background:linear-gradient(145deg,#30283b,#191720)!important}
+.kc-order-image-fallback{display:grid!important;place-items:center!important;color:#d9a6e6!important;font-weight:900!important}
+.kc-order-card-title{min-width:0!important}
+.kc-order-card-title>small{color:#d6a5e7!important;font-size:9px!important;font-weight:800!important;letter-spacing:.12em!important}
+.kc-order-card-title h3{margin:4px 0!important;font-size:16px!important;line-height:1.15!important}
+.kc-order-card-title p{margin:0!important;color:var(--muted,#b7adbd)!important;font-size:10px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+.kc-order-card-title .kc-order-member{margin-top:3px!important;color:#d8b9df!important}
+.kc-order-status{display:inline-flex!important;grid-column:1/-1!important;width:max-content!important;max-width:100%!important;margin:0 0 0 78px!important;padding:6px 10px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.06)!important;color:#d9c8e7!important;font-size:9px!important;font-weight:800!important;letter-spacing:.07em!important;text-transform:uppercase!important}
+.kc-order-status.status-placed{color:#f2c28f!important;border-color:rgba(242,194,143,.25)!important}
+.kc-order-status.status-confirmed{color:#b7c9ff!important}
+.kc-order-status.status-preparing{color:#d3b0ff!important}
+.kc-order-status.status-ready_for_pickup{color:#91dfd0!important}
+.kc-order-status.status-issued,.kc-order-status.status-returned{color:#9fe0b9!important}
+.kc-order-status.status-cancelled{color:#e6a1aa!important}
+.kc-order-progress{margin:15px 0 12px!important;padding:13px 10px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important;background:rgba(255,255,255,.025)!important}
+.kc-order-steps{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}
+.kc-order-step{display:grid!important;justify-items:center!important;align-content:start!important;gap:6px!important;min-width:0!important;text-align:center!important;color:rgba(230,224,238,.38)!important;font-size:8px!important;line-height:1.2!important}
+.kc-order-step i{display:grid!important;place-items:center!important;width:23px!important;height:23px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:50%!important;font-style:normal!important;font-size:9px!important}
+.kc-order-step.is-complete{color:#b9e6d7!important}
+.kc-order-step.is-complete i{border-color:rgba(117,220,184,.45)!important;background:rgba(70,169,133,.16)!important;color:#9ce3c6!important}
+.kc-order-step.is-current i{box-shadow:0 0 0 4px rgba(180,127,222,.13)!important;border-color:#c99be7!important;background:rgba(171,112,207,.22)!important;color:#f4dfff!important}
+.kc-order-terminal{margin:8px 0 0!important;text-align:center!important;color:#e7b0c1!important;font-size:10px!important}
+.kc-order-note{margin:9px 0!important;color:var(--muted,#b7adbd)!important;font-size:11px!important;line-height:1.5!important}
+.kc-order-timeline{display:grid!important;gap:10px!important;margin-top:14px!important;padding-top:13px!important;border-top:1px solid rgba(255,255,255,.09)!important}
+.kc-order-timeline>b{font-size:11px!important;letter-spacing:.02em!important}
+.kc-order-event{position:relative!important;display:grid!important;grid-template-columns:10px minmax(0,1fr)!important;gap:9px!important}
+.kc-order-event>i{width:8px!important;height:8px!important;margin-top:4px!important;border-radius:50%!important;background:#bd91df!important;box-shadow:0 0 9px rgba(189,145,223,.45)!important}
+.kc-order-event>div{display:grid!important;gap:3px!important}
+.kc-order-event strong{font-size:10px!important;color:#e8d9f1!important}
+.kc-order-event span{font-size:10px!important;color:var(--muted,#b7adbd)!important;line-height:1.4!important}
+.kc-order-event small{font-size:9px!important;color:rgba(190,181,199,.60)!important}
+.kc-order-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:14px!important}
+.kc-order-actions button{min-height:40px!important;padding:0 14px!important;border-radius:12px!important;font-size:10px!important}
+.kc-3d-stage{height:min(58dvh,520px)!important;min-height:320px!important;max-height:560px!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:19px!important;background:radial-gradient(ellipse at 50% 45%,rgba(108,70,145,.26),transparent 62%),linear-gradient(145deg,#201b2a,#12121a)!important;touch-action:pan-y!important}
+.kc-3d-stage canvas{width:100%!important;height:100%!important;touch-action:none!important}
+.kc-3d-stage model-viewer{width:100%!important;height:100%!important;background:transparent!important;--poster-color:transparent!important}
+.kc-3d-fallback{width:100%!important;height:100%!important;object-fit:contain!important;padding:20px!important}
+.kc-3d-viewer-footer{display:grid!important;gap:5px!important;margin-top:12px!important}
+.kc-3d-viewer-hint{color:#d4b2e7!important;font-size:10px!important;font-weight:750!important;letter-spacing:.03em!important}
+.kc-3d-caption{margin:0!important;font-size:10px!important;line-height:1.5!important}
+.kc-wardrobe-viewer-overlay .kc-extra-panel{width:min(760px,100%)!important}
+@media(max-width:640px){
+ .kc-extra-overlay{padding:7px!important;align-items:center!important}
+ .kc-extra-panel{width:100%!important;max-height:96dvh!important;border-radius:18px!important}
+ .kc-extra-panel>header{padding:16px 16px 14px!important;gap:10px!important}
+ .kc-extra-panel>header h2{font-size:25px!important}
+ .kc-extra-panel>header p{font-size:12px!important;max-width:calc(100% - 4px)!important}
+ .kc-extra-close{flex:0 0 40px!important;width:40px!important;height:40px!important}
+ .kc-extra-body{padding:14px!important}
+ .kc-wardrobe-toolbar{align-items:flex-start!important;padding:14px!important;gap:9px!important}
+ .kc-wardrobe-toolbar h3{font-size:18px!important}
+ .kc-wardrobe-toolbar p{max-width:220px!important;font-size:10px!important}
+ .kc-wardrobe-toolbar>button{min-height:38px!important;padding:0 10px!important;font-size:10px!important}
+ .kc-wardrobe-grid{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+ .kc-wardrobe-card{grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+ .kc-wardrobe-image{height:225px!important}
+ .kc-wardrobe-info{padding:15px!important}
+ .kc-wardrobe-info h3{font-size:20px!important}
+ .kc-wardrobe-info p{font-size:12px!important}
+ .kc-wardrobe-product-actions{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important}
+ .kc-wardrobe-upload{grid-template-columns:minmax(0,1fr)!important;padding:14px!important}
+ .kc-wardrobe-upload>*{grid-column:1/-1!important}
+ .kc-wardrobe-stock-form{grid-template-columns:minmax(0,1fr)!important}
+ .kc-order-card{padding:13px!important}
+ .kc-order-steps{gap:2px!important}
+ .kc-order-step{font-size:7px!important}
+ .kc-order-step i{width:21px!important;height:21px!important}
+ .kc-3d-stage{height:min(56dvh,500px)!important;min-height:300px!important}
+ .kc-wardrobe-viewer-overlay .kc-extra-panel{max-height:94dvh!important}
+}
+@media(hover:hover){
+ .kc-wardrobe-card:hover{transform:translateY(-3px)!important;border-color:rgba(210,165,237,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 21px 42px rgba(0,0,0,.32)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .kc-wardrobe-card,.kc-wardrobe-order-button{transition:none!important}
+}
