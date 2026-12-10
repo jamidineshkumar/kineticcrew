@@ -1763,7 +1763,7 @@ function socialFeedPage(){
  }else if(tab==='instants'){
   body='<section class="kg-instants"><div class="kg-section-head"><div><h2>Instants</h2><small>QUICK MOMENTS · GONE IN 24 HOURS</small></div><button type="button" class="kg-instant-create" data-gram-create-kind="instant">＋ Share</button></div><div class="kg-instant-grid">'+(instants.length?instants.map(item=>gramInstantCard(item,people)).join(''):'<div class="kg-instant-empty"><span>✦</span><b>No Instants yet</b><p>Share a quick moment with the crew. It disappears after 24 hours.</p><button type="button" data-gram-create-kind="instant">Create an Instant</button></div>')+'</div></section>';
  }else{
-  const visible=posts;
+  const visible=posts.filter(p=>p.post_type!=='reel');
   body='<section class="kg-feed-section"><div class="kg-section-head"><h2>'+(tab==='posts'?'Posts':'For the crew')+'</h2><span>'+visible.length+' POSTS</span></div><div class="social-feed-list">'+(visible.map(socialPostCard).join('')||empty)+'</div></section>';
  }
  return '<div class="kc-feed-page kg-page">'+header+nav+(tab==='home'?storyRail:'')+body+'</div>';

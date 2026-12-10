@@ -218,3 +218,7 @@ html[data-theme="light"] .kc-feed-tabs button.active{color:#fff}
 .kg-story-viewers[hidden]{display:none!important}.kg-story-viewers span{padding:5px 8px;border-radius:999px;background:#ffffff14;font-size:10px}
 @media(min-width:700px){.kg-story-viewer-full{max-width:520px;left:50%;right:auto;width:min(100%,520px);transform:translateX(-50%);border-left:1px solid #ffffff20;border-right:1px solid #ffffff20}.kg-instant-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.kg-story-ring.kg-story-unseen{animation:none}}
+
+.kg-story-ring.kg-story-unseen:after{content:"";position:absolute;inset:-2px;border:2px solid transparent;border-top-color:#fff;border-right-color:#fff9;border-radius:50%;animation:kgStorySpin 1.9s linear infinite;pointer-events:none}
+.kg-story-ring-own.kg-story-unseen{background:conic-gradient(#ff8a45,#ed3d9a,#9b59f5,#26cbd0,#ff8a45)}
+@keyframes kgStorySpin{to{transform:rotate(360deg)}}
