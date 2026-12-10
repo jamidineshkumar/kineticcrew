@@ -1277,8 +1277,11 @@ async function loadSocialFeed(){
  ]);
  for(const result of [likes,comments,people,storyResult,messageResult])if(result.error)throw result.error;
  const storyRows=storyResult.data||[],storyIds=storyRows.map(story=>story.id);
- const views=storyIds.length?await client.from('crew_social_story_views').select('story_id,viewer_id,viewed_at').in('story_id',storyIds):{data:[],error:null};
- if(views.error)throw views.error;
+ const [views,reactions]=await Promise.all([
+  storyIds.length?client.from('crew_social_story_views').select('story_id,viewer_id,viewed_at').in('story_id',storyIds):Promise.resolve({data:[],error:null}),
+  storyIds.length?client.from('crew_social_story_reactions').select('story_id,user_id,reaction').in('story_id',storyIds):Promise.resolve({data:[],error:null})
+ ]);
+ if(views.error)throw views.error;if(reactions.error)throw reactions.error;
  const mediaPaths=[...new Set([...rows.map(post=>post.storage_path),...storyRows.map(story=>story.storage_path),...storyRows.map(story=>story.music_storage_path)].filter(Boolean))];
  const signedByPath=new Map();
  if(mediaPaths.length){
@@ -1290,7 +1293,7 @@ async function loadSocialFeed(){
  S.socialPosts=rows.map(post=>({...post,signed_media_url:signedByPath.get(post.storage_path)||''}));
  S.socialLikes=likes.data||[];S.socialComments=comments.data||[];
  S.publicMembers=Array.isArray(people.data)?people.data:[];
- S.socialStoryViews=views.data||[];
+ S.socialStoryViews=views.data||[];S.socialStoryReactions=reactions.data||[];
  const activeStories=storyRows.filter(story=>story.content_type!=='instant');
  const activeInstants=storyRows.filter(story=>story.content_type==='instant');
  S.socialStories=activeStories.map(story=>({...story,signed_media_url:signedByPath.get(story.storage_path)||story.media_url||'',signed_music_url:signedByPath.get(story.music_storage_path)||''}));
@@ -1323,6 +1326,9 @@ function renderGramStoryViewer(){
  const isVideo=String(item.media_mime_type||'').startsWith('video/');
  const media=isVideo?'<video class="kg-story-media" src="'+esc(item.signed_media_url||'')+'" autoplay playsinline></video>':'<img class="kg-story-media" src="'+esc(item.signed_media_url||'')+'" alt="">';
  const views=(S.socialStoryViews||[]).filter(v=>String(v.story_id)===String(item.id));
+ const reactions=(S.socialStoryReactions||[]).filter(v=>String(v.story_id)===String(item.id));
+ const reactionCounts=['❤️','😂','😮','🔥','👏'].map(emoji=>({emoji,count:reactions.filter(v=>v.reaction===emoji).length,selected:reactions.some(v=>String(v.user_id)===String(S.user?.auth_id)&&v.reaction===emoji)}));
+ const reactionMarkup='<div class="kg-story-reactions">'+reactionCounts.map(r=>'<button type="button" data-gram-story-react="'+esc(r.emoji)+'" class="'+(r.selected?'active':'')+'" aria-label="React '+esc(r.emoji)+'">'+r.emoji+(r.count?' <small>'+r.count+'</small>':'')+'</button>').join('')+'</div>';
  const viewerNames=views.map(v=>{const p=(S.publicMembers||[]).find(x=>String(x.auth_id)===String(v.viewer_id));return p?.name||'Crew member';});
  const bars=items.map((_,i)=>'<span class="kg-story-progress-segment"><i style="width:'+(i<state.index?'100%':i===state.index?(state.progress||0)+'%':'0%')+'"></i></span>').join('');
  const overlay=item.overlay_text?'<div class="kg-story-text-sticker">'+esc(item.overlay_text)+'</div>':'';
@@ -2499,7 +2505,8 @@ document.addEventListener('click',async e=>{
  const gramMessage=e.target.closest('[data-gram-message]');if(gramMessage){try{await openDirectMessage(gramMessage.dataset.gramMessage);}catch(error){notice(error.message||'Could not open this conversation.');}return;}
  const gramCreateKind=e.target.closest('[data-gram-create-kind]');if(gramCreateKind){openGramCreate(gramCreateKind.dataset.gramCreateKind);return;}
  const gramStory=e.target.closest('[data-gram-story-author]');if(gramStory){const group=(S.socialStories||[]).filter(x=>String(x.author_id)===String(gramStory.dataset.gramStoryAuthor));openGramStoryGroup(group,0,'story');return;}
- const gramInstant=e.target.closest('[data-gram-instant-open]');if(gramInstant){const item=(S.socialInstants||[]).find(y=>String(y.id)===String(gramInstant.dataset.gramInstantOpen));const group=(S.socialInstants||[]).filter(x=>String(x.author_id)===String(item?.author_id));const index=group.findIndex(x=>String(x.id)===String(gramInstant.dataset.gramInstantOpen));openGramStoryGroup(group,Math.max(0,index),'instant');return;}
+ const gramInstant=e.target.closest('[data-gram-instant-open]');if(gramInstant){const item=(S.socialInstants||[]).find(y=>String(y.id)===String(gramInstant.dataset.gramInstantOpen));const group=(S.socialInstants||[]).filter(x=>String(x.author_id)===String(item?.author_id)).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));const index=group.findIndex(x=>String(x.id)===String(gramInstant.dataset.gramInstantOpen));openGramStoryGroup(group,Math.max(0,index),'instant');return;}
+ const gramReact=e.target.closest('[data-gram-story-react]');if(gramReact){const item=gramViewerStories()[kgStoryViewerState?.index||0],emoji=gramReact.dataset.gramStoryReact;if(!item||!S.user?.auth_id)return;const existing=(S.socialStoryReactions||[]).find(v=>String(v.story_id)===String(item.id)&&String(v.user_id)===String(S.user.auth_id));const result=existing?.reaction===emoji?await client.from('crew_social_story_reactions').delete().eq('story_id',item.id).eq('user_id',S.user.auth_id):await client.from('crew_social_story_reactions').upsert({story_id:item.id,user_id:S.user.auth_id,reaction:emoji},{onConflict:'story_id,user_id'});if(result.error){notice(result.error.message||'Could not save reaction.');return;}S.socialStoryReactions=(S.socialStoryReactions||[]).filter(v=>!(String(v.story_id)===String(item.id)&&String(v.user_id)===String(S.user.auth_id)));if(existing?.reaction!==emoji)S.socialStoryReactions.push({story_id:item.id,user_id:S.user.auth_id,reaction:emoji});renderGramStoryViewer();return;}
  const gramViewerClose=e.target.closest('[data-gram-viewer-close]');if(gramViewerClose){closeGramStoryViewer();return;}
  const gramViewerNext=e.target.closest('[data-gram-viewer-next]');if(gramViewerNext){advanceGramStory(1);return;}
  const gramViewerPrev=e.target.closest('[data-gram-viewer-prev]');if(gramViewerPrev){advanceGramStory(-1);return;}
@@ -3138,7 +3145,7 @@ let kgStoryTouchStartY=0;
 document.addEventListener('touchstart',event=>{if(!event.target.closest('#kgStoryViewer'))return;kgStoryTouchStartY=event.touches?.[0]?.clientY||0;},{passive:true});
 document.addEventListener('touchend',event=>{if(!kgStoryViewerState||!kgStoryTouchStartY)return;const endY=event.changedTouches?.[0]?.clientY||kgStoryTouchStartY;if(endY-kgStoryTouchStartY>110)closeGramStoryViewer();kgStoryTouchStartY=0;},{passive:true});
 document.addEventListener('pointerdown',event=>{if(!event.target.closest('#kgStoryViewer'))return;kgStoryViewerPaused=true;clearTimeout(kgStoryViewerTimer);const video=$('.kg-story-media', $('#kgStoryViewer'));if(video?.tagName==='VIDEO')video.pause();const audio=$('.kg-story-audio',$('#kgStoryViewer'));audio?.pause();});
-document.addEventListener('pointerup',event=>{if(!event.target.closest('#kgStoryViewer')||!kgStoryViewerState)return;kgStoryViewerPaused=false;const item=gramViewerStories()[kgStoryViewerState.index];if(String(item?.media_mime_type||'').startsWith('video/'))$('.kg-story-media',$('#kgStoryViewer'))?.play().catch(()=>{});$('.kg-story-audio',$('#kgStoryViewer'))?.play().catch(()=>{});startGramStoryTimer(5500);});
+document.addEventListener('pointerup',event=>{if(!event.target.closest('#kgStoryViewer')||!kgStoryViewerState)return;kgStoryViewerPaused=false;const item=gramViewerStories()[kgStoryViewerState.index];if(String(item?.media_mime_type||'').startsWith('video/'))$('.kg-story-media',$('#kgStoryViewer'))?.play().catch(()=>{});$('.kg-story-audio',$('#kgStoryViewer'))?.play().catch(()=>{});const media=$('.kg-story-media',$('#kgStoryViewer'));const duration=media?.tagName==='VIDEO'&&Number.isFinite(media.duration)?Math.min(60000,Math.max(5000,media.duration*1000)):5500;startGramStoryTimer(duration);});
 document.addEventListener('keydown',event=>{if(!kgStoryViewerState)return;if(event.key==='Escape')closeGramStoryViewer();else if(event.key==='ArrowRight')advanceGramStory(1);else if(event.key==='ArrowLeft')advanceGramStory(-1);});
 
 document.addEventListener('kc:navigate',event=>{const view=event.detail?.view;if(view)go(view);});

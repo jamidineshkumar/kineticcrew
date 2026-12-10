@@ -222,3 +222,9 @@ html[data-theme="light"] .kc-feed-tabs button.active{color:#fff}
 .kg-story-ring.kg-story-unseen:after{content:"";position:absolute;inset:-2px;border:2px solid transparent;border-top-color:#fff;border-right-color:#fff9;border-radius:50%;animation:kgStorySpin 1.9s linear infinite;pointer-events:none}
 .kg-story-ring-own.kg-story-unseen{background:conic-gradient(#ff8a45,#ed3d9a,#9b59f5,#26cbd0,#ff8a45)}
 @keyframes kgStorySpin{to{transform:rotate(360deg)}}
+
+.kg-story-viewer-foot{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}
+.kg-story-reactions{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-top:5px}
+.kg-story-reactions button{min-width:40px;min-height:36px;padding:5px 8px;border:1px solid #ffffff22;border-radius:999px;background:#ffffff10;color:#fff;font-size:17px}
+.kg-story-reactions button.active{border-color:#f36dbd;background:#f36dbd2b;box-shadow:0 0 14px #f36dbd35}
+.kg-story-reactions small{font-size:9px;color:#ddd}
