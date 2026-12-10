@@ -36,8 +36,8 @@ dialog{width:min(100% - 28px,440px);padding:0;border:1px solid #ffffff2b;border-
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),dialog=$('referralDialog'),input=$('referralCodeInput'),error=$('referralError'),initial=(new URLSearchParams(location.search).get('ref')||'').trim().toUpperCase();
-const goApplication=code=>{const target=new URL('audition-application.html',location.href);if(code)target.searchParams.set('ref',code);location.href=target.href;};
-const open=()=>{error.textContent='';input.value=initial;dialog.showModal();setTimeout(()=>input.focus(),80);};
+const goApplication=code=>{const target=new URL('audition-application.html',location.href);if(code){const normalized=String(code).trim().toUpperCase();try{sessionStorage.setItem('kc_referral_code',normalized);}catch{}target.searchParams.set('ref',normalized);}location.href=target.href;};
+const open=()=>{error.textContent='';let saved='';try{saved=sessionStorage.getItem('kc_referral_code')||'';}catch{}input.value=initial||saved;dialog.showModal();setTimeout(()=>input.focus(),80);};
 $('openApply').addEventListener('click',open);$('openApplyBottom').addEventListener('click',open);
 $('skipReferral').addEventListener('click',()=>goApplication(''));
 let verifiedReferralCode='';
@@ -54,7 +54,7 @@ input.addEventListener('change',async()=>{
  }catch(e){error.textContent=e.message||'Could not verify the referral code.';error.style.color='#ff9ca8';}
 });
 $('referralForm').addEventListener('submit',async event=>{event.preventDefault();const code=input.value.trim().toUpperCase();if(!code){goApplication('');return;}if(!/^KC-(?:[A-F0-9]{8}|[A-F0-9]{16})$/.test(code)){error.textContent='Enter a valid KC referral code, or continue without one.';error.style.color='#ff9ca8';return;}const db=window.kcSupabase;if(!db){error.textContent='Referral verification is unavailable. Please try again.';error.style.color='#ff9ca8';return;}const button=$('continueApply');button.disabled=true;button.textContent='VERIFYING CODE…';try{const {data,error:rpcError}=await db.rpc('crew_referral_resolve_code',{p_code:code});if(rpcError)throw rpcError;if(!data?.ok)throw Error(data?.message||'This referral code is not active.');verifiedReferralCode=String(data.code||verifiedReferralCode||code).toUpperCase();goApplication(verifiedReferralCode);}catch(e){error.textContent=e.message||'Could not verify the referral code.';error.style.color='#ff9ca8';button.disabled=false;button.textContent='CONTINUE TO APPLICATION ↗';}});
-if(initial){input.value=initial;if(window.kcSupabase){window.kcSupabase.rpc('crew_referral_resolve_code',{p_code:initial}).then(({data,error:e})=>{if(!e&&data?.ok){$('inviteBy').textContent='Invited by '+(data.referrer_name||'a Kinetic Crew member')+' · KC Connect';$('inviteBy').hidden=false;}}).catch(()=>{});}}
+if(initial){input.value=initial;try{sessionStorage.setItem('kc_referral_code',initial);}catch{}if(window.kcSupabase){window.kcSupabase.rpc('crew_referral_resolve_code',{p_code:initial}).then(({data,error:e})=>{if(!e&&data?.ok){$('inviteBy').textContent='Invited by '+(data.referrer_name||'a Kinetic Crew member')+' · KC Connect';$('inviteBy').hidden=false;}}).catch(()=>{});}}
 if(window.kcSupabase){window.kcSupabase.from('crew_public_founder_profile').select('name,username,avatar_url,title,instagram_username').maybeSingle().then(({data,error:e})=>{if(e||!data)return;if(data.name)$('founderName').textContent=data.name;if(data.title)$('founderTitle').textContent=data.title;if(data.avatar_url)$('founderPhoto').src=data.avatar_url;}).catch(()=>{});}
 })();
 </script></body></html>
