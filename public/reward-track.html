@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b12">
+<title>Track your KC Rewards gift · Kinetic Crew</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#090910;color:#f8f5fa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 14px 48px;background:radial-gradient(ellipse at 15% 0%,#352139 0,transparent 42%),radial-gradient(ellipse at 100% 30%,#1b2638 0,transparent 40%),#090910}
+main{width:min(650px,100%);margin:0 auto}.brand{font-size:10px;letter-spacing:3px;font-weight:900;color:#e9a1cb}.hero{margin:24px 0 18px}.hero h1{font-size:clamp(28px,7vw,42px);line-height:1.05;margin:8px 0}.hero p,.muted{color:#b9b1c2;line-height:1.6;font-size:13px}
+.card{border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#211e2b,#11121a);padding:22px;box-shadow:0 18px 60px #0005}
+.gift{display:flex;gap:15px;align-items:center}.gift img{width:100px;height:100px;object-fit:cover;border-radius:15px;background:#ffffff10}.gift h2{margin:0 0 6px;font-size:20px}.gift p{margin:0;color:#b9b1c2;font-size:12px;line-height:1.5}.gift small{display:block;color:#e9a1cb;font-weight:800;letter-spacing:1px;margin-bottom:7px}
+.status{display:inline-flex;padding:7px 11px;border-radius:999px;background:#e9a1cb20;color:#f2c2df;font-size:11px;font-weight:800;margin-top:16px}
+.steps{display:grid;gap:10px;margin:22px 0}.step{display:flex;gap:12px;align-items:center;color:#938b9b;font-size:12px}.step i{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff30;font-style:normal;font-weight:800}.step.done{color:#f8f5fa}.step.done i{background:#d88bbd;color:#1b1220;border-color:#d88bbd}.step.current span{color:#f2b7dc;font-weight:800}
+.timeline{border-top:1px solid #ffffff1b;padding-top:18px;margin-top:18px}.timeline h3{font-size:13px;margin:0 0 15px}.event{display:flex;gap:12px;padding:0 0 17px}.event i{width:9px;height:9px;border-radius:50%;background:#dc91c4;margin-top:5px;flex:none;box-shadow:0 0 0 4px #dc91c420}.event div{display:grid;gap:4px}.event b{font-size:12px}.event span{font-size:12px;color:#c4bdcb;line-height:1.5}.event small{font-size:10px;color:#8d8594}
+button{border:1px solid #ffffff30;border-radius:12px;background:#ffffff0c;color:#f8f5fa;padding:11px 15px;font-weight:800;cursor:pointer}button:disabled{opacity:.5}.refresh{width:100%;margin-top:8px}.error{padding:16px;border-radius:14px;background:#7d303522;border:1px solid #e77c7c55;color:#ffd1d1;font-size:13px}.footer{text-align:center;color:#817989;font-size:10px;margin-top:22px}
+@media(max-width:430px){.card{padding:17px}.gift img{width:82px;height:82px}.gift h2{font-size:17px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="config.js" defer></script>
+<script src="supabase-client.js" defer></script>
+</head>
+<body><main>
+<div class="brand">KINETIC CREW · KC REWARDS</div>
+<header class="hero"><h1>Your gift journey.</h1><p>This is your permanent tracking page. The crew team will publish every update here, so you can return to this same link at any time.</p></header>
+<section id="tracking" class="card"><p class="muted">Loading your gift tracking…</p></section>
+<div class="footer">MOVE AS ONE · KINETIC CREW</div>
+</main>
+<script>
+(()=>{'use strict';
+const host=document.getElementById('tracking'),token=new URLSearchParams(location.search).get('token');
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labels={pending:'Awaiting approval',approved:'Redemption confirmed',processing:'Processing',out_for_delivery:'Out for delivery',collect_from_admin:'Collect from admin',fulfilled:'Delivered',rejected:'Rejected'};
+const stages=['approved','processing','collect_from_admin','fulfilled'];
+let timer=null,busy=false;
+function draw(data){
+ const status=data.status,idx=({pending:-1,approved:0,processing:1,out_for_delivery:2,collect_from_admin:2,fulfilled:3,rejected:-1})[status]??-1;
+ const events=Array.isArray(data.events)?data.events:[];
+ const timeline=events.map(e=>'<div class="event"><i></i><div><b>'+esc(labels[e.status]||e.status)+'</b><span>'+esc(e.note||'')+'</span><small>'+esc(new Date(e.created_at).toLocaleString())+'</small></div></div>').join('');
+ host.innerHTML='<div class="gift">'+(data.image_url?'<img src="'+esc(data.image_url)+'" alt="'+esc(data.reward_title)+'">':'')+'<div><small>KC GIFT REDEMPTION</small><h2>'+esc(data.reward_title)+'</h2><p>'+esc(data.redemption_code)+' · '+Number(data.points_cost).toLocaleString('en-IN')+' points</p></div></div><div class="status">'+esc(labels[status]||status)+'</div><div class="steps">'+stages.map((step,i)=>'<div class="step '+(i<=idx?'done ':'')+(i===idx?'current':'')+'"><i>'+(i<idx?'✓':i+1)+'</i><span>'+esc(labels[step])+'</span></div>').join('')+'</div>'+(status==='out_for_delivery'?'<p class="muted">Your gift is on its way to the Kinetic Crew admin collection point.</p>':'')+(status==='rejected'?'<p class="muted">This gift redemption request was declined. Please contact the crew team if you need clarification.</p>':'')+(data.admin_note?'<p class="muted"><b>Latest update:</b> '+esc(data.admin_note)+'</p>':'')+'<div class="timeline"><h3>LIVE REDEMPTION UPDATES</h3>'+(timeline||'<p class="muted">No updates have been published yet.</p>')+'</div><p class="muted">Automatically refreshes every 30 seconds.</p><button class="refresh" id="refresh" type="button">Refresh tracking ↻</button>';
+ document.getElementById('refresh').addEventListener('click',load);
+}
+async function load(){
+ if(busy)return;busy=true;
+ try{
+  if(!/^[0-9a-f-]{36}$/i.test(token||''))throw Error('This tracking link is incomplete or invalid.');
+  if(!window.kcSupabase)throw Error('The tracking service is still loading. Please retry in a moment.');
+  const {data,error}=await window.kcSupabase.rpc('crew_reward_redemption_track',{p_tracking_token:token});
+  if(error)throw error;if(!data)throw Error('Gift tracking details are unavailable.');
+  draw(data);
+ }catch(error){host.innerHTML='<div class="error"><b>Unable to load gift tracking</b><p>'+esc(error.message||'Please check the link and try again.')+'</p><button id="retry" type="button">Try again</button></div>';document.getElementById('retry')?.addEventListener('click',load);}
+ finally{busy=false;}
+}
+load();timer=setInterval(()=>{if(document.visibilityState==='visible')load();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+})();
+</script></body></html>
