@@ -27,9 +27,10 @@ h1{letter-spacing:-.045em}
 .success .tick{text-shadow:0 0 24px #86efac88;animation:successPop .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes successPop{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.referral-applied{margin:0 0 16px;padding:12px 14px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08;color:#d8c9e4;font-size:11px;line-height:1.55}.referral-applied.is-valid{border-color:#6dcba55a;background:#3b9f7617;color:#a7e7ce}.referral-applied.is-error{border-color:#ff87945a;background:#9b334017;color:#ffb4bc}
 </style></head><body><main class="wrap"><div class="brand">KINETIC CREW<small>AUDITION APPLICATION</small></div><section class="panel">
 <div id="formView"><h1>Apply to Kinetic Crew</h1><p class="sub">Submit your details carefully. Your application will be reviewed independently by the Kinetic Crew Admin and President. If accepted, you will receive a separate audition invitation.</p>
-<form id="applicationForm">
+<form id="applicationForm">\n<div id="kcReferralApplied" class="referral-applied" role="status" aria-live="polite" hidden></div>
 <div class="field"><label for="registration">College registration number <span class="required">*</span></label><input id="registration" maxlength="40" autocomplete="off" required><div class="hint">This number is used to prevent duplicate audition applications.</div></div>
 <div class="field"><label for="name">Full name <span class="required">*</span></label><input id="name" maxlength="100" autocomplete="name" required></div>
 <div class="field"><label for="phone">Contact number (WhatsApp preferred) <span class="required">*</span></label><input id="phone" type="text" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" autocomplete="tel-national" required aria-describedby="phoneHint"><div class="hint" id="phoneHint">Enter exactly 10 digits using numbers only. Preferably provide your active WhatsApp number so the Kinetic Crew team can contact you easily.</div></div>
@@ -48,6 +49,35 @@ h1{letter-spacing:-.045em}
 const db=window.kcSupabase,form=document.getElementById('applicationForm'),submit=document.getElementById('submitBtn'),status=document.getElementById('status');
 let pendingEmail=null;
 const $=id=>document.getElementById(id);
+const referralBanner=$('kcReferralApplied');
+const initialReferralCode=(()=>{let saved='';try{saved=sessionStorage.getItem('kc_referral_code')||'';}catch{}return (new URLSearchParams(location.search).get('ref')||saved||'').trim().toUpperCase();})();
+let verifiedReferralCode='';
+let referralValidation=Promise.resolve();
+if(initialReferralCode){
+ referralBanner.hidden=false;
+ referralBanner.textContent='Checking your referral code…';
+ if(!/^KC-(?:[A-F0-9]{8}|[A-F0-9]{16})$/.test(initialReferralCode)){
+  referralBanner.textContent='This referral code format is invalid. Return to KC Connect and enter a valid code, or remove the code from the invite link.';
+  referralBanner.classList.add('is-error');
+ }else if(!db){
+  referralBanner.textContent='Referral verification is temporarily unavailable. Please reconnect and reload this page before submitting.';
+  referralBanner.classList.add('is-error');
+ }else{
+  referralValidation=(async()=>{
+   const {data,error}=await db.rpc('crew_referral_resolve_code',{p_code:initialReferralCode});
+   if(error)throw error;
+   if(!data?.ok)throw new Error(data?.message||'This referral code is not active.');
+   verifiedReferralCode=String(data.code||initialReferralCode).toUpperCase();
+   try{sessionStorage.setItem('kc_referral_code',verifiedReferralCode);}catch{}
+   referralBanner.textContent='✓ Referral code '+verifiedReferralCode+' applied — invited by '+(data.referrer_name||'a Kinetic Crew member')+'. Submit this application to record the pending referral. The 50-point reward is credited after the new member is approved.';
+   referralBanner.classList.add('is-valid');
+  })().catch(error=>{
+   verifiedReferralCode='';
+   referralBanner.textContent=(error.message||'Could not verify the referral code.')+' Your application will not be submitted with an unverified referral.';
+   referralBanner.classList.add('is-error');
+  });
+ }
+}
 $('phone').addEventListener('input',()=>{$('phone').value=$('phone').value.replace(/[^0-9]/g,'').slice(0,10);$('phone').setCustomValidity('');});
 const show=(message,error=false)=>{status.textContent=message;status.className='status'+(error?' error':'');status.hidden=false;};
 async function sendTrackingEmail(){
@@ -66,13 +96,14 @@ form.addEventListener('submit',async event=>{
  if(!/^[0-9]{10}$/.test(phone)){$('phone').setCustomValidity('Enter exactly 10 digits. A WhatsApp number is preferred.');$('phone').reportValidity();$('phone').setCustomValidity('');return;}
  if(!form.reportValidity())return;
  if(!db){show(window.KC_CONFIG_ERROR||'The application service is unavailable. Please try again later.',true);return;}
+ if(initialReferralCode){await referralValidation;if(!verifiedReferralCode){show('Your referral code could not be verified. Return to KC Connect and correct it, or continue without a referral code.',true);return;}}
  submit.disabled=true;submit.textContent='Submitting application…';
  const payload={
   p_name:$('name').value.trim(),
   p_email:$('email').value.trim().toLowerCase(),
   p_video_url:null,
   p_details:{
-   referralCode:(()=>{let saved='';try{saved=sessionStorage.getItem('kc_referral_code')||'';}catch{}const value=(new URLSearchParams(location.search).get('ref')||saved||'').trim().toUpperCase();return /^KC-(?:[A-F0-9]{8}|[A-F0-9]{16})$/.test(value)?value:'';})(),
+   referralCode:verifiedReferralCode,
    phone:$('phone').value.trim(),
    registrationNumber:$('registration').value.trim().toUpperCase(),
    collegeEmail:$('collegeEmail').value.trim().toLowerCase(),
