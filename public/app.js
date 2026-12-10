@@ -2065,7 +2065,7 @@ if(S.view==='overview'){
      box.hidden=true;
      box.innerHTML='';
      const startedLabel=slide.dataset.eventMode==='rehearsals'?'REHEARSAL STARTED':'EVENT STARTED';
-     const justStarted=true;
+     const justStarted=remaining>=-60000;
      let alreadyShown=false;
      try{alreadyShown=localStorage.getItem('kc-start-celebration-v2-'+slide.dataset.eventId)==='1';}catch{}
      if(justStarted&&!alreadyShown){
