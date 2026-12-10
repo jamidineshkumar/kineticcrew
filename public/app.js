@@ -150,7 +150,7 @@ async function loadMemories(){
  if(paths.length){
   const {data:signedRows,error:signedError}=await client.storage.from('crew-memories').createSignedUrls(paths,3600);
   if(signedError)console.warn('KC Memories image signing failed:',signedError);
-  else (signedRows||[]).forEach(item=>{const url=item?.signedUrl||item?.signedURL||item?.signed_url;if(item?.path&&url)signedByPath.set(item.path,url);});
+  else (signedRows||[]).forEach((item,index)=>{const url=item?.signedUrl||item?.signedURL||item?.signed_url;const path=item?.path||mediaPaths[index];if(path&&url)signedByPath.set(path,url);});
   for(const path of paths){if(signedByPath.has(path))continue;try{const {data:single,error:singleError}=await client.storage.from('crew-memories').createSignedUrl(path,3600);if(!singleError&&single?.signedUrl)signedByPath.set(path,single.signedUrl);}catch(signError){console.warn('KC Memories fallback signing failed:',signError);}}
  }
  S.featureItems.memories=await Promise.all(rows.map(async item=>{
@@ -1309,6 +1309,14 @@ function closeGramStoryViewer(){
  const root=$('#kgStoryViewer');if(root)root.remove();document.body.classList.remove('kg-story-viewer-open');
 }
 function gramViewerStories(){return kgStoryViewerState?.items||[];}
+async function ensureGramStoryMedia(item){
+ if(!item)throw new Error('Story not found.');
+ if(item.signed_media_url)return item.signed_media_url;
+ if(!item.storage_path)throw new Error('Story media path is missing.');
+ const {data,error}=await client.storage.from('crew-gram-media').createSignedUrl(item.storage_path,3600);
+ if(error||!data?.signedUrl)throw error||new Error('Could not create a secure story link.');
+ item.signed_media_url=data.signedUrl;return item.signed_media_url;
+}
 function markGramStoryViewed(item){
  if(!item||String(item.author_id)===String(S.user?.auth_id))return;
  const exists=(S.socialStoryViews||[]).some(v=>String(v.story_id)===String(item.id)&&String(v.viewer_id)===String(S.user.auth_id));
@@ -1324,7 +1332,7 @@ function renderGramStoryViewer(){
  clearTimeout(kgStoryViewerTimer);
  const person=(S.publicMembers||[]).find(p=>String(p.auth_id)===String(item.author_id))||{name:'Crew member'};
  const isVideo=String(item.media_mime_type||'').startsWith('video/');
- const media=isVideo?'<video class="kg-story-media" src="'+esc(item.signed_media_url||'')+'" autoplay playsinline></video>':'<img class="kg-story-media" src="'+esc(item.signed_media_url||'')+'" alt="">';
+ const media=item.signed_media_url?(isVideo?'<video class="kg-story-media" data-gram-media src="'+esc(item.signed_media_url)+'" autoplay playsinline></video>':'<img class="kg-story-media" data-gram-media src="'+esc(item.signed_media_url)+'" alt="Story photo">'):'<div class="kg-story-media-missing"><b>Story media unavailable</b><small>Tap to retry loading this story.</small><button type="button" data-gram-media-retry>Retry</button></div>';
  const views=(S.socialStoryViews||[]).filter(v=>String(v.story_id)===String(item.id));
  const reactions=(S.socialStoryReactions||[]).filter(v=>String(v.story_id)===String(item.id));
  const reactionCounts=['❤️','😂','😮','🔥','👏'].map(emoji=>({emoji,count:reactions.filter(v=>v.reaction===emoji).length,selected:reactions.some(v=>String(v.user_id)===String(S.user?.auth_id)&&v.reaction===emoji)}));
@@ -1338,8 +1346,17 @@ function renderGramStoryViewer(){
  const own=String(item.author_id)===String(S.user?.auth_id);
  const remaining=Math.max(0,Math.ceil((new Date(item.expires_at).getTime()-Date.now())/3600000));
  const root=document.createElement('div');root.id='kgStoryViewer';root.className='kg-story-viewer-full';root.dataset.mode=state.mode;
- root.innerHTML='<div class="kg-story-progress">'+bars+'</div><header class="kg-story-viewer-head">'+avatarMarkup(person)+'<span><b>'+esc(person.name||'Crew member')+'</b><small>'+esc(dt(item.created_at))+' · '+remaining+'h left</small></span><button type="button" data-gram-viewer-close aria-label="Close story">×</button></header><div class="kg-story-viewer-stage">'+media+overlay+sticker+location+music+'<button type="button" class="kg-story-tap kg-story-tap-left" data-gram-viewer-prev aria-label="Previous story"></button><button type="button" class="kg-story-tap kg-story-tap-right" data-gram-viewer-next aria-label="Next story"></button></div><footer class="kg-story-viewer-foot"><span>'+esc(item.caption||'')+'</span>'+(own?'<button type="button" data-gram-viewers-toggle>◉ '+views.length+' views</button>':'<button type="button" data-gram-viewer-reply>Reply</button>')+reactionMarkup+'</footer>'+(own?'<div class="kg-story-viewers" hidden>'+ (viewerNames.length?viewerNames.map(name=>'<span>'+esc(name)+'</span>').join(''):'<small>No views yet.</small>')+'</div>':'');
+ root.innerHTML='<div class="kg-story-progress">'+bars+'</div><header class="kg-story-viewer-head">'+avatarMarkup(person)+'<span><b>'+esc(person.name||'Crew member')+'</b><small>'+esc(dt(item.created_at))+' · '+remaining+'h left</small></span><button type="button" data-gram-viewer-close aria-label="Close story">×</button></header><div class="kg-story-viewer-stage">'+media+overlay+sticker+location+music+'</div><footer class="kg-story-viewer-foot"><span>'+esc(item.caption||'')+'</span>'+(own?'<button type="button" data-gram-viewers-toggle>◉ '+views.length+' views</button>':'<button type="button" data-gram-viewer-reply>Reply</button>')+reactionMarkup+'</footer>'+(own?'<div class="kg-story-viewers" hidden>'+ (viewerNames.length?viewerNames.map(name=>'<span>'+esc(name)+'</span>').join(''):'<small>No views yet.</small>')+'</div>':'');
  $('#kgStoryViewer')?.remove();document.body.append(root);document.body.classList.add('kg-story-viewer-open');
+ const stage=$('.kg-story-viewer-stage',root);
+ stage?.addEventListener('click',async event=>{
+  const retry=event.target.closest('[data-gram-media-retry]');
+  if(retry){retry.disabled=true;retry.textContent='Loading…';const current=gramViewerStories()[kgStoryViewerState?.index||0];try{await ensureGramStoryMedia(current);renderGramStoryViewer();}catch(error){retry.disabled=false;retry.textContent='Retry';notice('Story media could not load. Please try again.');}return;}
+  const rect=stage.getBoundingClientRect(),x=event.clientX-rect.left;
+  if(x<rect.width*.28)advanceGramStory(-1);else if(x>rect.width*.72)advanceGramStory(1);
+ });
+ const mediaElement=$('[data-gram-media]',stage);
+ if(mediaElement){mediaElement.addEventListener('error',()=>{stage.innerHTML='<div class="kg-story-media-missing"><b>Could not load this story</b><small>Check your connection and try again.</small><button type="button" data-gram-media-retry>Retry</button></div>';},{once:true});}
  const video=$('.kg-story-media',root);
  if(video&&isVideo){video.addEventListener('ended',()=>advanceGramStory(1),{once:true});video.addEventListener('loadedmetadata',()=>{if(!kgStoryViewerPaused){const duration=Math.min(60000,Math.max(5000,video.duration*1000));startGramStoryTimer(duration);}});video.play().catch(()=>{});}
  else startGramStoryTimer(5500);
@@ -1350,17 +1367,22 @@ function startGramStoryTimer(duration){
  kgStoryViewerStarted=Date.now();kgStoryViewerElapsed=0;const root=$('#kgStoryViewer'),fill=$('.kg-story-progress-segment:nth-child('+(kgStoryViewerState.index+1)+') i',root);
  const tick=()=>{if(!kgStoryViewerState||kgStoryViewerPaused)return;const pct=Math.min(100,(Date.now()-kgStoryViewerStarted+kgStoryViewerElapsed)/duration*100);if(fill)fill.style.width=pct+'%';if(pct>=100){advanceGramStory(1);return;}kgStoryViewerTimer=setTimeout(tick,60);};tick();
 }
-function advanceGramStory(delta){
+async function advanceGramStory(delta){
  const state=kgStoryViewerState;if(!state)return;
- const next=state.index+delta;if(next<0){state.index=0;renderGramStoryViewer();return;}
+ const next=state.index+delta;if(next<0){state.index=0;state.progress=0;renderGramStoryViewer();return;}
  if(next>=state.items.length){closeGramStoryViewer();return;}
- state.index=next;state.progress=0;kgStoryViewerPaused=false;renderGramStoryViewer();
+ state.index=next;state.progress=0;kgStoryViewerPaused=false;
+ try{await ensureGramStoryMedia(state.items[next]);}catch(error){state.items[next].media_load_error=error.message||'Media unavailable';}
+ renderGramStoryViewer();
 }
-function openGramStoryGroup(items,index=0,mode='story'){
+async function openGramStoryGroup(items,index=0,mode='story'){
  const active=(items||[]).filter(x=>new Date(x.expires_at).getTime()>Date.now()).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
  if(!active.length)return;
- kgStoryViewerState={items:active,index:Math.max(0,index),mode,progress:0};renderGramStoryViewer();
+ const selected=Math.max(0,Math.min(index,active.length-1));
+ try{await ensureGramStoryMedia(active[selected]);}catch(error){active[selected].media_load_error=error.message||'Media unavailable';}
+ kgStoryViewerState={items:active,index:selected,mode,progress:0};renderGramStoryViewer();
 }
+
 
 function socialPostCard(post){
  const people=S.publicMembers||[],author=people.find(m=>String(m.auth_id)===String(post.author_id))||{name:post.author_id===S.user.auth_id?S.user.name:'Crew member',role:'member'};
