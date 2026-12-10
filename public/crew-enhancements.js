@@ -144,6 +144,18 @@ async function openWardrobe(){
  }catch(error){root.querySelector('.kc-extra-body').innerHTML='<div class="kc-wardrobe-empty"><b>Wardrobe could not load</b><p>'+esc(error.message||'The wardrobe database migration may not be applied yet.')+'</p></div>';}
 }
 window.kcOpenWardrobe=()=>openWardrobe();
+/* Capture Wardrobe taps before the app's delegated navigation listeners. */
+if(!document.documentElement.dataset.kcWardrobeCaptureBound){
+ document.documentElement.dataset.kcWardrobeCaptureBound='yes';
+ document.addEventListener('click',event=>{
+  const trigger=event.target instanceof Element?event.target.closest('[data-kc-open-wardrobe],[data-kc-wardrobe-nav]'):null;
+  if(!trigger)return;
+  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+  if(trigger.dataset.kcWardrobeOpening==='yes')return;
+  trigger.dataset.kcWardrobeOpening='yes';
+  openWardrobe().catch(error=>{console.error('Kinetic Wardrobe open failed:',error);toast(error?.message||'Kinetic Wardrobe could not open. Please try again.');}).finally(()=>{delete trigger.dataset.kcWardrobeOpening;});
+ },true);
+}
 async function uploadWardrobe(e){e.preventDefault();const form=e.currentTarget,fd=new FormData(form),image=fd.get('image'),model=fd.get('model');if(!image||!image.size)return toast('Choose a product image first.');if(image.size>12*1024*1024)return toast('Image must be 12 MB or smaller.');if(model&&model.size>40*1024*1024)return toast('GLB model must be 40 MB or smaller.');const c=client(),user=sessionUser;if(!c||!user)return toast('Please sign in again.');const submit=form.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Publishing…';try{const id=crypto.randomUUID(),imagePath='wardrobe/'+user.id+'/'+id+'-'+image.name.replace(/[^a-zA-Z0-9._-]/g,'_');const imageUpload=await c.storage.from('crew-wardrobe').upload(imagePath,image,{upsert:false,contentType:image.type||'image/jpeg'});if(imageUpload.error)throw imageUpload.error;const imageUrl=imagePath;let modelUrl=null;if(model&&model.size){const modelPath='wardrobe/'+user.id+'/'+id+'.glb';const modelUpload=await c.storage.from('crew-wardrobe').upload(modelPath,model,{upsert:false,contentType:'model/gltf-binary'});if(modelUpload.error)throw modelUpload.error;modelUrl=modelPath;}const stockTotal=Math.max(0,Math.min(10000,Number(fd.get('stock_total')||0)));const {error}=await c.from('crew_wardrobe_items').insert({title:String(fd.get('title')).trim(),category:String(fd.get('category')||'Wardrobe').trim(),description:String(fd.get('description')||'').trim(),image_url:imageUrl,model_url:modelUrl,created_by:user.id,stock_total:stockTotal,stock_available:stockTotal});if(error)throw error;toast('Wardrobe item published for all members.');window.kcCelebrateSave?.();await openWardrobe();}catch(error){toast(error.message||'Upload failed.');submit.disabled=false;submit.textContent='Publish wardrobe item ↗';}}
 async function openItemViewer(item){
  const isTrueModel=!!item.model_url;
