@@ -28,7 +28,7 @@ button{border:1px solid #ffffff30;border-radius:12px;background:#ffffff0c;color:
 <div class="footer">MOVE AS ONE · KINETIC CREW</div>
 </main>
 <script>
-(()=>{'use strict';
+window.addEventListener('DOMContentLoaded',()=>{(()=>{'use strict';
 const host=document.getElementById('tracking'),token=new URLSearchParams(location.search).get('token');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={pending:'Awaiting approval',approved:'Redemption confirmed',processing:'Processing',out_for_delivery:'Out for delivery',collect_from_admin:'Collect from admin',fulfilled:'Delivered',rejected:'Rejected'};
@@ -54,5 +54,5 @@ async function load(){
 }
 load();timer=setInterval(()=>{if(document.visibilityState==='visible')load();},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
-})();
+})();});
 </script></body></html>
