@@ -1,10 +1,11 @@
 {
-  "version": "1.7.16",
-  "updated_at": "2026-12-10T20:10:00+05:30",
-  "release_notes": "Improved crew poll feedback with a persistent filled radio indicator after a successful vote.",
+  "version": "1.7.17",
+  "updated_at": "2026-12-10T20:18:00+05:30",
+  "release_notes": "Fixed home poll vote persistence and mobile event banner text wrapping.",
   "releaseNotes": [
-    "Single-choice poll options now highlight immediately when tapped.",
-    "The selected radio indicator fills with a lavender centre and the chosen card receives a highlighted border.",
-    "After a successful vote, the selected option remains highlighted and the poll choices are disabled to prevent accidental repeat votes."
+    "Poll options now reload the member's saved choice from the database.",
+    "Single-choice voting accepts options with spaces after commas and reports save failures clearly.",
+    "Selected poll choices remain readable and can be changed while the poll is open.",
+    "Home event banner descriptions wrap inside the card without overflowing the screen."
   ]
 }
