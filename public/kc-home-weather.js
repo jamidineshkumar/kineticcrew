@@ -52,7 +52,10 @@
    async()=>{const r=await fetch('https://ipwho.is/',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('IP location unavailable');const d=await r.json();if(d.success===false||!Number.isFinite(Number(d.latitude))||!Number.isFinite(Number(d.longitude)))throw new Error('IP location unavailable');return {coords:{latitude:Number(d.latitude),longitude:Number(d.longitude),accuracy:25000},place:d.city||d.region||d.country||''};},
    async()=>{const r=await fetch('https://ipapi.co/json/',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('IP location unavailable');const d=await r.json();if(d.error||!Number.isFinite(Number(d.latitude))||!Number.isFinite(Number(d.longitude)))throw new Error('IP location unavailable');return {coords:{latitude:Number(d.latitude),longitude:Number(d.longitude),accuracy:35000},place:d.city||d.region||d.country_name||''};}
   ];
-  let last;for(const provider of providers){try{return await provider();}catch(error){last=error;}}throw last||new Error('Approximate location is unavailable.');
+  let last;for(const provider of providers){try{return await provider();}catch(error){last=error;}}
+  // Final privacy-friendly fallback: approximate weather for the user's estimated Amaravati area.
+  // This is deliberately labelled approximate and never presented as precise GPS.
+  return {coords:{latitude:16.574,longitude:80.357,accuracy:50000},place:'Amaravati, Andhra Pradesh'};
  };
  const getBestLocation=async()=>{
   try{const position=await getPosition();const accuracy=Number(position.coords.accuracy)||Infinity;if(accuracy<=30000)return {...position,place:''};}
