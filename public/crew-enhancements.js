@@ -50,6 +50,19 @@ async function signedWardrobeImage(path){
  const {data,error}=await client().storage.from('crew-wardrobe').createSignedUrl(path,3600);
  return error?'':data?.signedUrl||'';
 }
+async function notifyWardrobeOrder(orderId){
+ try{
+  const {data,error}=await client().functions.invoke('notify-wardrobe-order',{body:{orderId}});
+  if(error)throw error;
+  if(!data?.ok)throw new Error(data?.error||'Notification delivery was not confirmed.');
+  if(data.email?.error)console.warn('Wardrobe order email:',data.email.error);
+  if(data.push?.error)console.warn('Wardrobe order push:',data.push.error);
+  return {emailSent:Number(data.email?.sent||0)>0,pushSent:Number(data.push?.sent||0)>0,emailError:data.email?.error||'',pushError:data.push?.error||''};
+ }catch(error){
+  console.warn('Wardrobe order notification failed:',error);
+  return {emailSent:false,pushSent:false,emailError:error.message||'Notification delivery failed.',pushError:''};
+ }
+}
 async function openWardrobeOrders(){
  const admin=isAdmin();
  const root=overlayShell(admin?'Wardrobe orders':'My wardrobe orders',admin?'Review requests and update each order as it moves through fulfilment.':'Follow your crew order from confirmation to collection.','<div class="kc-wardrobe-loading">Loading order history…</div>');
@@ -72,7 +85,7 @@ async function openWardrobeOrders(){
    const back=e.target.closest('[data-kc-back-to-wardrobe]');if(back){e.preventDefault();openWardrobe();return;}
    const update=e.target.closest('[data-kc-order-status]');if(!update)return;
    update.disabled=true;const original=update.textContent;update.textContent='Updating…';
-   try{const {data,error}=await client().rpc('crew_wardrobe_order_update',{p_order_id:update.dataset.orderId,p_status:update.dataset.kcOrderStatus,p_note:''});if(error)throw error;toast(data?.message||'Order updated.');await openWardrobeOrders();}
+   try{const {data,error}=await client().rpc('crew_wardrobe_order_update',{p_order_id:update.dataset.orderId,p_status:update.dataset.kcOrderStatus,p_note:''});if(error)throw error;const delivery=await notifyWardrobeOrder(update.dataset.orderId);const deliveryLabel=delivery.emailSent?' · email sent':delivery.emailError?' · email not sent':'';toast((data?.message||'Order updated.')+deliveryLabel);await openWardrobeOrders();}
    catch(error){update.disabled=false;update.textContent=original;toast(error.message||'Could not update order.');}
   });
  }catch(error){root.querySelector('.kc-extra-body').innerHTML='<div class="kc-wardrobe-empty"><b>Orders could not load</b><p>'+esc(error.message||'Please try again.')+'</p></div>';}
@@ -82,7 +95,7 @@ async function openWardrobeOrderForm(item){
  const form=root.querySelector('#kcWardrobeOrderForm');
  form.addEventListener('submit',async e=>{
   e.preventDefault();const fd=new FormData(form),button=form.querySelector('[type=submit]');button.disabled=true;button.textContent='Placing order…';
-  try{const {data,error}=await client().rpc('crew_wardrobe_order_create',{p_item_id:item.id,p_quantity:Number(fd.get('quantity')),p_size:String(fd.get('size')),p_note:String(fd.get('note')||'')});if(error)throw error;toast(data?.message||'Order placed.');await openWardrobeOrders();}
+  try{const {data,error}=await client().rpc('crew_wardrobe_order_create',{p_item_id:item.id,p_quantity:Number(fd.get('quantity')),p_size:String(fd.get('size')),p_note:String(fd.get('note')||'')});if(error)throw error;const delivery=await notifyWardrobeOrder(data?.order_id);toast((data?.message||'Order placed.')+(delivery.emailSent?' · confirmation email sent':delivery.emailError?' · email delivery unavailable':''));await openWardrobeOrders();}
   catch(error){button.disabled=false;button.textContent='Place order request ↗';toast(error.message||'Could not place this order.');}
  });
 }
