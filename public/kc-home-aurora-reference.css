@@ -1,0 +1,581 @@
+/* Kinetic Crew Home — aurora glass reference treatment.
+   Styles only the Home view; app workflows and controls remain owned by app.js. */
+@media (max-width: 900px) {
+  body.kc-home-screen {
+    background:#0d0c10!important;
+    color:#fff!important;
+  }
+  body.kc-home-screen main,
+  body.kc-home-screen .content {
+    background:transparent!important;
+  }
+  body.kc-home-screen .content {
+    padding:0 16px calc(132px + env(safe-area-inset-bottom,0px))!important;
+    overflow-x:hidden!important;
+  }
+  body.kc-home-screen .kc-mobile-topbar {
+    position:relative!important;
+    z-index:30!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:12px!important;
+    width:auto!important;
+    min-height:70px!important;
+    height:70px!important;
+    margin:10px 16px 0!important;
+    padding:10px 13px!important;
+    border:1px solid rgba(255,255,255,.15)!important;
+    border-radius:26px!important;
+    background:linear-gradient(180deg,rgba(42,39,51,.62),rgba(23,21,29,.76))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 26px rgba(0,0,0,.34)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(1.2)!important;
+    backdrop-filter:blur(22px) saturate(1.2)!important;
+  }
+  body.kc-home-screen .kc-menu-button,
+  body.kc-home-screen .kc-header-actions button {
+    width:46px!important;
+    height:46px!important;
+    min-width:46px!important;
+    min-height:46px!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+    border-radius:17px!important;
+    background:linear-gradient(180deg,rgba(60,57,70,.64),rgba(30,28,37,.82))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.25)!important;
+  }
+  body.kc-home-screen .kc-header-actions {
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+  }
+  body.kc-home-screen .kc-header-profile {
+    overflow:hidden!important;
+    border-radius:50%!important;
+    padding:3px!important;
+  }
+  body.kc-home-screen .kc-header-profile img,
+  body.kc-home-screen .kc-header-profile .avatar-photo,
+  body.kc-home-screen .kc-header-profile .avatar-fallback {
+    width:38px!important;
+    height:38px!important;
+    border-radius:50%!important;
+    object-fit:cover!important;
+  }
+
+  body.kc-home-screen .kc-exact-home {
+    position:relative!important;
+    isolation:isolate!important;
+    width:100%!important;
+    max-width:600px!important;
+    margin:0 auto!important;
+    padding:24px 0 calc(18px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body.kc-home-screen .kc-exact-home:before {
+    content:""!important;
+    position:absolute!important;
+    z-index:0!important;
+    inset:-30px -22px 0!important;
+    pointer-events:none!important;
+    background:
+      radial-gradient(ellipse 82% 24% at 20% 8%,rgba(58,41,110,.30),transparent 72%),
+      radial-gradient(ellipse 72% 26% at 90% 20%,rgba(96,46,112,.24),transparent 75%),
+      radial-gradient(ellipse 74% 30% at 88% 48%,rgba(164,96,74,.15),transparent 74%),
+      radial-gradient(ellipse 88% 28% at 45% 92%,rgba(146,84,72,.13),transparent 76%);
+    background-size:100% 100%;
+    animation:kcHomeAuroraDrift 18s ease-in-out infinite alternate;
+  }
+  body.kc-home-screen .kc-exact-home > * {
+    position:relative!important;
+    z-index:1!important;
+  }
+  body.kc-home-screen .kc-home-reference-header {
+    display:none!important;
+  }
+
+  /* Greeting + brand mark */
+  body.kc-home-screen .kc-home-greeting {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:12px!important;
+    min-height:166px!important;
+    margin:0 0 18px!important;
+    padding:4px 5px 0!important;
+  }
+  body.kc-home-screen .kc-home-greeting-copy {
+    flex:1 1 auto!important;
+    min-width:0!important;
+  }
+  body.kc-home-screen .kc-home-greeting h1 {
+    margin:0 0 14px!important;
+    max-width:100%!important;
+    color:#fff!important;
+    font-family:Inter,system-ui,sans-serif!important;
+    font-size:clamp(30px,8vw,38px)!important;
+    font-weight:850!important;
+    line-height:1.04!important;
+    letter-spacing:-.055em!important;
+  }
+  body.kc-home-screen .kc-home-greeting h1 em {
+    font-style:normal!important;
+    color:transparent!important;
+    background:linear-gradient(90deg,#ebb08f 0%,#e5a07e 55%,#db8b79 100%)!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+  }
+  body.kc-home-screen .kc-home-greeting-mark {
+    flex:0 0 94px!important;
+    width:94px!important;
+    height:94px!important;
+    min-width:94px!important;
+    min-height:94px!important;
+    padding:2px!important;
+    border:0!important;
+    border-radius:25px!important;
+    background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(196,181,253,.62) 35%,rgba(103,232,249,.58) 68%,rgba(244,114,182,.82))!important;
+    box-shadow:0 14px 30px rgba(0,0,0,.62),0 0 24px rgba(192,132,252,.22)!important;
+  }
+  body.kc-home-screen .kc-home-greeting-mark:before {
+    content:""!important;
+    position:absolute!important;
+    inset:3px!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    border-radius:22px!important;
+    background:radial-gradient(circle at 50% 42%,#0c0d14,#030305)!important;
+  }
+  body.kc-home-screen .kc-home-greeting-mark .kc-home-greeting-logo {
+    position:relative!important;
+    z-index:1!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    border-radius:21px!important;
+  }
+
+  /* Weather: one compact, aligned row below the greeting. */
+  body.kc-home-screen .kc-home-weather {
+    display:flex!important;
+    align-items:center!important;
+    gap:9px!important;
+    width:100%!important;
+    min-height:64px!important;
+    margin:0!important;
+    overflow:visible!important;
+  }
+  body.kc-home-screen .kc-weather-scene {
+    position:relative!important;
+    display:block!important;
+    flex:0 0 64px!important;
+    width:64px!important;
+    height:62px!important;
+    min-width:64px!important;
+    padding:0!important;
+    overflow:visible!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    filter:drop-shadow(0 5px 10px rgba(255,185,90,.18))!important;
+  }
+  body.kc-home-screen .kc-weather-reading {
+    display:grid!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    gap:3px!important;
+    text-align:left!important;
+  }
+  body.kc-home-screen .kc-weather-reading strong {
+    display:block!important;
+    margin:0!important;
+    color:#fff!important;
+    font-size:clamp(24px,6.2vw,29px)!important;
+    font-weight:800!important;
+    line-height:1.05!important;
+    letter-spacing:-.04em!important;
+    white-space:nowrap!important;
+  }
+  body.kc-home-screen .kc-weather-reading .kc-weather-fahrenheit {
+    display:inline!important;
+    margin-left:8px!important;
+    color:rgba(236,231,239,.68)!important;
+    font-size:15px!important;
+    font-weight:500!important;
+    letter-spacing:0!important;
+  }
+  body.kc-home-screen .kc-weather-reading small {
+    color:rgba(245,241,247,.82)!important;
+    font-size:12px!important;
+    line-height:1.25!important;
+    white-space:normal!important;
+  }
+  body.kc-home-screen .kc-weather-reading em {
+    color:rgba(236,231,239,.65)!important;
+    font-size:10px!important;
+    font-style:normal!important;
+    line-height:1.3!important;
+  }
+
+  /* Featured event: large KC watermark with inset translucent detail panel. */
+  body.kc-home-screen #app .kc-home-featured {
+    position:relative!important;
+    display:block!important;
+    width:100%!important;
+    height:264px!important;
+    min-height:264px!important;
+    max-height:264px!important;
+    margin:12px 0 20px!important;
+    padding:0!important;
+    overflow:hidden!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+    border-radius:27px!important;
+    background:
+      radial-gradient(210px circle at 76% 18%,rgba(78,146,182,.22),transparent 72%),
+      radial-gradient(220px circle at 88% 82%,rgba(154,86,226,.18),transparent 72%),
+      linear-gradient(164deg,rgba(31,34,46,.94),rgba(14,14,20,.97))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 42px rgba(0,0,0,.40)!important;
+    touch-action:pan-y!important;
+  }
+  body.kc-home-screen #app .kc-home-featured-track {
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  body.kc-home-screen #app .kc-home-feature-slide,
+  body.kc-home-screen #app .kc-home-feature-slide.is-active {
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    border:0!important;
+    border-radius:inherit!important;
+    background:transparent!important;
+    transform:none!important;
+  }
+  body.kc-home-screen #app .kc-home-feature-slide:not(.is-active) {
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+  body.kc-home-screen #app .kc-home-feature-slide.is-active {
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+  }
+  body.kc-home-screen #app .kc-home-feature-slide:before {
+    content:""!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:0!important;
+    display:block!important;
+    background:linear-gradient(160deg,rgba(20,20,34,.12),rgba(8,12,18,.56))!important;
+    pointer-events:none!important;
+    filter:none!important;
+    animation:none!important;
+  }
+  body.kc-home-screen #app .kc-home-feature-slide:after {
+    content:none!important;
+    display:none!important;
+  }
+  body.kc-home-screen #app .kc-home-feature-image {
+    position:absolute!important;
+    inset:0!important;
+    z-index:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    opacity:.24!important;
+    filter:saturate(.75)!important;
+  }
+  body.kc-home-screen #app .kc-event-countdown-stage {
+    position:absolute!important;
+    inset:0!important;
+    z-index:1!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    background:linear-gradient(135deg,rgba(24,25,39,.50),rgba(18,17,26,.20) 60%,rgba(20,36,42,.34))!important;
+  }
+  body.kc-home-screen #app .kc-countdown-watermark {
+    position:absolute!important;
+    top:-34px!important;
+    right:-18px!important;
+    left:auto!important;
+    z-index:0!important;
+    display:block!important;
+    color:rgba(186,158,218,.13)!important;
+    font-size:clamp(170px,48vw,230px)!important;
+    font-weight:950!important;
+    line-height:.95!important;
+    letter-spacing:-.14em!important;
+    pointer-events:none!important;
+    user-select:none!important;
+  }
+  body.kc-home-screen #app .kc-event-countdown-content {
+    position:absolute!important;
+    inset:0!important;
+    z-index:2!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  body.kc-home-screen #app .kc-event-countdown:not([hidden]) {
+    position:absolute!important;
+    top:18px!important;
+    left:20px!important;
+    z-index:3!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    max-width:calc(100% - 40px)!important;
+    min-height:34px!important;
+    margin:0!important;
+    padding:6px 12px!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    border-radius:999px!important;
+    background:rgba(17,17,28,.48)!important;
+    color:#fff!important;
+    -webkit-backdrop-filter:blur(12px)!important;
+    backdrop-filter:blur(12px)!important;
+  }
+  body.kc-home-screen #app .kc-countdown-units {
+    display:flex!important;
+    align-items:center!important;
+    gap:7px!important;
+  }
+  body.kc-home-screen #app .kc-countdown-units span {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    gap:1px!important;
+  }
+  body.kc-home-screen #app .kc-countdown-units b {
+    font-size:15px!important;
+    line-height:1!important;
+  }
+  body.kc-home-screen #app .kc-countdown-units small {
+    font-size:7px!important;
+    letter-spacing:.08em!important;
+  }
+  body.kc-home-screen #app .kc-countdown-event-details {
+    position:absolute!important;
+    left:14px!important;
+    right:auto!important;
+    bottom:14px!important;
+    z-index:4!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    gap:7px!important;
+    width:calc(100% - 62px)!important;
+    max-width:318px!important;
+    min-height:178px!important;
+    max-height:calc(100% - 28px)!important;
+    margin:0!important;
+    padding:15px 17px 14px!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+    border:1px solid rgba(255,255,255,.17)!important;
+    border-radius:20px!important;
+    background:
+      radial-gradient(180px circle at 28% 100%,rgba(229,160,126,.17),transparent 72%),
+      linear-gradient(155deg,rgba(44,41,56,.78),rgba(21,20,29,.84))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 1px rgba(229,160,126,.24),0 14px 28px rgba(0,0,0,.30)!important;
+    -webkit-backdrop-filter:blur(16px)!important;
+    backdrop-filter:blur(16px)!important;
+    text-align:left!important;
+  }
+  body.kc-home-screen #app .kc-countdown-event-details>b {
+    display:block!important;
+    margin:0 0 2px!important;
+    color:#fff!important;
+    font-size:22px!important;
+    font-weight:800!important;
+    line-height:1.12!important;
+    letter-spacing:-.035em!important;
+    text-align:left!important;
+  }
+  body.kc-home-screen #app .kc-countdown-event-details>span:not(.kc-home-slide-cta) {
+    display:block!important;
+    margin:0!important;
+    color:rgba(241,237,245,.80)!important;
+    font-size:11px!important;
+    font-weight:500!important;
+    line-height:1.3!important;
+    text-align:left!important;
+  }
+  body.kc-home-screen #app .kc-countdown-event-details>small {
+    display:-webkit-box!important;
+    margin:0!important;
+    overflow:hidden!important;
+    color:rgba(241,237,245,.70)!important;
+    font-size:11px!important;
+    line-height:1.35!important;
+    -webkit-line-clamp:2!important;
+    -webkit-box-orient:vertical!important;
+    text-align:left!important;
+  }
+  body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px!important;
+    min-height:36px!important;
+    margin-top:3px!important;
+    padding:0 15px!important;
+    border:1px solid rgba(246,192,170,.58)!important;
+    border-radius:999px!important;
+    background:linear-gradient(115deg,rgba(88,66,88,.76),rgba(182,116,102,.76))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 16px rgba(217,138,124,.20)!important;
+    color:#fff!important;
+    font-size:10px!important;
+    font-weight:750!important;
+    letter-spacing:.045em!important;
+  }
+  body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta i {
+    font-style:normal!important;
+  }
+  body.kc-home-screen #app .kc-countdown-celebration {
+    z-index:20!important;
+    border-radius:inherit!important;
+  }
+
+  /* Three quick-action glass tiles */
+  body.kc-home-screen .kc-home-bottom-actions {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:9px!important;
+    margin:0 0 24px!important;
+  }
+  body.kc-home-screen .kc-home-bottom-actions button {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:9px!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:82px!important;
+    height:82px!important;
+    padding:10px 5px!important;
+    border:1px solid rgba(255,255,255,.15)!important;
+    border-radius:22px!important;
+    background:
+      radial-gradient(85px circle at 20% 0%,rgba(255,255,255,.10),transparent 72%),
+      radial-gradient(95px circle at 75% 100%,rgba(229,160,126,.14),transparent 72%),
+      linear-gradient(180deg,rgba(36,34,45,.82),rgba(20,19,26,.92))!important;
+    box-shadow:inset 1px 1px 0 rgba(255,255,255,.14),inset 0 -1px 1px rgba(229,160,126,.18),0 10px 20px rgba(0,0,0,.30)!important;
+    color:#fff!important;
+  }
+  body.kc-home-screen .kc-home-bottom-actions button span {
+    display:grid!important;
+    place-items:center!important;
+    width:32px!important;
+    height:32px!important;
+    border:1px solid rgba(229,160,126,.25)!important;
+    border-radius:10px!important;
+    background:linear-gradient(180deg,rgba(76,64,76,.66),rgba(36,33,44,.88))!important;
+    color:#e5a07e!important;
+    font-size:21px!important;
+    line-height:1!important;
+  }
+  body.kc-home-screen .kc-home-bottom-actions button b {
+    color:#f8f5f8!important;
+    font-size:11px!important;
+    font-weight:650!important;
+    line-height:1.15!important;
+    white-space:nowrap!important;
+  }
+
+  /* Crew updates */
+  body.kc-home-screen .kc-home-reference-section {
+    margin:0 0 24px!important;
+  }
+  body.kc-home-screen .kc-home-reference-section-head {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    margin:0 2px 14px!important;
+  }
+  body.kc-home-screen .kc-home-reference-section-head h2 {
+    margin:0!important;
+    color:#f7f3f8!important;
+    font-size:18px!important;
+    font-weight:650!important;
+    line-height:1.2!important;
+    letter-spacing:-.035em!important;
+  }
+  body.kc-home-screen .kc-home-reference-section-head button {
+    color:rgba(245,238,245,.70)!important;
+    font-size:11px!important;
+  }
+  body.kc-home-screen .kc-home-latest-section .kc-exact-update-row {
+    border:1px solid rgba(255,255,255,.13)!important;
+    border-radius:26px!important;
+    background:linear-gradient(180deg,rgba(36,34,45,.78),rgba(19,18,25,.92))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;
+    overflow:hidden!important;
+  }
+
+  /* Preserve the existing four-destination dock, restyle only its surface. */
+  body.kc-home-screen #kcMobileDock.kc-mobile-dock {
+    bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+    z-index:1500!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    border-radius:34px!important;
+    background:linear-gradient(180deg,rgba(44,42,54,.72),rgba(22,21,28,.88))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 18px 36px rgba(0,0,0,.68)!important;
+    -webkit-backdrop-filter:blur(24px)!important;
+    backdrop-filter:blur(24px)!important;
+  }
+  body.kc-home-screen #kcMobileDock .kc-dock-home,
+  body.kc-home-screen #kcMobileDock .kc-dock-group-item {
+    color:rgba(255,255,255,.90)!important;
+  }
+  body.kc-home-screen #kcMobileDock .kc-dock-home.active,
+  body.kc-home-screen #kcMobileDock .kc-dock-group-item.active {
+    color:#fff!important;
+  }
+}
+@keyframes kcHomeAuroraDrift {
+  0% { transform:translate3d(-1.5%,0,0) scale(1); opacity:.82; }
+  50% { transform:translate3d(1.5%,1%,0) scale(1.035); opacity:1; }
+  100% { transform:translate3d(-.5%,1.5%,0) scale(1.015); opacity:.9; }
+}
+@media(max-width:390px) {
+  body.kc-home-screen .kc-home-greeting-mark {
+    flex-basis:82px!important;width:82px!important;height:82px!important;
+    min-width:82px!important;min-height:82px!important;
+  }
+  body.kc-home-screen .kc-home-greeting h1 {font-size:29px!important}
+  body.kc-home-screen #app .kc-countdown-event-details {
+    width:calc(100% - 42px)!important;
+    min-height:170px!important;
+    padding:13px 14px 12px!important;
+  }
+  body.kc-home-screen #app .kc-countdown-event-details>b {font-size:20px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.kc-home-screen .kc-exact-home:before {animation:none!important}
+}
