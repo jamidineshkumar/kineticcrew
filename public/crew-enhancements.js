@@ -99,7 +99,7 @@ async function openWardrobeOrders(){
    if(admin){
     const note='<label class="kc-order-admin-note">Update for member<textarea data-order-note maxlength="500" placeholder="Write a clear update for the tracking page…"></textarea></label>';
     if(order.status==='placed')actions=note+'<button class="primary" type="button" data-kc-order-status="order_confirmed" data-order-id="'+esc(order.id)+'">1 · Confirm order</button>';
-    else if(order.status==='order_confirmed')actions=note+'<button class="primary" type="button" data-kc-order-status="payment_confirmed" data-order-id="'+esc(order.id)+'">2 · Confirm payment</button>';
+    else if(order.status==='order_confirmed')actions=note+'<button class="outline" type="button" data-kc-order-email data-order-id="'+esc(order.id)+'">Send / retry the one tracking email</button><button class="primary" type="button" data-kc-order-status="payment_confirmed" data-order-id="'+esc(order.id)+'">2 · Confirm payment</button>';
     else if(order.status==='payment_confirmed')actions=note+'<button class="primary" type="button" data-kc-order-status="processing" data-order-id="'+esc(order.id)+'" data-order-start>3 · Start processing</button>';
     else if(order.status==='processing')actions=note+'<button class="primary" type="button" data-kc-order-status="processing" data-order-id="'+esc(order.id)+'" data-order-processing>Publish processing update</button><button class="outline" type="button" data-kc-order-status="out_for_delivery" data-order-id="'+esc(order.id)+'">Mark out for delivery ↗</button>';
     else if(order.status==='out_for_delivery')actions='<p class="kc-order-admin-hint">Once it reaches the crew admin collection point:</p><button class="primary" type="button" data-kc-order-status="collect_from_admin" data-order-id="'+esc(order.id)+'">4 · Ready to collect from admin</button>';
@@ -112,6 +112,8 @@ async function openWardrobeOrders(){
   body.innerHTML='<div class="kc-orders-toolbar"><span>'+orders.length+' order'+(orders.length===1?'':'s')+'</span><button class="outline" type="button" data-kc-back-to-wardrobe>Back to wardrobe</button></div><div class="kc-orders-list">'+cards.join('')+'</div>';
   root.addEventListener('click',async e=>{
    const back=e.target.closest('[data-kc-back-to-wardrobe]');if(back){e.preventDefault();openWardrobe();return;}
+   const emailButton=e.target.closest('[data-kc-order-email]');
+   if(emailButton){emailButton.disabled=true;const label=emailButton.textContent;emailButton.textContent='Checking email…';const result=await notifyWardrobeOrder(emailButton.dataset.orderId);emailButton.disabled=false;emailButton.textContent=label;if(result.emailError)toast('Tracking email could not be sent: '+result.emailError);else toast(result.alreadySent?'The one tracking email was already sent. No duplicate was sent.':'The permanent tracking link has been emailed.');return;}
    const button=e.target.closest('[data-kc-order-status]');if(!button)return;
    const noteField=button.closest('.kc-order-card')?.querySelector('[data-order-note]');let note=String(noteField?.value||'').trim();
    if(button.hasAttribute('data-order-start')&&!note)note='Your order has entered processing.';
