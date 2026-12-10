@@ -72,13 +72,18 @@ function wardrobeDeliverySummary(delivery){
 }
 async function openWardrobeTrackingPage(token){
  const root=overlayShell('Wardrobe order tracking','This private link always shows the latest status for this order.','<div class="kc-wardrobe-loading">Loading your order tracking…</div>');
- try{
-  const {data,error}=await client().rpc('crew_wardrobe_order_track',{p_tracking_token:token});if(error)throw error;if(!data)throw new Error('Tracking details are unavailable.');
+ const render=data=>{
   const events=Array.isArray(data.events)?data.events:[];
   const timeline=events.map(ev=>'<div class="kc-order-event"><i></i><div><strong>'+esc(wardrobeStatusLabel(ev.status))+'</strong><span>'+esc(ev.note||'')+'</span><small>'+esc(new Date(ev.created_at).toLocaleString())+'</small></div></div>').join('');
-  root.querySelector('.kc-extra-body').innerHTML='<article class="kc-order-card"><div class="kc-order-card-title"><small>'+esc(data.order_code)+'</small><h3>'+esc(data.item_title)+'</h3><p>'+esc(data.category||'Crew wardrobe')+' · '+esc(data.size)+' · Qty '+esc(data.quantity)+'</p></div><span class="kc-order-status status-'+esc(data.status)+'">'+esc(wardrobeStatusLabel(data.status))+'</span><div class="kc-order-progress">'+wardrobeStatusSteps(data.status)+'</div>'+(data.admin_note?'<p class="kc-order-note"><b>Latest update:</b> '+esc(data.admin_note)+'</p>':'')+'<div class="kc-order-timeline"><b>Order updates</b>'+(timeline||'<small>Your order activity will appear here.</small>')+'</div><button class="outline" type="button" data-kc-track-refresh>Refresh tracking ↻</button></article>';
-  root.querySelector('[data-kc-track-refresh]')?.addEventListener('click',()=>openWardrobeTrackingPage(token));
- }catch(error){root.querySelector('.kc-extra-body').innerHTML='<div class="kc-wardrobe-empty"><b>Unable to load tracking</b><p>'+esc(error.message||'Check that you opened the complete tracking link.')+'</p><button class="outline" type="button" data-kc-track-refresh>Try again</button></div>';root.querySelector('[data-kc-track-refresh]')?.addEventListener('click',()=>openWardrobeTrackingPage(token));}
+  root.querySelector('.kc-extra-body').innerHTML='<article class="kc-order-card"><div class="kc-order-card-title"><small>'+esc(data.order_code)+'</small><h3>'+esc(data.item_title)+'</h3><p>'+esc(data.category||'Crew wardrobe')+' · '+esc(data.size)+' · Qty '+esc(data.quantity)+'</p></div><span class="kc-order-status status-'+esc(data.status)+'">'+esc(wardrobeStatusLabel(data.status))+'</span><div class="kc-order-progress">'+wardrobeStatusSteps(data.status)+'</div>'+(data.admin_note?'<p class="kc-order-note"><b>Latest update:</b> '+esc(data.admin_note)+'</p>':'')+'<div class="kc-order-timeline"><b>Order updates</b>'+(timeline||'<small>Your order activity will appear here.</small>')+'</div><small class="kc-track-refresh-label">Automatically refreshes every 30 seconds.</small><button class="outline" type="button" data-kc-track-refresh>Refresh tracking ↻</button></article>';
+  root.querySelector('[data-kc-track-refresh]')?.addEventListener('click',load);
+ };
+ const load=async()=>{
+  try{const {data,error}=await client().rpc('crew_wardrobe_order_track',{p_tracking_token:token});if(error)throw error;if(!data)throw new Error('Tracking details are unavailable.');if(root.isConnected)render(data);}
+  catch(error){if(root.isConnected)root.querySelector('.kc-extra-body').innerHTML='<div class="kc-wardrobe-empty"><b>Unable to load tracking</b><p>'+esc(error.message||'Check that you opened the complete tracking link.')+'</p><button class="outline" type="button" data-kc-track-refresh>Try again</button></div>';root.querySelector('[data-kc-track-refresh]')?.addEventListener('click',load);}
+ };
+ await load();
+ const poll=setInterval(()=>{if(!root.isConnected){clearInterval(poll);return;}load();},30000);
 }
 function openWardrobeTrackingFromUrl(){const token=new URLSearchParams(location.search).get('wardrobe_track');if(token&&/^[0-9a-f-]{36}$/i.test(token))openWardrobeTrackingPage(token);}
 async function openWardrobeOrders(){
