@@ -25,6 +25,7 @@ jobs:
       - name: Validate dashboard JavaScript
         run: |
           node --check public/app.js
+          node --check public/crew-enhancements.js
           node --check public/brand-logo.js
           node --check public/kc-transition.js
       - name: Configure GitHub Pages
