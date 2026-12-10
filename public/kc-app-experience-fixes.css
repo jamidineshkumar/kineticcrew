@@ -1,0 +1,113 @@
+/* Kinetic Crew — final Home, wardrobe commerce and order-update polish. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-home-featured{
+  height:324px!important;min-height:324px!important;max-height:324px!important;
+  margin-bottom:22px!important;overflow:hidden!important;
+ }
+ body.kc-home-screen #app .kc-home-featured-track,
+ body.kc-home-screen #app .kc-home-feature-slide,
+ body.kc-home-screen #app .kc-home-feature-slide.is-active{
+  height:100%!important;min-height:0!important;max-height:none!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{
+  top:96px!important;left:13px!important;right:13px!important;bottom:12px!important;
+  width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:15px 16px 16px!important;gap:8px!important;box-sizing:border-box!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  scrollbar-width:none!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details::-webkit-scrollbar{display:none!important}
+ body.kc-home-screen #app .kc-countdown-event-details>b{
+  width:100%!important;margin:0!important;font-size:clamp(22px,5.8vw,27px)!important;
+  line-height:1.12!important;overflow-wrap:anywhere!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>span:not(.kc-home-slide-cta){
+  font-size:12px!important;line-height:1.35!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>small{
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+  overflow:hidden!important;font-size:10px!important;line-height:1.35!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;min-height:40px!important;height:40px!important;
+  margin:3px 0 0!important;padding:0 16px!important;white-space:nowrap!important;
+  visibility:visible!important;opacity:1!important;
+ }
+ body.kc-home-screen .kc-exact-home{padding-bottom:34px!important}
+ body.kc-home-screen .content{
+  padding-bottom:calc(270px + env(safe-area-inset-bottom,0px))!important;
+  scroll-padding-bottom:calc(270px + env(safe-area-inset-bottom,0px))!important;
+ }
+ body.kc-home-screen main{padding-bottom:0!important}
+ body.kc-home-screen #kcMobileDock.kc-mobile-dock{
+  bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+  z-index:1600!important;
+ }
+ body.kc-home-screen .kc-weather-scene{isolation:isolate!important}
+ body.kc-home-screen .kc-weather-scene .kc-weather-sun{
+  animation:kcSunFloat 2.6s ease-in-out infinite!important;will-change:transform!important;
+ }
+ body.kc-home-screen .kc-weather-scene .kc-weather-rays{
+  animation:kcSunRotate 12s linear infinite!important;will-change:transform!important;
+ }
+ body.kc-home-screen .kc-weather-scene .kc-weather-cloud{
+  animation:kcCloudBob 2.5s ease-in-out infinite!important;will-change:transform!important;
+ }
+ body.kc-home-screen .kc-weather-scene.is-cloudy .kc-weather-cloud,
+ body.kc-home-screen .kc-weather-scene.is-fog .kc-weather-cloud{
+  animation:kcCloudDrift 3.8s ease-in-out infinite alternate!important;
+ }
+ body.kc-home-screen .kc-weather-scene .kc-weather-drops i{animation-duration:.72s!important}
+}
+@media(max-width:390px){
+ body.kc-home-screen #app .kc-home-featured{height:312px!important;min-height:312px!important;max-height:312px!important}
+ body.kc-home-screen #app .kc-countdown-event-details{top:92px!important;left:10px!important;right:10px!important;bottom:10px!important;padding:13px!important;gap:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.kc-home-screen .kc-weather-scene .kc-weather-sun,
+ body.kc-home-screen .kc-weather-scene .kc-weather-rays,
+ body.kc-home-screen .kc-weather-scene .kc-weather-cloud,
+ body.kc-home-screen .kc-weather-scene .kc-weather-drops i,
+ body.kc-home-screen .kc-weather-scene .kc-weather-snowflakes i,
+ body.kc-home-screen .kc-weather-scene .kc-weather-fog-lines i,
+ body.kc-home-screen .kc-weather-scene .kc-weather-bolt{animation:none!important}
+}
+
+/* Wardrobe catalogue controls: searchable, filterable and sorted like a store. */
+.kc-wardrobe-filters{
+ display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(115px,.8fr) minmax(105px,.7fr)!important;
+ gap:9px!important;margin:0 0 16px!important;padding:13px!important;
+ border:1px solid rgba(255,255,255,.11)!important;border-radius:17px!important;
+ background:linear-gradient(145deg,rgba(40,36,51,.78),rgba(20,19,27,.9))!important;
+}
+.kc-wardrobe-filters label{display:grid!important;gap:6px!important;min-width:0!important;color:#bdb3c4!important;font-size:9px!important;font-weight:750!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.kc-wardrobe-filters input,.kc-wardrobe-filters select{
+ width:100%!important;min-width:0!important;height:42px!important;padding:0 11px!important;
+ border:1px solid rgba(255,255,255,.14)!important;border-radius:11px!important;
+ background:rgba(9,9,15,.68)!important;color:#fff!important;font:inherit!important;
+ font-size:11px!important;letter-spacing:normal!important;text-transform:none!important;
+}
+.kc-wardrobe-card[hidden]{display:none!important}
+.kc-wardrobe-admin-tools .kc-wardrobe-stockline{align-items:center!important}
+.kc-order-admin-note{display:grid!important;gap:6px!important;margin:12px 0 0!important;color:#c4b8cc!important;font-size:10px!important}
+.kc-order-admin-note textarea{
+ width:100%!important;min-height:62px!important;resize:vertical!important;
+ padding:10px 12px!important;border:1px solid rgba(255,255,255,.13)!important;
+ border-radius:12px!important;background:rgba(8,8,14,.55)!important;color:#fff!important;
+ font:inherit!important;font-size:11px!important;line-height:1.45!important;
+}
+.kc-order-notification-state{
+ margin:9px 0 0!important;padding:9px 11px!important;border-radius:11px!important;
+ background:rgba(255,255,255,.035)!important;color:#bcb2c5!important;
+ font-size:9px!important;line-height:1.45!important;
+}
+.kc-order-notification-state.is-success{color:#9ce0c5!important;background:rgba(63,151,117,.09)!important}
+.kc-order-notification-state.is-warning{color:#f0c18d!important;background:rgba(179,122,63,.09)!important}
+.kc-order-actions button{white-space:normal!important}
+@media(max-width:640px){
+ .kc-wardrobe-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;padding:11px!important}
+ .kc-wardrobe-filters label:first-child{grid-column:1/-1!important}
+ .kc-wardrobe-filters input,.kc-wardrobe-filters select{height:41px!important}
+ .kc-order-admin-note textarea{min-height:58px!important}
+}
