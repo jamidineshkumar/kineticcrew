@@ -1,20 +1,81 @@
-/* Reference-matched live weather row, scoped to the Home greeting only. */
+/* Reference-matched Home header and animated local weather. Scoped to Home only. */
 @media(max-width:900px){
- body.kc-home-screen .kc-home-greeting{align-items:center!important;gap:8px!important}
- body.kc-home-screen .kc-home-greeting-copy{min-width:0!important;flex:1 1 auto!important}
- body.kc-home-screen .kc-home-greeting h1{margin:0 0 12px!important}
- body.kc-home-screen .kc-home-weather{display:flex!important;align-items:center!important;gap:12px!important;min-height:64px!important;margin:0!important;color:#f7f5fa!important}
- body.kc-home-screen .kc-weather-symbol{display:grid!important;place-items:center!important;flex:0 0 58px!important;width:58px!important;height:58px!important;font-size:43px!important;line-height:1!important;filter:drop-shadow(0 3px 8px rgba(255,190,92,.25))}
- body.kc-home-screen .kc-weather-reading{display:grid!important;gap:2px!important;min-width:0!important}
- body.kc-home-screen .kc-weather-reading strong{display:block!important;font-size:clamp(23px,6vw,29px)!important;line-height:1.05!important;font-weight:850!important;letter-spacing:-.045em!important;color:#fff!important}
- body.kc-home-screen .kc-weather-reading .kc-weather-fahrenheit{display:inline!important;margin-left:5px!important;color:rgba(236,231,239,.66)!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important}
- body.kc-home-screen .kc-weather-reading small{font-size:12px!important;line-height:1.25!important;color:rgba(236,231,239,.78)!important}
- body.kc-home-screen .kc-weather-reading em{font-size:10px!important;line-height:1.3!important;font-style:normal!important;color:rgba(236,231,239,.62)!important}
- body.kc-home-screen .kc-home-greeting-mark{flex:0 0 82px!important;width:82px!important;height:82px!important}
+ body.kc-home-screen .kc-mobile-topbar{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  height:66px!important;min-height:66px!important;margin:16px 14px 24px!important;
+  padding:8px 14px!important;border:1px solid rgba(255,255,255,.11)!important;
+  border-radius:23px!important;background:rgba(26,28,31,.82)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 28px rgba(0,0,0,.2)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(140%)!important;backdrop-filter:blur(24px) saturate(140%)!important;
+ }
+ body.kc-home-screen .kc-home-reference-header{display:none!important}
+ body.kc-home-screen .kc-home-greeting{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;min-height:144px!important;margin:0 4px 26px!important;padding:0!important;
+ }
+ body.kc-home-screen .kc-home-greeting-copy{flex:1 1 auto!important;min-width:0!important}
+ body.kc-home-screen .kc-home-greeting h1{margin:0 0 13px!important}
+ body.kc-home-screen .kc-home-greeting-lead,
+ body.kc-home-screen .kc-home-greeting-sub{display:none!important}
+ body.kc-home-screen .kc-home-greeting-mark{
+  flex:0 0 98px!important;width:98px!important;height:98px!important;
+  min-width:98px!important;min-height:98px!important;margin:0 2px 0 0!important;
+  padding:5px!important;border-radius:27px!important;transform:none!important;
+ }
+ body.kc-home-screen .kc-home-weather{
+  display:flex!important;align-items:center!important;gap:11px!important;
+  min-height:65px!important;margin:0!important;color:#f7f5fa!important;
+ }
+ body.kc-home-screen .kc-weather-symbol{
+  position:relative!important;display:grid!important;place-items:center!important;
+  flex:0 0 58px!important;width:58px!important;height:58px!important;
+  font-size:43px!important;line-height:1!important;transform-origin:50% 60%;
+  filter:drop-shadow(0 5px 10px rgba(255,190,92,.25));
+  animation:kcWeatherFloat 3.2s ease-in-out infinite;
+ }
+ body.kc-home-screen .kc-weather-symbol:after{
+  content:"✦";position:absolute;right:0;top:0;font-size:12px;color:#ffe2a3;
+  text-shadow:0 0 10px #ffd58a;animation:kcWeatherTwinkle 1.8s ease-in-out infinite;
+ }
+ body.kc-home-screen .kc-weather-symbol--rain,
+ body.kc-home-screen .kc-weather-symbol--storm{animation:kcWeatherRain 2.2s ease-in-out infinite}
+ body.kc-home-screen .kc-weather-symbol--snow{animation:kcWeatherSnow 3.8s ease-in-out infinite}
+ body.kc-home-screen .kc-weather-reading{display:grid!important;gap:3px!important;min-width:0!important}
+ body.kc-home-screen .kc-weather-reading strong{
+  display:block!important;font-size:clamp(23px,6vw,29px)!important;line-height:1.05!important;
+  font-weight:850!important;letter-spacing:-.045em!important;color:#fff!important;white-space:nowrap;
+ }
+ body.kc-home-screen .kc-weather-reading .kc-weather-fahrenheit{
+  display:inline!important;margin-left:5px!important;color:rgba(236,231,239,.66)!important;
+  font-size:15px!important;font-weight:500!important;letter-spacing:0!important;
+ }
+ body.kc-home-screen .kc-weather-reading small{
+  display:block!important;font-size:12px!important;line-height:1.25!important;
+  color:rgba(236,231,239,.82)!important;white-space:normal;
+ }
+ body.kc-home-screen .kc-weather-reading em{
+  display:block!important;font-size:10px!important;line-height:1.3!important;
+  font-style:normal!important;color:rgba(236,231,239,.68)!important;
+ }
+ body.kc-home-screen .kc-weather-retry{
+  justify-self:start!important;margin-top:3px!important;padding:3px 8px!important;
+  border:1px solid rgba(255,255,255,.16)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.07)!important;color:#f5d7ff!important;
+  font:600 10px/1.2 system-ui,sans-serif!important;
+ }
 }
+@keyframes kcWeatherFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes kcWeatherTwinkle{0%,100%{opacity:.35;transform:scale(.72) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(35deg)}}
+@keyframes kcWeatherRain{0%,100%{transform:translateY(0)}50%{transform:translateY(3px) rotate(-2deg)}}
+@keyframes kcWeatherSnow{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-4px) rotate(5deg)}}
 @media(max-width:390px){
+ body.kc-home-screen .kc-home-greeting{gap:7px!important;min-height:136px!important}
+ body.kc-home-screen .kc-home-greeting-mark{flex-basis:88px!important;width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important}
  body.kc-home-screen .kc-weather-symbol{flex-basis:48px!important;width:48px!important;height:48px!important;font-size:36px!important}
  body.kc-home-screen .kc-weather-reading strong{font-size:24px!important}
  body.kc-home-screen .kc-weather-reading small{font-size:11px!important}
- body.kc-home-screen .kc-home-greeting-mark{flex-basis:68px!important;width:68px!important;height:68px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.kc-home-screen .kc-weather-symbol,
+ body.kc-home-screen .kc-weather-symbol:after{animation:none!important}
 }
