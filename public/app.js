@@ -1435,8 +1435,6 @@ function home(){
  const onlinePeople=[...new Set((S.onlineCrew||[]).map(String))].filter(id=>id!==String(S.user?.auth_id||'')).map(id=>(S.publicMembers||[]).find(m=>String(m.auth_id)===id)).filter(Boolean);
  const u=S.user||{},name=(u.name||u.email||'Crew member').split('@')[0].split(' ')[0];
  const hour=new Date().getHours(),greeting=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
- const homeMood=upcoming.length?'Your next crew moment is getting closer.':'Your space. Your people. Your next big moment.';
- const homePrompt=upcoming.length?'Find your next event, get ready, and make it count.':'Catch the latest energy from the crew and see what is coming next.';
  const announcements=[...(S.announcements||[])].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
  const rehearsals=[...(S.featureItems?.rehearsals||[])].filter(item=>{
   const when=item.data?.session_at;return when&&new Date(when).getTime()>=now;
@@ -1484,7 +1482,7 @@ function home(){
  }).join('');
  return '<div class="kc-exact-home kc-home-reference">'+
  '<header class="kc-home-reference-header"><div class="kc-home-user"><span><small>YOUR KINETIC CREW SPACE</small><b>Welcome back, '+esc(name)+'</b></span></div><button type="button" class="kc-home-theme-toggle" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme"><span aria-hidden="true">'+(document.documentElement.dataset.theme==='dark'?'☀':'☾')+'</span></button></header>'+
- '<section class="kc-home-greeting"><div class="kc-home-greeting-copy"><h1>'+greeting+', <em>'+esc(name)+'.</em></h1><p class="kc-home-greeting-lead">'+esc(homeMood)+'</p><small class="kc-home-greeting-sub">'+esc(homePrompt)+'</small></div><div class="kc-home-greeting-mark" aria-label="Kinetic Crew logo">'+brandMarkMarkup('kc-home-greeting-logo')+'</div></section>'+
+ '<section class="kc-home-greeting"><div class="kc-home-greeting-copy"><h1>'+greeting+', <em>'+esc(name)+'.</em></h1><div class="kc-home-weather" data-kc-weather aria-live="polite"><span class="kc-weather-symbol" aria-hidden="true">☀️</span><span class="kc-weather-reading"><strong>--°C</strong><small>Getting local weather…</small><em>Allow location access to see current conditions</em></span></div></div><div class="kc-home-greeting-mark" aria-label="Kinetic Crew logo">'+brandMarkMarkup('kc-home-greeting-logo')+'</div></section>'+
  +(S.profileCompletionPending?'<section class="kc-home-profile-pending" role="status"><div><b>Profile completion pending</b><small>Finish your profile to complete your Kinetic Crew setup.</small></div><button type="button" data-view="profile">Complete profile →</button></section>':'')+
  
  '<section class="kc-home-featured" aria-label="Featured crew updates"><div class="kc-home-featured-track">'+slideMarkup+'</div>'+(slides.length>1?'<div class="kc-home-featured-dots" aria-label="Featured carousel pages">'+slides.map((_,i)=>'<button type="button" data-home-slide-to="'+i+'" class="'+(i===0?'active':'')+'" aria-label="Show slide '+(i+1)+'"></button>').join('')+'</div>':'')+'</section>'+
@@ -1679,7 +1677,7 @@ function socialFeedPage(){
   const visible=tab==='posts'?posts.filter(p=>p.post_type!=='reel'):posts;
   body='<section class="kg-feed-section"><div class="kg-section-head"><h2>'+(tab==='posts'?'Posts':'For the crew')+'</h2><span>'+visible.length+' POSTS</span></div><div class="social-feed-list">'+(visible.map(socialPostCard).join('')||empty)+'</div></section>';
  }
- const runnerCard=tab==='home'?'<section class="kc-game-panel kc-runner-launch kg-runner-launch"><div class="kc-game-panel-top"><span>KINETIC GRAM · CREW GAME</span><span class="kc-game-live"><i></i> SHARED LEADERBOARD</span></div><div class="kc-runner-launch-copy"><div><h2>Crew Runner</h2><p>Jump, dodge obstacles and compete with the crew on one shared leaderboard.</p></div><a class="primary" href="/crew-runner.html">PLAY CREW RUNNER ↗</a></div><div class="kc-runner-launch-meta"><span>PROFILE CHARACTER</span><span>LIVE CREW SCORES</span></div></section>':'';
+ const runnerCard='';
  return '<div class="kc-feed-page kg-page">'+header+nav+runnerCard+(tab==='home'?storyRail:'')+body+'</div>';
 }
 
