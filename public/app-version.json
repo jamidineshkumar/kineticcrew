@@ -1,10 +1,10 @@
 {
-  "version": "1.7.15",
-  "updated_at": "2026-12-10T20:04:00+05:30",
-  "release_notes": "Restored Kinetic Music library controls and ensured search results persist after library refresh.",
+  "version": "1.7.16",
+  "updated_at": "2026-12-10T20:10:00+05:30",
+  "release_notes": "Improved crew poll feedback with a persistent filled radio indicator after a successful vote.",
   "releaseNotes": [
-    "Restored the song remove button in the music library for admins.",
-    "Restored the move-to-event action and event selection on every library track.",
-    "Added search across the full library and preserved search filtering after refreshes."
+    "Single-choice poll options now highlight immediately when tapped.",
+    "The selected radio indicator fills with a lavender centre and the chosen card receives a highlighted border.",
+    "After a successful vote, the selected option remains highlighted and the poll choices are disabled to prevent accidental repeat votes."
   ]
 }
