@@ -60,12 +60,12 @@ Deno.serve(async req => {
     text:"Hi "+String(member.name||"Crew member")+",\n\nYour wardrobe order is confirmed.\n"+facts+"\n\nUse this one permanent link to follow payment confirmation, processing updates, collection and delivery:\n"+trackingUrl+"\n\nWe will not send separate emails for each status update. Open the same link any time to see the latest status.\n\nKinetic Crew",
     html:'<div style="margin:0;padding:32px 14px;background:#090910;color:#f8f5fa;font-family:Arial,sans-serif"><div style="max-width:560px;margin:auto;padding:26px;border:1px solid #ffffff24;border-radius:22px;background:linear-gradient(145deg,#24202e,#12131a)"><p style="color:#e9a1cb;font-size:10px;letter-spacing:3px;font-weight:bold">KINETIC CREW · WARDROBE</p><h1 style="font-size:25px">Your order is confirmed.</h1><p style="color:#e5e1e8;line-height:1.65">Hi '+esc(member.name||"Crew member")+', your wardrobe order has been confirmed. This is the only tracking email you will receive for this order.</p><div style="padding:16px;border-radius:14px;background:#ffffff0b;line-height:1.8"><b>Order</b> · '+esc(order.order_code)+'<br><b>Item</b> · '+esc(product)+'<br><b>Size</b> · '+esc(order.size)+'<br><b>Quantity</b> · '+esc(order.quantity)+'</div><p style="color:#d6c9dc;line-height:1.6">Use the permanent tracking link below to see payment confirmation, processing updates, collection and delivery. The page updates as the crew team publishes each step.</p><p style="margin-top:24px"><a href="'+esc(trackingUrl)+'" style="display:inline-block;padding:14px 20px;border-radius:12px;background:#e9a0d0;color:#19121c;text-decoration:none;font-weight:bold">Track your wardrobe order ↗</a></p><p style="color:#928a9a;font-size:11px;word-break:break-all">If the button does not open, copy this link:<br>'+esc(trackingUrl)+'</p><p style="margin-top:25px;color:#928a9a;font-size:11px">Move as one · Kinetic Crew</p></div></div>'
    });
-   const {error:logError}=await admin.from("crew_email_delivery_log").update({status:"sent",sent_at:new Date().toISOString()}).eq("idempotency_key",key).eq("recipient_email",email);
-   if(logError)throw logError;
-   return json({ok:true,sent:true,message:"One permanent order-tracking email sent."});
   }catch(error){
    await admin.from("crew_email_delivery_log").delete().eq("idempotency_key",key).eq("recipient_email",email);
    throw error;
   }
+  const {error:logError}=await admin.from("crew_email_delivery_log").update({status:"sent",sent_at:new Date().toISOString()}).eq("idempotency_key",key).eq("recipient_email",email);
+  if(logError)console.error("Tracking email sent; idempotency log remains claimed to prevent duplicate email:",logError);
+  return json({ok:true,sent:true,logWarning:!!logError,message:"One permanent order-tracking email sent."});
  }catch(error){console.error("notify-wardrobe-order:",error);return json({error:error instanceof Error?error.message:"Wardrobe confirmation email failed."},500);}
 });
