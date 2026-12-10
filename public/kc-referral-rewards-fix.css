@@ -128,3 +128,11 @@
 .kc-reward-image-preview-wrap[hidden]{display:none!important}
 .kc-reward-image-preview-wrap img{display:block;width:100%;max-height:180px;object-fit:contain;padding:10px}
 @media(max-width:480px){.kc-reward-grid>.kc-reward-card:only-child .kc-reward-image{min-height:210px}.kc-reward-image img{padding:8px}}
+
+/* Permanent KC gift redemption tracking */
+.kc-gift-track-link{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:8px 11px;border:1px solid rgba(205,132,179,.42);border-radius:10px;color:#d98fbd!important;text-decoration:none!important;font-size:10px;font-weight:850;background:rgba(205,132,179,.08)}
+.kc-admin-redemption-actions{flex-wrap:wrap;align-items:center}
+.kc-admin-redemption-actions button{min-height:38px}
+.kc-admin-redemption a{color:#c982b2;text-decoration:none;font-weight:800}
+.kc-admin-redemption a:hover,.kc-gift-track-link:hover{text-decoration:underline!important}
+.kc-admin-redemption[data-reward-type="gift"] textarea[data-kc-admin-note]{width:100%;min-height:65px}
