@@ -1,8 +1,8 @@
 {
   "name": "Kinetic Crew",
   "short_name": "Kinetic Crew",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/app",
+  "scope": "/",
   "display": "standalone",
   "display_override": [
     "standalone",
