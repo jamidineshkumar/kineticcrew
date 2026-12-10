@@ -386,3 +386,28 @@ html[data-theme="light"] body.kc-home-screen .kc-home-latest-section .kc-exact-p
   transition:none!important;animation:none!important;
  }
 }
+
+
+/* Explicit selected state for single-choice Crew Polls. */
+body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-radio{
+ position:relative!important;display:inline-grid!important;place-items:center!important;
+ box-sizing:border-box!important;width:20px!important;height:20px!important;flex:0 0 20px!important;
+ border:1.5px solid rgba(230,220,240,.68)!important;border-radius:50%!important;
+ background:rgba(10,10,18,.18)!important;transition:border-color .2s ease,box-shadow .2s ease!important;
+}
+body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-radio:after{
+ content:""!important;display:block!important;width:9px!important;height:9px!important;
+ border-radius:50%!important;background:#d8a4e9!important;transform:scale(0)!important;
+ transition:transform .18s ease!important;
+}
+body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-choice.is-selected .kc-poll-radio{
+ border:2px solid #d8a4e9!important;background:rgba(216,164,233,.18)!important;
+ box-shadow:0 0 0 4px rgba(216,164,233,.13),0 0 13px rgba(216,164,233,.34)!important;
+}
+body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-choice.is-selected .kc-poll-radio:after{
+ transform:scale(1)!important;
+}
+body.kc-home-screen .kc-home-latest-section .kc-home-poll-options .kc-poll-choice.is-selected{
+ border-color:rgba(217,160,231,.85)!important;
+ background:linear-gradient(110deg,rgba(137,91,181,.36),rgba(190,111,153,.23))!important;
+}
