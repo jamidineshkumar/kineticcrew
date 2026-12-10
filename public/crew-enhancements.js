@@ -70,6 +70,13 @@ function wardrobeDeliverySummary(delivery){
  const push=delivery.pushSent?'push sent':delivery.pushError?'push failed':delivery.pushSkipped?'push unavailable':'push unavailable';
  return email+' · '+push;
 }
+async function notifyKCTransactionalStatus(kind,id,status){
+ try{
+  const {data,error}=await client().functions.invoke('notify-transactional-status',{body:{kind,id,status}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  return data||{ok:true};
+ }catch(error){console.warn('KC status notification failed:',error);return {error:error.message||'App notification failed.'};}
+}
 async function openWardrobeTrackingPage(token){
  const root=overlayShell('Wardrobe order tracking','This private link always shows the latest status for this order.','<div class="kc-wardrobe-loading">Loading your order tracking…</div>');
  const render=data=>{
@@ -121,7 +128,11 @@ async function openWardrobeOrders(){
    button.disabled=true;const label=button.textContent;button.textContent='Updating…';
    try{
     const {data,error}=await client().rpc('crew_wardrobe_order_update',{p_order_id:button.dataset.orderId,p_status:button.dataset.kcOrderStatus,p_note:note});if(error)throw error;
-    if(button.dataset.kcOrderStatus==='order_confirmed'){const delivery=await notifyWardrobeOrder(button.dataset.orderId);if(delivery.emailError)toast('Order confirmed, but tracking email failed: '+delivery.emailError);else toast(delivery.alreadySent?'Tracking email was already sent.':'Order confirmed. One tracking email sent.');}
+    const changedStatus=button.dataset.kcOrderStatus;
+    let appAlert=null;
+    if(['order_confirmed','collect_from_admin','delivered'].includes(changedStatus))appAlert=await notifyKCTransactionalStatus('wardrobe_order',button.dataset.orderId,changedStatus);
+    if(changedStatus==='order_confirmed'){const delivery=await notifyWardrobeOrder(button.dataset.orderId);if(delivery.emailError)toast('Order confirmed. '+(appAlert?.error?'App notification failed: '+appAlert.error+' · ':'')+'Tracking email failed: '+delivery.emailError);else toast(delivery.alreadySent?'Tracking email was already sent.':'Order confirmed. Tracking email sent.');}
+    else if(appAlert?.error)toast((data?.message||'Order updated.')+' App notification failed: '+appAlert.error);
     else toast(data?.message||'Order updated.');
     await openWardrobeOrders();
    }catch(error){button.disabled=false;button.textContent=label;toast(error.message||'Could not update order.');}
