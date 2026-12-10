@@ -3573,7 +3573,7 @@ boot().then(()=>{if(navigator.onLine){kcSyncOfflineAttendance().catch(()=>{});kc
  const mount=()=>{
   const host=document.querySelector('#app [data-kc-weather]');
   if(!host)return;
-  if(host.dataset.kcWeatherMounted==='1')return;
+  if(host.dataset.kcWeatherMounted==='1'||inFlight)return;
   host.dataset.kcWeatherMounted='1';
   if(lastData&&Date.now()-lastAt<10*60*1000)render(host,lastData);
   else refresh(host);
