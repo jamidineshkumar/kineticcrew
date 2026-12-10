@@ -42,6 +42,16 @@
    const selected=button.dataset.view===view||(button.dataset.view==='feed'&&view==='gram-chat');button.classList.toggle('active',selected);
    if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
   });
+  const dockButtons=[home,...group.querySelectorAll('button')];
+  const active=dockButtons.find(button=>button.classList.contains('active'));
+  if(active){
+   dock.classList.add('kc-dock-liquid-ready');
+   const dockRect=dock.getBoundingClientRect(),buttonRect=active.getBoundingClientRect();
+   dock.style.setProperty('--kc-indicator-x',(buttonRect.left-dockRect.left)+'px');
+   dock.style.setProperty('--kc-indicator-y',(buttonRect.top-dockRect.top)+'px');
+   dock.style.setProperty('--kc-indicator-w',buttonRect.width+'px');
+   dock.style.setProperty('--kc-indicator-h',buttonRect.height+'px');
+  }
  }
  dock.addEventListener('click',event=>{
   const search=event.target.closest('[data-search-open]');
