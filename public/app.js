@@ -1309,10 +1309,13 @@ function closeGramStoryViewer(){
  const root=$('#kgStoryViewer');if(root)root.remove();document.body.classList.remove('kg-story-viewer-open');
 }
 function gramViewerStories(){return kgStoryViewerState?.items||[];}
-async function ensureGramStoryMedia(item){
+async function ensureGramStoryMedia(item,forceRefresh=false){
  if(!item)throw new Error('Story not found.');
- if(item.signed_media_url)return item.signed_media_url;
- if(!item.storage_path)throw new Error('Story media path is missing.');
+ if(item.signed_media_url&&!forceRefresh)return item.signed_media_url;
+ if(!item.storage_path){
+  if(item.media_url&&/^https?:\\/\\//i.test(String(item.media_url)))return item.signed_media_url=item.media_url;
+  throw new Error('Story media path is missing.');
+ }
  const {data,error}=await client.storage.from('crew-gram-media').createSignedUrl(item.storage_path,3600);
  if(error||!data?.signedUrl)throw error||new Error('Could not create a secure story link.');
  item.signed_media_url=data.signedUrl;return item.signed_media_url;
@@ -1351,12 +1354,18 @@ function renderGramStoryViewer(){
  const stage=$('.kg-story-viewer-stage',root);
  stage?.addEventListener('click',async event=>{
   const retry=event.target.closest('[data-gram-media-retry]');
-  if(retry){retry.disabled=true;retry.textContent='Loading…';const current=gramViewerStories()[kgStoryViewerState?.index||0];try{await ensureGramStoryMedia(current);renderGramStoryViewer();}catch(error){retry.disabled=false;retry.textContent='Retry';notice('Story media could not load. Please try again.');}return;}
+  if(retry){retry.disabled=true;retry.textContent='Loading…';const current=gramViewerStories()[kgStoryViewerState?.index||0];try{await ensureGramStoryMedia(current,true);renderGramStoryViewer();}catch(error){retry.disabled=false;retry.textContent='Retry';notice('Story media could not load. Please try again.');}return;}
   const rect=stage.getBoundingClientRect(),x=event.clientX-rect.left;
   if(x<rect.width*.28)advanceGramStory(-1);else if(x>rect.width*.72)advanceGramStory(1);
  });
  const mediaElement=$('[data-gram-media]',stage);
- if(mediaElement){mediaElement.addEventListener('error',()=>{stage.innerHTML='<div class="kg-story-media-missing"><b>Could not load this story</b><small>Check your connection and try again.</small><button type="button" data-gram-media-retry>Retry</button></div>';},{once:true});}
+ if(mediaElement){mediaElement.addEventListener('error',async()=>{
+  if(mediaElement.dataset.refreshed!=='yes'){
+   mediaElement.dataset.refreshed='yes';
+   try{const refreshed=await ensureGramStoryMedia(item,true);mediaElement.src=refreshed;return;}catch(error){console.warn('Story media refresh failed:',error);}
+  }
+  stage.innerHTML='<div class="kg-story-media-missing"><b>Could not load this story</b><small>The media link may have expired. Tap retry to refresh it.</small><button type="button" data-gram-media-retry>Retry</button></div>';
+ },{once:true});}
  const video=$('.kg-story-media',root);
  if(video&&isVideo){video.addEventListener('ended',()=>advanceGramStory(1),{once:true});video.addEventListener('loadedmetadata',()=>{if(!kgStoryViewerPaused){const duration=Math.min(60000,Math.max(5000,video.duration*1000));startGramStoryTimer(duration);}});video.play().catch(()=>{});}
  else startGramStoryTimer(5500);
@@ -1372,14 +1381,14 @@ async function advanceGramStory(delta){
  const next=state.index+delta;if(next<0){state.index=0;state.progress=0;renderGramStoryViewer();return;}
  if(next>=state.items.length){closeGramStoryViewer();return;}
  state.index=next;state.progress=0;kgStoryViewerPaused=false;
- try{await ensureGramStoryMedia(state.items[next]);}catch(error){state.items[next].media_load_error=error.message||'Media unavailable';}
+ try{await ensureGramStoryMedia(state.items[next],true);}catch(error){state.items[next].media_load_error=error.message||'Media unavailable';}
  renderGramStoryViewer();
 }
 async function openGramStoryGroup(items,index=0,mode='story'){
  const active=(items||[]).filter(x=>new Date(x.expires_at).getTime()>Date.now()).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
  if(!active.length)return;
  const selected=Math.max(0,Math.min(index,active.length-1));
- try{await ensureGramStoryMedia(active[selected]);}catch(error){active[selected].media_load_error=error.message||'Media unavailable';}
+ try{await ensureGramStoryMedia(active[selected],true);}catch(error){active[selected].media_load_error=error.message||'Media unavailable';}
  kgStoryViewerState={items:active,index:selected,mode,progress:0};renderGramStoryViewer();
 }
 

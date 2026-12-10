@@ -235,3 +235,52 @@ html[data-theme="light"] .kc-feed-tabs button.active{color:#fff}
 .kg-story-media-missing{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#fff;background:linear-gradient(145deg,#20232a,#111318)}
 .kg-story-media-missing small{color:#aaa;font-size:12px}
 .kg-story-media-missing button{padding:10px 20px;border:1px solid #ffffff40;border-radius:999px;background:#ffffff16!important;color:#fff!important}
+
+
+/* Story viewer media must be a single layered full-screen canvas. */
+.kg-story-viewer-stage{
+ display:block!important;
+ position:relative!important;
+ min-height:0!important;
+ overflow:hidden!important;
+ border-radius:18px!important;
+ background:#09090d!important;
+ isolation:isolate;
+}
+.kg-story-viewer-stage .kg-story-media{
+ position:absolute!important;
+ inset:0!important;
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:100%!important;
+ max-height:none!important;
+ margin:0!important;
+ object-fit:contain!important;
+ background:#09090d!important;
+}
+.kg-story-viewer-stage .kg-story-media-missing{
+ position:absolute!important;
+ inset:0!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:12px!important;
+ padding:24px!important;
+ background:linear-gradient(145deg,#17171d,#09090d)!important;
+ color:#fff!important;
+ text-align:center!important;
+}
+.kg-story-viewer-stage .kg-story-media-missing small{max-width:240px;color:#aaa;line-height:1.5}
+.kg-story-viewer-stage .kg-story-media-missing button{
+ padding:10px 20px!important;
+ border:1px solid #ffffff35!important;
+ border-radius:999px!important;
+ background:#ffffff15!important;
+ color:#fff!important;
+}
+.kg-story-viewer-stage .kg-story-text-sticker,
+.kg-story-viewer-stage .kg-story-emoji-sticker,
+.kg-story-viewer-stage .kg-story-location-sticker,
+.kg-story-viewer-stage .kg-story-music-sticker{z-index:3!important}
