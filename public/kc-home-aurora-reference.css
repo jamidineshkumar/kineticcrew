@@ -694,3 +694,86 @@
 @media(prefers-reduced-motion:reduce){
  #kcMobileDock.kc-dock-liquid-ready:before{transition:none!important}
 }
+
+
+/* Home last-mile fixes: keep the featured event readable and the feed clear of the dock. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-home-featured{
+  height:294px!important;min-height:294px!important;max-height:294px!important;
+  margin-bottom:22px!important;overflow:hidden!important;
+ }
+ body.kc-home-screen #app .kc-home-featured-track,
+ body.kc-home-screen #app .kc-home-feature-slide,
+ body.kc-home-screen #app .kc-home-feature-slide.is-active{
+  height:100%!important;min-height:0!important;max-height:none!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{
+  position:absolute!important;left:14px!important;right:14px!important;bottom:14px!important;
+  width:auto!important;max-width:none!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:flex-start!important;gap:8px!important;
+  padding:16px 17px 16px!important;box-sizing:border-box!important;
+  overflow:visible!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>b{
+  display:block!important;width:100%!important;margin:0!important;
+  font-size:22px!important;line-height:1.16!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>span:not(.kc-home-slide-cta){
+  display:block!important;line-height:1.3!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>small{
+  display:-webkit-box!important;-webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;overflow:hidden!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;min-height:38px!important;height:38px!important;
+  margin:3px 0 0!important;padding:0 16px!important;
+  white-space:nowrap!important;visibility:visible!important;opacity:1!important;
+ }
+ body.kc-home-screen .kc-home-latest-section{
+  margin-bottom:0!important;padding-bottom:105px!important;
+ }
+ body.kc-home-screen .kc-exact-home{
+  padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important;
+ }
+ body.kc-home-screen .content{
+  padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important;
+ }
+ /* Make weather motion perceptible without introducing extra symbols or pulsing UI. */
+ body.kc-home-screen .kc-weather-scene .kc-weather-sun{
+  animation:kcSunFloat 2.6s ease-in-out infinite!important;
+  will-change:transform!important;
+ }
+ body.kc-home-screen .kc-weather-scene .kc-weather-rays{
+  animation:kcSunRotate 12s linear infinite!important;
+  will-change:transform!important;
+ }
+ body.kc-home-screen .kc-weather-scene .kc-weather-cloud{
+  animation:kcCloudBob 2.5s ease-in-out infinite!important;
+  will-change:transform!important;
+ }
+ body.kc-home-screen .kc-weather-scene.is-cloudy .kc-weather-cloud,
+ body.kc-home-screen .kc-weather-scene.is-fog .kc-weather-cloud{
+  animation:kcCloudDrift 3.8s ease-in-out infinite alternate!important;
+ }
+ body.kc-home-screen .kc-weather-scene .kc-weather-drops i{
+  animation-duration:.72s!important;
+ }
+}
+@media(max-width:390px){
+ body.kc-home-screen #app .kc-home-featured{
+  height:282px!important;min-height:282px!important;max-height:282px!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{left:11px!important;right:11px!important;bottom:11px!important;padding:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.kc-home-screen .kc-weather-scene .kc-weather-sun,
+ body.kc-home-screen .kc-weather-scene .kc-weather-rays,
+ body.kc-home-screen .kc-weather-scene .kc-weather-cloud,
+ body.kc-home-screen .kc-weather-scene .kc-weather-drops i{
+  animation:none!important;
+ }
+}
