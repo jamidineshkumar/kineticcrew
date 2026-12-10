@@ -777,3 +777,60 @@
   animation:none!important;
  }
 }
+
+
+/* Home last-mile correction: keep started-event details fully inside the banner
+   and reserve a real scroll area above the floating mobile dock. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-home-featured{
+  height:306px!important;min-height:306px!important;max-height:306px!important;
+  margin-bottom:22px!important;overflow:hidden!important;
+ }
+ body.kc-home-screen #app .kc-home-featured-track,
+ body.kc-home-screen #app .kc-home-feature-slide,
+ body.kc-home-screen #app .kc-home-feature-slide.is-active{
+  height:100%!important;min-height:0!important;max-height:none!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{
+  top:104px!important;left:13px!important;right:13px!important;bottom:12px!important;
+  width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+  box-sizing:border-box!important;padding:15px 16px 15px!important;gap:7px!important;
+  overflow:visible!important;justify-content:flex-start!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>b{
+  margin:0 0 2px!important;font-size:clamp(22px,5.8vw,27px)!important;line-height:1.1!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>span:not(.kc-home-slide-cta){
+  font-size:12px!important;line-height:1.3!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>small{
+  -webkit-line-clamp:2!important;font-size:10px!important;line-height:1.35!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta{
+  min-height:40px!important;height:40px!important;margin:3px 0 0!important;
+  padding:0 16px!important;font-size:11px!important;flex:0 0 auto!important;
+ }
+ body.kc-home-screen .kc-exact-home{
+  padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))!important;
+ }
+ body.kc-home-screen #app,
+ body.kc-home-screen #app .content{
+  padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))!important;
+  scroll-padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))!important;
+ }
+ body.kc-home-screen #kcMobileDock.kc-mobile-dock{
+  bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+ }
+}
+@media(max-width:390px){
+ body.kc-home-screen #app .kc-home-featured{
+  height:296px!important;min-height:296px!important;max-height:296px!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{
+  top:98px!important;left:10px!important;right:10px!important;bottom:10px!important;
+  padding:13px!important;gap:6px!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta{
+  min-height:38px!important;height:38px!important;
+ }
+}
