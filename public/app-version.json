@@ -1,11 +1,11 @@
 {
-  "version": "1.7.18",
-  "updated_at": "2026-12-10T20:26:00+05:30",
-  "release_notes": "Restored saved poll feedback on the Home screen and fixed mobile event description wrapping.",
+  "version": "1.7.19",
+  "updated_at": "2026-12-10T20:30:00+05:30",
+  "release_notes": "Public About page is now the direct Google/browser entry; app install uses the dynamic PWA manifest and a single native install button.",
   "releaseNotes": [
-    "Home polls now display a clear 'Your vote is saved' status when the database has a saved response.",
-    "The selected poll option remains visually clear; changing an answer updates the existing vote rather than creating a duplicate.",
-    "Event banner descriptions are constrained to the card width and wrap into readable lines on mobile.",
-    "Updated asset versions to bypass stale browser CSS and JavaScript caches."
+    "Opening the root website now shows the public Kinetic Crew About page on mobile and desktop; the Crew App link opens the member entry flow.",
+    "Installed PWA launches directly at /app instead of the public About page.",
+    "Login welcome screen now uses the dynamic PWA manifest and registers the service worker at the site root.",
+    "Kept one install button and removed the duplicate installer injection; the button opens Chrome's native prompt when beforeinstallprompt is available."
   ]
 }
