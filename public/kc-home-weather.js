@@ -48,6 +48,7 @@
  });
  const getIpPosition=async()=>{
   const providers=[
+   async()=>{const r=await fetch('https://ipinfo.io/json',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('IP location unavailable');const d=await r.json();const [lat,lon]=String(d.loc||'').split(',').map(Number);if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('IP location unavailable');return {coords:{latitude:lat,longitude:lon,accuracy:35000},place:d.city||d.region||d.country||''};},
    async()=>{const r=await fetch('https://ipwho.is/',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('IP location unavailable');const d=await r.json();if(d.success===false||!Number.isFinite(Number(d.latitude))||!Number.isFinite(Number(d.longitude)))throw new Error('IP location unavailable');return {coords:{latitude:Number(d.latitude),longitude:Number(d.longitude),accuracy:25000},place:d.city||d.region||d.country||''};},
    async()=>{const r=await fetch('https://ipapi.co/json/',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('IP location unavailable');const d=await r.json();if(d.error||!Number.isFinite(Number(d.latitude))||!Number.isFinite(Number(d.longitude)))throw new Error('IP location unavailable');return {coords:{latitude:Number(d.latitude),longitude:Number(d.longitude),accuracy:35000},place:d.city||d.region||d.country_name||''};}
   ];
