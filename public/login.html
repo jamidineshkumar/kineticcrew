@@ -117,6 +117,8 @@ if(!A){say(window.KC_CONFIG_ERROR||'Authentication service unavailable.',true);$
  // so users only see this screen when they actually need to authenticate.
 $('loginTab').onclick=()=>show('login');$('signupTab').onclick=()=>show('signup');
 (async()=>{
+ const restoreFailed=new URLSearchParams(location.search).get('session')==='restore-timeout';
+ if(restoreFailed){show('login');say('Your saved session could not be restored. Sign in again to continue.');return;}
  try{
   const {data,error}=await A.auth.getSession();
   if(error)throw error;
