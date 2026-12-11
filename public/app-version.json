@@ -1,7 +1,7 @@
 {
-  "version": "1.7.24",
-  "updated_at": "2026-12-11T21:08:00+05:30",
-  "release_notes": "Normalized mobile home page density and removed oversized legacy spacing.",
+  "version": "1.7.25",
+  "updated_at": "2026-12-11T21:12:00+05:30",
+  "release_notes": "Fixed event details card alignment and removed the empty lower banner area.",
   "releaseNotes": [
     "Opening the root website now shows the public Kinetic Crew About page on mobile and desktop; the Crew App link opens the member entry flow.",
     "Installed PWA launches directly at /app instead of the public About page.",
@@ -16,6 +16,7 @@
     "Moved weather out of the greeting column into its own full-width panel below the KC greeting and logo.",
     "Separated temperature, condition/location, feels-like temperature, humidity and wind into responsive aligned elements to prevent awkward line wrapping.",
     "Added a final mobile home density layer to override conflicting legacy spacing and sizing rules.",
-    "Reduced home greeting, weather panel, featured event card, quick-action tiles and section spacing for a more balanced mobile layout."
+    "Reduced home greeting, weather panel, featured event card, quick-action tiles and section spacing for a more balanced mobile layout.",
+    "Corrected the mobile featured event panel: reset inherited vertical transforms and align the event details evenly within the banner."
   ]
 }
