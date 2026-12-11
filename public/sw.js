@@ -1,6 +1,6 @@
 const BASE=new URL(self.registration.scope).pathname.replace(/\/?$/,'/');
-const CACHE='kinetic-crew-shell-20261211-pwa-home-route2';
-const CORE=['index.html','login.html','styles.css','mobile.css','app.js','config.js','supabase-client.js','manifest.webmanifest','app-version.json','icon.svg','kc-notification-badge.svg'];
+const CACHE='kinetic-crew-shell-20261211-kc-loader-cleanup3';
+const CORE=['index.html','app.html','login.html','styles.css','mobile.css','app.js','config.js','supabase-client.js','manifest.webmanifest','app-version.json','icon.svg','kc-notification-badge.svg'];
 const ASSETS=CORE.map(path=>BASE+path);
 const CDN_CACHE="kinetic-crew-cdn-v1";
 const CDN_ASSETS=[
