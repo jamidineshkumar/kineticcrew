@@ -34,7 +34,7 @@ begin
   when 'order_confirmed' then 'Order confirmation: your wardrobe order is confirmed.'
   when 'payment_confirmed' then 'Payment confirmation: payment has been verified by the crew team.'
   when 'processing' then left(trim(p_note),500)
-  when 'out_for_delivery' then 'Your order is out for delivery. Your six-digit collection OTP is available in My Orders. An email and app alert have been sent.'
+  when 'out_for_delivery' then 'Your order is out for delivery. Your six-digit collection OTP is available in My Orders. Email and app alerts are being dispatched.'
   when 'collect_from_admin' then 'Your order is ready to collect from the Kinetic Crew admin. Use the OTP already shared in My Orders.'
   when 'cancelled' then 'Order cancelled.'||case when coalesce(trim(p_note),'')<>'' then ' '||left(trim(p_note),350) else '' end
   else 'Order updated.' end;
