@@ -104,3 +104,64 @@
  body.kc-home-screen #app .kc-home-feature-slide,
  body.kc-home-screen #app .kc-home-feature-slide.is-active{aspect-ratio:2.1/1!important}
 }
+
+
+/* 2026-12-11 COUNTDOWN VISIBILITY FIX: reserve a dedicated top row in the compact event banner. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-event-countdown-content{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:0!important;max-width:none!important;padding:0!important;display:block!important;
+  overflow:hidden!important;transform:none!important;
+ }
+ body.kc-home-screen #app .kc-event-countdown:not([hidden]){
+  display:flex!important;position:absolute!important;z-index:6!important;
+  top:7px!important;left:12px!important;right:12px!important;
+  width:auto!important;max-width:none!important;min-height:28px!important;height:28px!important;
+  margin:0!important;padding:0!important;align-items:center!important;justify-content:flex-start!important;
+  overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ body.kc-home-screen #app .kc-countdown-units{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:clamp(5px,2vw,11px)!important;width:auto!important;height:100%!important;margin:0!important;padding:0!important;
+ }
+ body.kc-home-screen #app .kc-countdown-units>span{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:0!important;min-width:24px!important;margin:0!important;padding:0!important;
+ }
+ body.kc-home-screen #app .kc-countdown-units b{
+  display:block!important;font-size:clamp(14px,4vw,18px)!important;line-height:1!important;
+  letter-spacing:-.04em!important;color:#fff!important;text-shadow:0 2px 12px rgba(190,145,255,.25)!important;
+ }
+ body.kc-home-screen #app .kc-countdown-units small{
+  display:block!important;font-size:6px!important;line-height:1.1!important;
+  letter-spacing:.10em!important;color:rgba(241,235,249,.68)!important;
+ }
+ body.kc-home-screen #app .kc-countdown-units>i{
+  display:block!important;margin:-5px 0 0!important;font-size:13px!important;line-height:1!important;
+  color:rgba(245,190,205,.65)!important;font-style:normal!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{
+  top:42px!important;left:10px!important;right:10px!important;bottom:8px!important;
+  inset:auto 10px 8px 10px!important;
+  transform:none!important;translate:none!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:3px!important;
+  width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;
+  padding:7px 10px!important;overflow:hidden!important;border-radius:14px!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>b{
+  font-size:clamp(15px,4.5vw,19px)!important;line-height:1.05!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>span:not(.kc-home-slide-cta){
+  font-size:9px!important;line-height:1.1!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>small{display:none!important}
+ body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta{
+  min-height:24px!important;height:24px!important;margin-top:1px!important;
+  padding:0 10px!important;font-size:8px!important;
+ }
+}
+@media(max-width:390px){
+ body.kc-home-screen #app .kc-event-countdown:not([hidden]){top:6px!important;left:10px!important;right:10px!important}
+ body.kc-home-screen #app .kc-countdown-event-details{inset:auto 8px 7px 8px!important;padding:6px 9px!important}
+}
