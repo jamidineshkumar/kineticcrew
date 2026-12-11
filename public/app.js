@@ -1569,11 +1569,14 @@ function home(){
  }).join('')||'<div class="kc-exact-update kc-exact-empty">Crew announcements, polls and rehearsal updates will appear here.</div>';
  const slideMarkup=slides.map((slide,i)=>{
   const image=safeSocialUrl(slide.image||''),hasImage=!!image;
-  return '<article class="kc-home-feature-slide '+(i===0?'is-active ':'')+(hasImage?'has-image ':'no-image ')+(slide.kind==='event'?'kc-slide-event':'kc-slide-empty')+(slide.kind==='event'&&!slide.showCountdown?' kc-slide-no-countdown':'')+'" data-home-slide="'+i+'" data-event-id="'+esc(slide.id||'')+'" data-event-mode="'+esc(slide.mode||'events')+'" data-starts-at="'+esc(slide.startsAt||'')+'" aria-hidden="'+(i===0?'false':'true')+'">'+
+  const isRehearsal=slide.mode==='rehearsals';
+  const hasCountdown=slide.kind==='event'&&slide.showCountdown&&!!slide.startsAt;
+  return '<article class="kc-home-feature-slide '+(i===0?'is-active ':'')+(hasImage?'has-image ':'no-image ')+(slide.kind==='event'?'kc-slide-event':'kc-slide-empty')+(isRehearsal?' kc-slide-rehearsal':' kc-slide-standard-event')+(hasCountdown?' kc-slide-countdown':' kc-slide-no-countdown')+'" data-home-slide="'+i+'" data-event-id="'+esc(slide.id||'')+'" data-event-mode="'+esc(slide.mode||'events')+'" data-starts-at="'+esc(slide.startsAt||'')+'" aria-hidden="'+(i===0?'false':'true')+'">'+
    (hasImage?'<img class="kc-home-feature-image" src="'+esc(image)+'" alt="" aria-hidden="true" loading="eager" decoding="async">':'')+
    '<div class="kc-event-countdown-stage">'+
     '<div class="kc-countdown-watermark" aria-hidden="true">KC</div>'+
     '<div class="kc-event-countdown-content">'+
+     (slide.kind==='event'?'<div class="kc-home-slide-kicker">'+(isRehearsal?'REHEARSAL':'EVENT')+'</div>':'')+
      (slide.kind==='event'&&slide.startsAt?'<div class="kc-event-countdown" data-event-countdown '+(slide.showCountdown?'':'hidden')+'>'+(slide.showCountdown?'<div class="kc-countdown-units"><span><b data-countdown-days>00</b><small>DAYS</small></span><i>:</i><span><b data-countdown-hours>00</b><small>HRS</small></span><i>:</i><span><b data-countdown-minutes>00</b><small>MIN</small></span><i>:</i><span><b data-countdown-seconds>00</b><small>SEC</small></span></div>':'')+'</div>':(slide.kind==='empty'?'<div class="kc-event-countdown is-empty"><strong>NO UPCOMING EVENTS</strong></div>':''))+
      (slide.kind==='event'?'<div class="kc-countdown-event-details"><b>'+esc(slide.title)+'</b>'+(slide.eventDateLabel?'<span>◷ &nbsp;'+esc(slide.eventDateLabel)+'</span>':'')+(slide.location?'<span>⌖ &nbsp;'+esc(slide.location)+'</span>':'')+(slide.description?'<small>'+esc(slide.description)+'</small>':'')+'<span class="kc-home-slide-cta">VIEW EVENT <i>↗</i></span></div>':'')+
     '</div>'+
