@@ -16,7 +16,14 @@
  body.kc-home-screen #app .kc-weather-metrics{gap:4px 5px!important}
  body.kc-home-screen #app .kc-weather-metrics>span{font-size:9px!important;padding:3px 6px!important}
  body.kc-home-screen #app .kc-home-featured{height:258px!important;min-height:258px!important;max-height:258px!important;margin:8px 0 15px!important;border-radius:22px!important}
- body.kc-home-screen #app .kc-countdown-event-details{top:82px!important;left:12px!important;right:12px!important;bottom:12px!important;padding:12px 13px!important;gap:6px!important;border-radius:20px!important}
+ body.kc-home-screen #app .kc-countdown-event-details{
+  position:absolute!important;top:12px!important;left:12px!important;right:12px!important;bottom:12px!important;
+  transform:none!important;translate:none!important;
+  width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  padding:12px 13px!important;gap:6px!important;border-radius:20px!important;
+}
  body.kc-home-screen #app .kc-countdown-event-details h2,body.kc-home-screen #app .kc-countdown-event-details h3{font-size:21px!important;line-height:1.12!important}
  body.kc-home-screen #app .kc-home-bottom-actions{gap:8px!important;margin:0 0 18px!important}
  body.kc-home-screen #app .kc-home-bottom-actions>button{min-height:74px!important;height:74px!important;padding:7px 4px!important;gap:5px!important;border-radius:17px!important}
@@ -31,5 +38,5 @@
 @media(max-width:390px){
  body.kc-home-screen #app .kc-home-greeting-mark{flex-basis:70px!important;width:70px!important;height:70px!important;min-width:70px!important;min-height:70px!important}
  body.kc-home-screen #app .kc-home-featured{height:244px!important;min-height:244px!important;max-height:244px!important}
- body.kc-home-screen #app .kc-countdown-event-details{top:75px!important;left:10px!important;right:10px!important;bottom:10px!important;padding:11px!important}
+ body.kc-home-screen #app .kc-countdown-event-details{top:10px!important;left:10px!important;right:10px!important;bottom:10px!important;transform:none!important;padding:11px!important}
 }
