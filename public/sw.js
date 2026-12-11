@@ -1,5 +1,5 @@
 const BASE=new URL(self.registration.scope).pathname.replace(/\/?$/,'/');
-const CACHE='kinetic-crew-homequick-20261211-front-back-preview1';
+const CACHE='kinetic-crew-shell-20261211-auth-restore1';
 const CORE=['index.html','login.html','styles.css','mobile.css','app.js','config.js','supabase-client.js','manifest.webmanifest','app-version.json','icon.svg','kc-notification-badge.svg'];
 const ASSETS=CORE.map(path=>BASE+path);
 const CDN_CACHE="kinetic-crew-cdn-v1";
@@ -69,7 +69,7 @@ self.addEventListener("install",event=>{
 self.addEventListener("activate",event=>{
   event.waitUntil((async()=>{
     const keys=await caches.keys();
-    await Promise.all(keys.filter(key=>key.startsWith("kinetic-crew-shell-")&&key!==CACHE).map(key=>caches.delete(key)));
+    await Promise.all(keys.filter(key=>(key.startsWith("kinetic-crew-shell-")||key.startsWith("kinetic-crew-homequick-"))&&key!==CACHE).map(key=>caches.delete(key)));
     await self.clients.claim();
   })());
 });
