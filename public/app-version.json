@@ -1,7 +1,7 @@
 {
-  "version": "1.7.27",
-  "updated_at": "2026-12-11T21:24:00+05:30",
-  "release_notes": "Restored the visible event countdown above the compact event details.",
+  "version": "1.7.28",
+  "updated_at": "2026-12-11T21:40:00+05:30",
+  "release_notes": "Updated homepage event banner to cinematic countdown reference styling.",
   "releaseNotes": [
     "Opening the root website now shows the public Kinetic Crew About page on mobile and desktop; the Crew App link opens the member entry flow.",
     "Installed PWA launches directly at /app instead of the public About page.",
@@ -19,6 +19,7 @@
     "Reduced home greeting, weather panel, featured event card, quick-action tiles and section spacing for a more balanced mobile layout.",
     "Corrected the mobile featured event panel: reset inherited vertical transforms and align the event details evenly within the banner.",
     "Compact featured event banner with larger greeting logo.",
-    "Restored the DAYS/HRS/MIN/SEC countdown row in the compact home event banner."
+    "Restored the DAYS/HRS/MIN/SEC countdown row in the compact home event banner.",
+    "Cinematic event banner with prominent live countdown, glass timer panel and outlined join button."
   ]
 }
