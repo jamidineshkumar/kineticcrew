@@ -1,7 +1,7 @@
 {
-  "version": "1.7.21",
-  "updated_at": "2026-12-11T20:45:00+05:30",
-  "release_notes": "Installed Kinetic Crew launches now recover from an older home-screen root URL and route directly to /app; browser visitors continue to see the public About page.",
+  "version": "1.7.22",
+  "updated_at": "2026-12-11T20:55:00+05:30",
+  "release_notes": "Cleaned escaped newline text from the app document and replaced the oversized image splash with a centered KC monogram loader.",
   "releaseNotes": [
     "Opening the root website now shows the public Kinetic Crew About page on mobile and desktop; the Crew App link opens the member entry flow.",
     "Installed PWA launches directly at /app instead of the public About page.",
@@ -9,6 +9,9 @@
     "Kept one install button and removed the duplicate installer injection; the button opens Chrome's native prompt when beforeinstallprompt is available.",
     "If a saved Supabase session stalls during app startup, Kinetic Crew now clears only that device's saved session and returns to sign-in instead of leaving the dashboard stuck.",
     "Installed app launches at the old root URL are redirected to /app while ordinary browser visits to / continue to show the public About page.",
-    "PWA share-target submissions now open /app instead of the public About page."
+    "PWA share-target submissions now open /app instead of the public About page.",
+    "Removed literal backslash-n text accidentally rendered between app document elements.",
+    "Replaced the loading splash image with a fixed-size centered KC monogram so the loader no longer displays an oversized cropped logo.",
+    "Added app.html to the service-worker core cache and refreshed the cache version."
   ]
 }
