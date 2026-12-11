@@ -40,3 +40,67 @@
  body.kc-home-screen #app .kc-home-featured{height:244px!important;min-height:244px!important;max-height:244px!important}
  body.kc-home-screen #app .kc-countdown-event-details{top:10px!important;left:10px!important;right:10px!important;bottom:10px!important;transform:none!important;padding:11px!important}
 }
+
+/* 2026-12-11 HOME PROPORTION FIX: compact event strip, prominent crew mark. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-home-greeting{
+  grid-template-columns:minmax(0,1fr) 100px!important;
+  column-gap:12px!important;align-items:center!important;
+ }
+ body.kc-home-screen #app .kc-home-greeting-mark{
+  width:100px!important;height:100px!important;min-width:100px!important;min-height:100px!important;
+  flex:0 0 100px!important;border-radius:25px!important;
+ }
+ body.kc-home-screen #app .kc-home-greeting-mark .kc-home-greeting-logo{
+  display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+ }
+ body.kc-home-screen #app .kc-home-featured{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:2.35/1!important;margin:10px 0 15px!important;
+  overflow:hidden!important;border-radius:22px!important;
+ }
+ body.kc-home-screen #app .kc-home-featured-track{
+  height:100%!important;min-height:0!important;aspect-ratio:2.35/1!important;
+ }
+ body.kc-home-screen #app .kc-home-feature-slide,
+ body.kc-home-screen #app .kc-home-feature-slide.is-active{
+  height:100%!important;min-height:0!important;aspect-ratio:2.35/1!important;
+ }
+ body.kc-home-screen #app .kc-event-countdown-stage,
+ body.kc-home-screen #app .kc-event-countdown-content{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:0!important;overflow:hidden!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details{
+  position:absolute!important;inset:9px 10px!important;top:9px!important;bottom:9px!important;
+  transform:none!important;translate:none!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:5px!important;
+  width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;
+  padding:9px 12px!important;overflow:hidden!important;border-radius:16px!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>b{
+  font-size:clamp(18px,5vw,22px)!important;line-height:1.08!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>span:not(.kc-home-slide-cta){
+  font-size:10px!important;line-height:1.2!important;
+ }
+ body.kc-home-screen #app .kc-countdown-event-details>small{display:none!important}
+ body.kc-home-screen #app .kc-countdown-event-details .kc-home-slide-cta{
+  min-height:29px!important;height:29px!important;margin-top:1px!important;
+  padding:0 12px!important;font-size:9px!important;
+ }
+ body.kc-home-screen #app .kc-home-featured-dots{right:11px!important;bottom:8px!important}
+}
+@media(max-width:390px){
+ body.kc-home-screen #app .kc-home-greeting{
+  grid-template-columns:minmax(0,1fr) 92px!important;column-gap:8px!important;
+ }
+ body.kc-home-screen #app .kc-home-greeting-mark{
+  width:92px!important;height:92px!important;min-width:92px!important;min-height:92px!important;flex-basis:92px!important;
+ }
+ body.kc-home-screen #app .kc-home-featured,
+ body.kc-home-screen #app .kc-home-featured-track,
+ body.kc-home-screen #app .kc-home-feature-slide,
+ body.kc-home-screen #app .kc-home-feature-slide.is-active{aspect-ratio:2.1/1!important}
+}
