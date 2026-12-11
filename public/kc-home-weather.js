@@ -35,12 +35,13 @@
  const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const render=(host,{type='cloudy',temp='--',condition='Getting your local weather…',place='',feels='',humidity='',wind='',state='loading',message='' }={})=>{
   if(!host||!host.isConnected)return;
-  const extra=[feels?('Feels like '+feels+'°C'):'',humidity?('Humidity '+humidity+'%'):'',wind?('Wind '+wind+' km/h'):''].filter(Boolean).join(' · ');
   const location=place?' · '+place:'';
+  const metrics=[feels?'<span>Feels like <b>'+escapeHTML(feels)+'°</b></span>':'',humidity?'<span>Humidity <b>'+escapeHTML(humidity)+'%</b></span>':'',wind?'<span>Wind <b>'+escapeHTML(wind)+' km/h</b></span>':''].filter(Boolean).join('');
   host.dataset.weatherState=state;
   host.innerHTML='<button class="kc-weather-scene is-'+type+'" type="button" data-kc-weather-refresh aria-label="Refresh local weather" title="Refresh weather">'+scene(type)+'</button>'+
-   '<span class="kc-weather-reading"><strong>'+escapeHTML(temp)+'°C'+(temp!=='--'?'<small class="kc-weather-fahrenheit">'+Math.round(Number(temp)*9/5+32)+'°F</small>':'')+'</strong>'+
-   '<small>'+escapeHTML(condition+location)+'</small><em>'+(extra?escapeHTML(extra):escapeHTML(message||'Using your device location'))+'</em></span>';
+   '<span class="kc-weather-reading"><span class="kc-weather-primary"><strong>'+escapeHTML(temp)+'°C</strong>'+(temp!=='--'?'<small class="kc-weather-fahrenheit">'+Math.round(Number(temp)*9/5+32)+'°F</small>':'')+'</span>'+
+   '<small class="kc-weather-condition">'+escapeHTML(condition+location)+'</small>'+
+   (metrics?'<span class="kc-weather-metrics">'+metrics+'</span>':'<em class="kc-weather-message">'+escapeHTML(message||'Using approximate local weather')+'</em>')+'</span>';
  };
  const getPosition=()=>new Promise((resolve,reject)=>{
   if(!navigator.geolocation){reject(new Error('Device location is unavailable.'));return;}
