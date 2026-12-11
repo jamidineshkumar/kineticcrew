@@ -392,3 +392,8 @@ img.brand-logo{display:block!important;visibility:visible!important;opacity:1!im
 .kc-track-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important;margin-top:12px!important}
 .kc-track-actions button{min-height:46px!important}
 @media(max-width:420px){.kc-track-actions{grid-template-columns:1fr!important}}
+
+/* Keep personal order history available even to crew admins. */
+.kc-wardrobe-order-links{display:flex!important;flex-wrap:wrap!important;gap:9px!important;align-items:center!important;justify-content:flex-end!important}
+.kc-wardrobe-order-links button{min-height:46px!important;flex:1 1 145px!important;white-space:nowrap!important}
+@media(max-width:520px){.kc-wardrobe-order-links{display:grid!important;grid-template-columns:1fr!important;width:100%!important}.kc-wardrobe-order-links button{width:100%!important}}
