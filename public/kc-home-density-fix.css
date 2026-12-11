@@ -346,3 +346,76 @@ body.kc-home-screen #app .kc-slide-no-countdown .kc-event-countdown-content:befo
 @media(prefers-reduced-motion:reduce){
  body.kc-home-screen #app .kc-home-featured *{animation:none!important;transition:none!important}
 }
+
+
+/* Banner variants: timer-led event/rehearsal vs editorial no-countdown slide. */
+body.kc-home-screen #app .kc-event-countdown-content:before{display:none!important;content:none!important}
+body.kc-home-screen #app .kc-home-slide-kicker{
+ display:block!important;position:relative!important;z-index:4!important;
+ color:rgba(255,255,255,.94)!important;
+ font:800 10px/1.2 system-ui,sans-serif!important;letter-spacing:.24em!important;
+ text-transform:uppercase!important;text-align:center!important;
+ text-shadow:0 2px 14px rgba(0,0,0,.6)!important;
+}
+body.kc-home-screen #app .kc-slide-rehearsal .kc-home-slide-kicker{
+ color:#f2c5ff!important;
+}
+body.kc-home-screen #app .kc-slide-standard-event .kc-home-slide-kicker{
+ color:#ffd2b9!important;
+}
+body.kc-home-screen #app .kc-slide-countdown .kc-event-countdown-content{
+ gap:12px!important;
+}
+body.kc-home-screen #app .kc-slide-countdown .kc-countdown-event-details{
+ gap:4px!important;
+}
+body.kc-home-screen #app .kc-slide-countdown .kc-countdown-event-details>small{display:none!important}
+
+/* No-countdown cards intentionally use a separate, image-led composition. */
+body.kc-home-screen #app .kc-slide-no-countdown .kc-event-countdown:not([hidden]){
+ display:none!important;
+}
+body.kc-home-screen #app .kc-slide-no-countdown .kc-event-countdown-stage{
+ align-items:flex-end!important;justify-content:flex-start!important;
+ padding:18px!important;
+}
+body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-watermark{
+ left:auto!important;right:-12px!important;top:10px!important;
+ transform:rotate(-12deg)!important;font-size:clamp(140px,36vw,240px)!important;
+}
+body.kc-home-screen #app .kc-slide-no-countdown .kc-event-countdown-content{
+ width:min(100%,560px)!important;max-width:560px!important;
+ align-items:flex-start!important;justify-content:flex-end!important;
+ gap:9px!important;padding:17px 18px!important;
+ border:1px solid rgba(255,255,255,.22)!important;border-radius:18px!important;
+ background:linear-gradient(115deg,rgba(8,10,16,.83),rgba(23,20,31,.68))!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.10)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(1.08)!important;
+ backdrop-filter:blur(14px) saturate(1.08)!important;text-align:left!important;
+}
+body.kc-home-screen #app .kc-slide-no-countdown .kc-home-slide-kicker{text-align:left!important}
+body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details{
+ align-items:flex-start!important;text-align:left!important;gap:6px!important;
+}
+body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details>b{
+ font-size:clamp(21px,5.4vw,29px)!important;
+}
+body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details>span:not(.kc-home-slide-cta){
+ font-size:10px!important;
+}
+body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details>small{
+ display:-webkit-box!important;-webkit-box-orient:vertical!important;
+ -webkit-line-clamp:2!important;overflow:hidden!important;font-size:9px!important;
+}
+body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details .kc-home-slide-cta{
+ background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.65)!important;
+}
+@media(max-width:700px){
+ body.kc-home-screen #app .kc-slide-countdown .kc-event-countdown-content{gap:9px!important}
+ body.kc-home-screen #app .kc-slide-countdown .kc-home-slide-kicker{font-size:9px!important}
+ body.kc-home-screen #app .kc-slide-no-countdown .kc-event-countdown-stage{padding:12px!important}
+ body.kc-home-screen #app .kc-slide-no-countdown .kc-event-countdown-content{
+  width:100%!important;padding:13px!important;border-radius:15px!important;gap:7px!important;
+ }
+ body.kc-home-screen #app .kc-slide-no-countdown .kc-home-slide-kicker{font-size:9px!important}
+}
