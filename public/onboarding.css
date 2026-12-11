@@ -532,3 +532,7 @@ body.kc-auth-open #kcAuthScreen button:disabled{pointer-events:none!important}
   .kc-welcome-audition{margin-top:8px!important}
   .kc-welcome-footer{margin-top:6px!important}
 }
+
+/* Reliable KC monogram loader: no external logo image, no oversized fallback. */
+.kc-entry-splash{isolation:isolate}
+.kc-splash-monogram{position:relative;z-index:2;display:grid!important;place-items:center!important;flex:0 0 92px!important;width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:28px!important;background:linear-gradient(145deg,#24212c,#101116)!important;color:#f6e9f4!important;font:900 38px/1 system-ui,sans-serif!important;letter-spacing:-4px!important;text-indent:-4px!important;box-shadow:0 0 38px rgba(197,91,255,.22),inset 0 1px rgba(255,255,255,.12)!important;animation:kcLogoPulse 2s ease-in-out infinite!important}
