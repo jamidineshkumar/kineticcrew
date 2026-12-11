@@ -1,7 +1,7 @@
 {
-  "version": "1.7.22",
-  "updated_at": "2026-12-11T20:55:00+05:30",
-  "release_notes": "Cleaned escaped newline text from the app document and replaced the oversized image splash with a centered KC monogram loader.",
+  "version": "1.7.23",
+  "updated_at": "2026-12-11T21:02:00+05:30",
+  "release_notes": "Rebuilt the home weather layout as a dedicated full-width panel with responsive, separate weather metrics.",
   "releaseNotes": [
     "Opening the root website now shows the public Kinetic Crew About page on mobile and desktop; the Crew App link opens the member entry flow.",
     "Installed PWA launches directly at /app instead of the public About page.",
@@ -12,6 +12,8 @@
     "PWA share-target submissions now open /app instead of the public About page.",
     "Removed literal backslash-n text accidentally rendered between app document elements.",
     "Replaced the loading splash image with a fixed-size centered KC monogram so the loader no longer displays an oversized cropped logo.",
-    "Added app.html to the service-worker core cache and refreshed the cache version."
+    "Added app.html to the service-worker core cache and refreshed the cache version.",
+    "Moved weather out of the greeting column into its own full-width panel below the KC greeting and logo.",
+    "Separated temperature, condition/location, feels-like temperature, humidity and wind into responsive aligned elements to prevent awkward line wrapping."
   ]
 }
