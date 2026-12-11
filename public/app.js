@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const client=window.kcSupabase, auth=client&&client.auth, $=s=>document.querySelector(s);
-window.KC_APP_VERSION='1.7.11';
+window.KC_APP_VERSION='1.7.20';
 let kcUpdatePending=false,kcUpdateReloading=false,kcPendingVersion='';
 const KC_UPDATE_GUARD='kc_update_reload_guard_v1';
 function kcReloadAlreadyUsed(version=''){try{return sessionStorage.getItem(KC_UPDATE_GUARD)===String(version||'service-worker');}catch{return new URL(location.href).searchParams.has('kc_refresh');}}
@@ -9,7 +9,7 @@ function kcMarkReloadUsed(version=''){try{sessionStorage.setItem(KC_UPDATE_GUARD
 function kcSafeToReload(){const el=document.activeElement;if(el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable))return false;return !document.querySelector('#modalRoot .modal, #modalRoot [role="dialog"], .kc-modal:not([hidden])');}
 function kcApplyPendingUpdate(){if(!kcUpdatePending||kcUpdateReloading||!kcSafeToReload())return;const url=new URL(location.href);const version=kcPendingVersion||url.searchParams.get('kc_refresh_version')||'pending';if(kcReloadAlreadyUsed(version)){kcUpdatePending=false;return;}kcUpdateReloading=true;kcMarkReloadUsed(version);try{savePageState();}catch{}url.searchParams.set('kc_refresh',String(Date.now()));url.searchParams.set('kc_refresh_version',version);location.replace(url.toString());}
 async function kcCheckAppVersion(){if(!navigator.onLine||kcUpdateReloading)return;try{const response=await fetch(window.kcPath('app-version.json')+'?check='+Date.now(),{cache:'no-store',credentials:'same-origin'});if(!response.ok)return;const data=await response.json();if(data?.version&&data.version!==window.KC_APP_VERSION){if(kcReloadAlreadyUsed(data.version))return;const nextVersion=String(data.version);if(kcPendingVersion!==nextVersion){kcPendingVersion=nextVersion;notice('Kinetic Crew v'+nextVersion+' is ready. Updating now…');}kcUpdatePending=true;kcApplyPendingUpdate();}}catch{}}
-function kcRegisterAutoUpdates(){if(!('serviceWorker'in navigator))return;const hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.register(window.kcPath('sw.js')+'?v=20261130-homequick1',{scope:window.kcPath(''),updateViaCache:'none'}).then(async registration=>{const check=()=>{if(navigator.onLine)registration.update().catch(()=>{});};check();window.addEventListener('focus',check);window.addEventListener('pageshow',check);window.addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kcApplyPendingUpdate();});document.addEventListener('focusout',()=>setTimeout(kcApplyPendingUpdate,250));
+function kcRegisterAutoUpdates(){if(!('serviceWorker'in navigator))return;const hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.register(window.kcPath('sw.js')+'?v=20261211-auth-restore1',{scope:window.kcPath(''),updateViaCache:'none'}).then(async registration=>{const check=()=>{if(navigator.onLine)registration.update().catch(()=>{});};check();window.addEventListener('focus',check);window.addEventListener('pageshow',check);window.addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kcApplyPendingUpdate();});document.addEventListener('focusout',()=>setTimeout(kcApplyPendingUpdate,250));
 setInterval(()=>{if(!document.hidden)kcCheckAppVersion();},5*60*1000);
 }).catch(error=>console.warn('Kinetic Crew service worker registration failed:',error));
 }
@@ -3425,10 +3425,17 @@ async function boot(){
   else if(restoreSavedPage&&saved&&(!saved.userId||saved.userId===(session.user.id||session.user.auth_id)))restorePageScroll(saved);
   else {S.view='overview';S.selectedEvent=null;S.selectedProfileId=null;S.navOpen='overview';paint();savePageState();}
  }catch(e){
-  S.error=e.message||'Could not load your crew.';
+  const bootError=String(e?.message||'Could not load your crew.');
+  if(/Authentication is taking too long/i.test(bootError)){
+   // A saved refresh token can become stuck during browser/PWA restoration.
+   // Clear only this project's local Supabase session and let the member sign in again.
+   try{const projectRef=new URL(window.KC_CONFIG?.supabaseUrl||'').hostname.split('.')[0];if(projectRef)localStorage.removeItem('sb-'+projectRef+'-auth-token');sessionStorage.removeItem('kc_app_session_active_v1');}catch{}
+   const loginUrl=new URL(window.kcPath('login.html'),location.origin);loginUrl.searchParams.set('session','restore-timeout');location.replace(loginUrl.href);return;
+  }
+  S.error=bootError;
   $('#app').innerHTML='<div class="load-error"><div class="emptyicon">!</div><h2>Could not load Kinetic Crew</h2><p>'+esc(S.error)+'</p><div class="load-actions"><button class="primary" id="retryBoot">Try again</button><button class="outline" id="switchAccount">Use another account</button></div></div>';
   $('#retryBoot')?.addEventListener('click',()=>location.reload());
-  $('#switchAccount')?.addEventListener('click',async()=>{try{await auth.signOut();}finally{location.replace(window.kcPath('login.html'));}});
+  $('#switchAccount')?.addEventListener('click',()=>{try{const projectRef=new URL(window.KC_CONFIG?.supabaseUrl||'').hostname.split('.')[0];if(projectRef)localStorage.removeItem('sb-'+projectRef+'-auth-token');sessionStorage.removeItem('kc_app_session_active_v1');}catch{}location.replace(window.kcPath('login.html?session=reset'));});
  }finally{clearTimeout(loadingWatch);}
 }
 
