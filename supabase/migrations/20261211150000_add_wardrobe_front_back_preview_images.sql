@@ -1,0 +1,1 @@
+alter table public.crew_wardrobe_items add column if not exists front_image_url text, add column if not exists back_image_url text;
