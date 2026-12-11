@@ -1,5 +1,5 @@
 const BASE=new URL(self.registration.scope).pathname.replace(/\/?$/,'/');
-const CACHE='kinetic-crew-homequick-20261211-wardrobe-clickfix3';
+const CACHE='kinetic-crew-homequick-20261211-ig-editor1';
 const CORE=['index.html','login.html','styles.css','mobile.css','app.js','config.js','supabase-client.js','manifest.webmanifest','app-version.json','icon.svg','kc-notification-badge.svg'];
 const ASSETS=CORE.map(path=>BASE+path);
 const CDN_CACHE="kinetic-crew-cdn-v1";
