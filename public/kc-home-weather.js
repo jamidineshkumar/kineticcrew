@@ -66,7 +66,7 @@
  const getPlace=async(lat,lon)=>{
   try{
    const url=GEO_URL+'?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&localityLanguage=en';
-   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(10000)});
    if(!response.ok)return '';
    const d=await response.json();
    return d.city||d.locality||d.principalSubdivision||d.localityInfo?.administrative?.[0]?.name||'';
