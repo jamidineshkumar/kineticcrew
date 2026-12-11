@@ -1,0 +1,35 @@
+/* Kinetic Crew home: normalize mobile density after legacy home overrides. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-exact-home{padding:14px 12px calc(125px + env(safe-area-inset-bottom,0px))!important}
+ body.kc-home-screen #app .kc-home-greeting{min-height:0!important;height:auto!important;margin:0 0 9px!important;padding:2px 3px 0!important;gap:8px!important}
+ body.kc-home-screen #app .kc-home-greeting-copy{min-width:0!important}
+ body.kc-home-screen #app .kc-home-greeting h1{margin:0!important;font-size:clamp(27px,7.1vw,32px)!important;line-height:1.02!important;letter-spacing:-.055em!important}
+ body.kc-home-screen #app .kc-home-greeting-mark{flex:0 0 76px!important;width:76px!important;height:76px!important;min-width:76px!important;min-height:76px!important;margin:0!important;align-self:center!important;border-radius:21px!important}
+ body.kc-home-screen #app .kc-home-greeting-mark .kc-home-greeting-logo{width:100%!important;height:100%!important;object-fit:contain!important}
+ body.kc-home-screen #app .kc-home-weather-panel{margin:0 0 13px!important;padding:10px 12px!important;border-radius:17px!important}
+ body.kc-home-screen #app .kc-home-weather{min-height:60px!important;gap:10px!important}
+ body.kc-home-screen #app .kc-weather-scene{flex:0 0 58px!important;width:58px!important;min-width:58px!important;height:58px!important}
+ body.kc-home-screen #app .kc-weather-reading{gap:4px!important}
+ body.kc-home-screen #app .kc-weather-reading strong{font-size:24px!important}
+ body.kc-home-screen #app .kc-weather-reading .kc-weather-fahrenheit{font-size:12px!important}
+ body.kc-home-screen #app .kc-weather-reading .kc-weather-condition{font-size:11px!important;line-height:1.25!important}
+ body.kc-home-screen #app .kc-weather-metrics{gap:4px 5px!important}
+ body.kc-home-screen #app .kc-weather-metrics>span{font-size:9px!important;padding:3px 6px!important}
+ body.kc-home-screen #app .kc-home-featured{height:258px!important;min-height:258px!important;max-height:258px!important;margin:8px 0 15px!important;border-radius:22px!important}
+ body.kc-home-screen #app .kc-countdown-event-details{top:82px!important;left:12px!important;right:12px!important;bottom:12px!important;padding:12px 13px!important;gap:6px!important;border-radius:20px!important}
+ body.kc-home-screen #app .kc-countdown-event-details h2,body.kc-home-screen #app .kc-countdown-event-details h3{font-size:21px!important;line-height:1.12!important}
+ body.kc-home-screen #app .kc-home-bottom-actions{gap:8px!important;margin:0 0 18px!important}
+ body.kc-home-screen #app .kc-home-bottom-actions>button{min-height:74px!important;height:74px!important;padding:7px 4px!important;gap:5px!important;border-radius:17px!important}
+ body.kc-home-screen #app .kc-home-bottom-actions>button>span{width:30px!important;height:30px!important;flex-basis:30px!important}
+ body.kc-home-screen #app .kc-home-bottom-actions>button>span svg{width:20px!important;height:20px!important}
+ body.kc-home-screen #app .kc-home-bottom-actions>button>b{font-size:9px!important}
+ body.kc-home-screen #app .kc-home-reference-section{margin:0 0 18px!important}
+ body.kc-home-screen #app .kc-home-reference-section-head{margin-bottom:10px!important}
+ body.kc-home-screen #app .kc-home-reference-section-head h2{font-size:16px!important}
+ body.kc-home-screen #app .kc-home-reference-section-head button{font-size:10px!important}
+}
+@media(max-width:390px){
+ body.kc-home-screen #app .kc-home-greeting-mark{flex-basis:70px!important;width:70px!important;height:70px!important;min-width:70px!important;min-height:70px!important}
+ body.kc-home-screen #app .kc-home-featured{height:244px!important;min-height:244px!important;max-height:244px!important}
+ body.kc-home-screen #app .kc-countdown-event-details{top:75px!important;left:10px!important;right:10px!important;bottom:10px!important;padding:11px!important}
+}
