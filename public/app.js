@@ -3139,20 +3139,11 @@ async function performCrewSignOut(){
 $('#logout').addEventListener('click',performCrewSignOut);
 document.addEventListener('click',event=>{if(event.target.closest('[data-kc-signout]'))performCrewSignOut();});
 
-document.addEventListener('click',async event=>{
- const rewardsTab=event.target.closest('[data-kc-rewards-tab]');if(rewardsTab){setKCRewardsAdminTab(rewardsTab.dataset.kcRewardsTab);return;}
+document.addEventListener('click',event=>{
+ const rewardsTab=event.target.closest('[data-kc-rewards-tab]');
+ if(rewardsTab){setKCRewardsAdminTab(rewardsTab.dataset.kcRewardsTab);return;}
  const retry=event.target.closest('[data-kc-connect-retry]');
- if(retry){loadKCConnectDashboard();return;}
- const copy=event.target.closest('[data-kc-connect-copy]');
- const share=event.target.closest('[data-kc-connect-share]');
- const button=copy||share;if(!button)return;
- const url=button.dataset.url||'';if(!url)return;
- try{
-  if(share&&navigator.share){await navigator.share({title:'Join Kinetic Crew · KC Connect',text:'Come be part of Kinetic Crew. Use my personal invite link:',url});return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(url);
-  else{const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();if(!document.execCommand('copy'))throw Error('Copy is not available on this device.');field.remove();}
-  notice(copy?'Referral link copied.':'Invite link copied. Share it with your friends.');
- }catch(error){if(error.name!=='AbortError')notice(error.message||'Could not share the referral link.');}
+ if(retry)loadKCConnectDashboard();
 });
 
 
