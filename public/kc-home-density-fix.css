@@ -419,3 +419,21 @@ body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details .kc-
  }
  body.kc-home-screen #app .kc-slide-no-countdown .kc-home-slide-kicker{font-size:9px!important}
 }
+
+
+/* 2026-12-21 MOBILE HOME REPAIR: compact featured card and reserve space above the floating dock. */
+@media(max-width:900px){
+ body.kc-home-screen #app .kc-home-featured{display:block!important;position:relative!important;width:100%!important;height:300px!important;min-height:300px!important;max-height:300px!important;aspect-ratio:auto!important;margin:10px 0 15px!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important}
+ body.kc-home-screen #app .kc-home-featured-track{position:relative!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important}
+ body.kc-home-screen #app .kc-home-feature-slide,body.kc-home-screen #app .kc-home-feature-slide.is-active{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important}
+ body.kc-home-screen #app .kc-event-countdown-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;padding:12px!important;box-sizing:border-box!important;align-items:flex-end!important;justify-content:flex-start!important;overflow:hidden!important}
+ body.kc-home-screen #app .kc-slide-no-countdown .kc-event-countdown-content{width:100%!important;max-width:100%!important;min-width:0!important;padding:13px 14px!important;gap:7px!important;border-radius:16px!important;box-sizing:border-box!important}
+ body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details{gap:5px!important;min-width:0!important;width:100%!important}
+ body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details>b{font-size:clamp(20px,5.3vw,25px)!important;line-height:1.08!important}
+ body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details>span:not(.kc-home-slide-cta){font-size:10px!important;line-height:1.25!important}
+ body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details>small{-webkit-line-clamp:2!important;font-size:9px!important;line-height:1.3!important}
+ body.kc-home-screen #app .kc-slide-no-countdown .kc-countdown-event-details .kc-home-slide-cta{min-height:34px!important;height:34px!important;padding:0 16px!important;font-size:10px!important}
+ body.kc-home-screen #app .kc-exact-home{padding-bottom:calc(185px + env(safe-area-inset-bottom,0px))!important}
+ body.kc-home-screen #app .kc-home-latest-section{margin-bottom:26px!important;scroll-margin-bottom:180px!important}
+}
+@media(max-width:390px){body.kc-home-screen #app .kc-home-featured{height:280px!important;min-height:280px!important;max-height:280px!important}body.kc-home-screen #app .kc-exact-home{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}
