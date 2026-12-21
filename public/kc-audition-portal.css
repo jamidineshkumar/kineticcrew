@@ -10,3 +10,23 @@ body.ka-body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(126,83,1
 @media(max-width:680px){.ka-shell{width:min(100% - 22px,1120px);padding-top:10px}.ka-grid{grid-template-columns:1fr}.ka-hero{padding:21px}.ka-status-grid{grid-template-columns:1fr}.ka-panel{padding:15px}}
 
 html[data-theme='light'] body.ka-body{--ka-bg:#f3f2f6;--ka-panel:rgba(255,255,255,.78);--ka-line:rgba(32,28,42,.12);--ka-text:#211e29;--ka-muted:#6f6b79;background:radial-gradient(ellipse at 12% 0%,rgba(126,83,185,.13),transparent 38%),#f3f2f6;color:var(--ka-text)}html[data-theme='light'] .ka-event,html[data-theme='light'] .ka-review{background:rgba(255,255,255,.75)}html[data-theme='light'] .ka-menu-card{background:#f7f6fa;color:#211e29}html[data-theme='light'] .ka-menu-item{color:#211e29}html[data-theme='light'] .ka-dock{background:rgba(255,255,255,.9)}html[data-theme='light'] .ka-dock button{color:#625e6b}html[data-theme='light'] .ka-dock button.active{color:#211e29}html[data-theme='light'] .ka-event p,html[data-theme='light'] .ka-announcement p{color:#514d59}
+/* Audition Management: compact applicant index and focused detail sheet */
+.ka-applications-panel{min-width:0}
+.ka-search{display:flex;align-items:center;gap:10px;margin:0 0 13px;padding:0 14px;min-height:48px;border:1px solid var(--ka-line);border-radius:15px;background:rgba(0,0,0,.18);color:var(--ka-muted)}
+.ka-search span{font-size:22px}.ka-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ka-text);font:inherit;font-size:13px}
+.ka-app-list{display:grid;gap:9px}
+.ka-app-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1px solid var(--ka-line);border-radius:17px;background:rgba(255,255,255,.045);color:var(--ka-text);text-align:left;cursor:pointer;transition:border-color .18s,background .18s}
+.ka-app-row:hover,.ka-app-row:focus-visible{border-color:rgba(233,161,126,.55);background:rgba(233,161,126,.09);outline:none}
+.ka-app-main,.ka-app-side{display:grid;gap:5px;min-width:0}.ka-app-main strong{font-size:15px;overflow-wrap:anywhere}.ka-app-main small,.ka-app-side small{font-size:11px;color:var(--ka-muted);overflow-wrap:anywhere}
+.ka-app-side{justify-items:end;text-align:right}.ka-open-hint{font-size:11px;color:var(--ka-accent);font-weight:800}
+.ka-detail-backdrop{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.76);backdrop-filter:blur(12px);display:flex;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
+.ka-detail-sheet{width:min(100%,760px);max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--ka-line);border-radius:24px;background:#111119;box-shadow:0 28px 100px rgba(0,0,0,.65);padding:12px}
+.ka-detail-top{position:sticky;top:-12px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 12px;background:#111119;color:var(--ka-text)}
+.ka-detail-sheet>.ka-panel{box-shadow:none}
+.ka-detail-sheet .ka-row{align-items:stretch}
+.ka-detail-sheet .ka-action{flex:1;min-width:140px}
+.ka-app-row[hidden]{display:none!important}
+html[data-theme='light'] .ka-search{background:rgba(255,255,255,.72)}
+html[data-theme='light'] .ka-app-row{background:rgba(255,255,255,.72);color:#211e29}
+html[data-theme='light'] .ka-detail-sheet,html[data-theme='light'] .ka-detail-top{background:#f7f6fa;color:#211e29}
+@media(max-width:520px){.ka-app-row{align-items:flex-start}.ka-app-side{max-width:42%}.ka-app-side .ka-chip{white-space:normal;text-align:center}.ka-detail-backdrop{padding:0}.ka-detail-sheet{max-height:94dvh;border-radius:22px 22px 0 0;padding:10px}.ka-detail-sheet .ka-row{flex-direction:column}.ka-detail-sheet .ka-action{width:100%}}
