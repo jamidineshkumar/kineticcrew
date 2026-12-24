@@ -9,7 +9,7 @@ function setNotice(t,e){state.notice=t;state.error=!!e;render();}
 function details(a){const entries=Object.entries(a.application_data||{});return entries.length?'<div class="ka-announcement"><b>Application details</b><div style="display:grid;gap:7px;margin-top:9px">'+entries.map(([k,v])=>'<div><small class="ka-muted">'+esc(k.replaceAll('_',' '))+'</small><div>'+esc(typeof v==='object'?JSON.stringify(v):v)+'</div></div>').join('')+'</div></div>':'';}
 function video(a){if(!a.video_url)return '<div class="ka-empty">No audition video link submitted.</div>';return '<a class="ka-action" href="audition-video.html?id='+encodeURIComponent(a.id)+'" style="display:flex;justify-content:center;align-items:center;text-decoration:none;text-align:center;min-height:58px">▶ View audition video</a><p class="ka-muted" style="font-size:11px;margin:0">Opens the submitted video in a dedicated player page.</p>';}
 function detailCard(a){
- const initialReview=false;
+ const initialReview=['submitted','audition_invited','credentials_sent','under_review','review_disagreement'].includes(a.application_status);
  const videoReview=['audition_video_submitted','final_review','final_review_disagreement'].includes(a.application_status);
  const cleanup=a.application_status==='rejected'&&!!a.auth_id;
  const directReferralSelected=a.application_status==='selected'&&!!String(a.application_data?.referralCode||'').trim();
@@ -20,11 +20,12 @@ function detailCard(a){
   const finalPresidentStatus=a.audition_president_decision||'Pending';
   return '<article class="ka-panel"><div class="ka-row"><div><div class="ka-eyebrow">APPLICATION · '+esc(date(a.created_at))+'</div><h2 style="margin:7px 0 4px">'+esc(a.name)+'</h2><div class="ka-muted" style="font-size:12px">'+esc(a.email)+'</div></div></div>'+
   '<div class="ka-status-grid"><div class="ka-review"><b>Application Status</b>'+chip(applicationStatus)+'</div></div>'+
-  details(a)+(videoReview?'<div class="ka-status-grid"><div class="ka-review"><b>Audition Admin Decision</b>'+chip(finalAdminStatus)+'</div><div class="ka-review"><b>Audition President Decision</b>'+chip(finalPresidentStatus)+'</div></div>':'')+
+  details(a)+(initialReview?'<div style="margin-top:16px;border-top:1px solid var(--ka-line);padding-top:14px"><div class="ka-row"><b>'+(state.role==='admin'?'Initial Admin Review':'Initial President Review')+'</b></div><div class="ka-row" style="margin-top:12px;flex-wrap:wrap"><button class="ka-action" data-review="'+esc(a.id)+'" data-decision="accept">Accept application</button><button class="ka-action secondary" data-review="'+esc(a.id)+'" data-decision="reject">Reject application</button></div><p class="ka-muted" style="font-size:11px">Either reviewer can accept to unlock the audition stage. Both must reject to close the application.</p></div>':'')+(videoReview?'<div class="ka-status-grid"><div class="ka-review"><b>Audition Admin Decision</b>'+chip(finalAdminStatus)+'</div><div class="ka-review"><b>Audition President Decision</b>'+chip(finalPresidentStatus)+'</div></div>':'')+
  (a.video_url?'<div style="display:grid;gap:10px;margin-top:14px"><b>Submitted Audition Video</b>'+video(a)+'</div>':'')+
  
  
  (videoReview?'<div style="margin-top:16px;border-top:1px solid var(--ka-line);padding-top:14px"><div class="ka-row"><b>'+(state.role==='admin'?'Audition Admin Review':'Audition President Review')+'</b></div><div class="ka-row" style="margin-top:12px"><button class="ka-action" data-video-review="'+esc(a.id)+'" data-decision="accept">Select applicant</button><button class="ka-action secondary" data-video-review="'+esc(a.id)+'" data-decision="reject">Reject audition</button></div><p class="ka-muted" style="font-size:11px">Both approvals are required for Member access.</p></div>':'')+
+ (['audition_invited','credentials_sent'].includes(a.application_status)&&!directReferralSelected?'<div style="margin-top:12px"><button class="ka-action secondary" data-send-invitation="'+esc(a.id)+'">Resend Audition Portal credentials</button></div>':'')+(!['selected','rejected'].includes(a.application_status)?'<div style="margin-top:12px"><button class="ka-action secondary" data-resend-tracking="'+esc(a.id)+'">Resend application tracking link</button></div>':'')+
  (a.application_status==='selected'?(directReferralSelected?'<div class="ka-notice" style="margin-top:16px">Direct referral selection complete. Member access was activated automatically and the welcome email was sent to the applicant.</div>':'<div style="margin-top:16px"><button class="ka-action secondary" data-send-selection="'+esc(a.id)+'">Send / retry final Member access email</button></div>'):'')+
  (cleanup?'<div style="margin-top:16px"><button class="ka-action secondary" data-cleanup="'+esc(a.id)+'">Retry rejected-account cleanup</button></div>':'')+
  '<div style="margin-top:16px;border-top:1px solid var(--ka-line);padding-top:14px;display:grid;gap:9px"><button class="ka-action secondary" data-incorrect-details="'+esc(a.id)+'" style="border-color:#b96b55;color:#ffb19e">Incorrect details — Reject &amp; delete</button><small class="ka-muted">Emails the applicant with the reason and reapplication link, then removes their application data and audition video.</small><button class="ka-action secondary" data-delete-application="'+esc(a.id)+'" style="border-color:#a44;color:#f1a4a4">Delete Application &amp; All Data</button></div>'+'</article>';
@@ -87,6 +88,17 @@ async function invitationErrorMessage(error){
   try{const response=error?.context;if(response&&typeof response.clone==='function'){const body=await response.clone().json();if(body?.error)message=body.error;}}catch{}
   return message;
 }
+async function resendTrackingLink(id){
+ const button=document.querySelector('[data-resend-tracking="'+CSS.escape(String(id))+'"]');
+ if(!confirm('Send a new private application tracking link to the applicant email on file? The previous tracking link will stop working.'))return;
+ if(button)button.disabled=true;
+ try{
+  const {data,error}=await client.functions.invoke('admin-resend-audition-tracking-link',{body:{applicationId:id}});
+  if(error)throw new Error(await invitationErrorMessage(error));
+  if(data?.error)throw new Error(data.error);
+  setNotice('A new private application tracking link was emailed to '+(data?.email||'the applicant')+'. The previous link is no longer valid.',false);
+ }finally{if(button&&button.isConnected)button.disabled=false;}
+}
 async function sendInvitation(id){
   const {data,error}=await client.functions.invoke('send-audition-invitation',{body:{applicationId:id,resend:true}});
   if(error)throw new Error(await invitationErrorMessage(error));if(data?.error)throw new Error(data.error);
@@ -110,9 +122,10 @@ document.addEventListener('click',async e=>{
  const openApp=e.target.closest('[data-open-app]');
  if(openApp){state.selectedId=openApp.dataset.openApp;render();return;}
  if(e.target.closest('[data-close-detail]')||e.target.id==='appDetailModal'){state.selectedId=null;render();return;}
- const send=e.target.closest('[data-send]'),incorrect=e.target.closest('[data-incorrect-details]'),reviewButton=e.target.closest('[data-review]'),videoReview=e.target.closest('[data-video-review]'),invitation=e.target.closest('[data-send-invitation]'),selection=e.target.closest('[data-send-selection]'),clean=e.target.closest('[data-cleanup]'),deleteApp=e.target.closest('[data-delete-application]');
+ const send=e.target.closest('[data-send]'),resendTracking=e.target.closest('[data-resend-tracking]'),incorrect=e.target.closest('[data-incorrect-details]'),reviewButton=e.target.closest('[data-review]'),videoReview=e.target.closest('[data-video-review]'),invitation=e.target.closest('[data-send-invitation]'),selection=e.target.closest('[data-send-selection]'),clean=e.target.closest('[data-cleanup]'),deleteApp=e.target.closest('[data-delete-application]');
  try{
   if(send){send.disabled=true;await sendCredentials(send.dataset.send);}
+  else if(resendTracking){resendTracking.disabled=true;await resendTrackingLink(resendTracking.dataset.resendTracking);}
   else if(incorrect){incorrect.disabled=true;await deleteApplication(incorrect.dataset.incorrectDetails,true);}
   else if(reviewButton){reviewButton.disabled=true;await review(reviewButton.dataset.review,reviewButton.dataset.decision);}
   else if(videoReview){videoReview.disabled=true;await reviewVideo(videoReview.dataset.videoReview,videoReview.dataset.decision);}
