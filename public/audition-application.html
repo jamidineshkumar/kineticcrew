@@ -48,7 +48,7 @@ h1{letter-spacing:-.045em}
 <script>
 (()=>{'use strict';
 const db=window.kcSupabase,form=document.getElementById('applicationForm'),submit=document.getElementById('submitBtn'),status=document.getElementById('status');
-let pendingEmail=null;
+let pendingEmail=null;let pendingReferralId='';
 const $=id=>document.getElementById(id);
 const referralBanner=$('kcReferralApplied');
 const initialReferralCode=(()=>{let saved='';try{saved=sessionStorage.getItem('kc_referral_code')||'';}catch{}return (new URLSearchParams(location.search).get('ref')||saved||'').trim().toUpperCase();})();
@@ -88,11 +88,12 @@ async function activateReferral(applicationId){
  $('successView').querySelector('p.sub').textContent='Your referral has been verified. You are now a Kinetic Crew member. Your login credentials and welcome email have been sent to your personal email address. No audition video is required.';
  $('reference').textContent='Kinetic Crew member · '+(data.username||'Membership activated');
  $('successView').querySelector('.hint').textContent='Check your inbox for your username and temporary password. You will be asked to change your password when you first sign in.';
- try{sessionStorage.removeItem('kc_audition_pending_email');sessionStorage.removeItem('kc_referral_code');}catch{}
+ try{sessionStorage.removeItem('kc_audition_pending_email');sessionStorage.removeItem('kc_audition_pending_referral');sessionStorage.removeItem('kc_referral_code');}catch{}
  return data;
 }
-try{const saved=JSON.parse(sessionStorage.getItem('kc_audition_pending_email')||'null');if(saved?.id&&saved?.token)pendingEmail=saved;}catch{}
-if(pendingEmail){show('Your application is already saved. Retry sending your private tracking email.',true);const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.textContent='Retry tracking email';retry.style.marginTop='10px';retry.addEventListener('click',async()=>{retry.disabled=true;try{await sendTrackingEmail();}catch(e){show(e.message,true);retry.disabled=false;}});$('status').after(retry);}
+try{const saved=JSON.parse(sessionStorage.getItem('kc_audition_pending_email')||'null');if(saved?.id&&saved?.token)pendingEmail=saved;pendingReferralId=sessionStorage.getItem('kc_audition_pending_referral')||'';}catch{}
+if(pendingReferralId&&!pendingEmail){show('Your referral application is saved. Retry activating your Kinetic Crew membership.',true);const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.textContent='Retry membership activation';retry.style.marginTop='10px';retry.addEventListener('click',async()=>{retry.disabled=true;try{await activateReferral(pendingReferralId);}catch(e){show(e.message,true);retry.disabled=false;}});$('status').after(retry);}
+else if(pendingEmail){show('Your application is already saved. Retry sending your private tracking email.',true);const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.textContent='Retry tracking email';retry.style.marginTop='10px';retry.addEventListener('click',async()=>{retry.disabled=true;try{await sendTrackingEmail();}catch(e){show(e.message,true);retry.disabled=false;}});$('status').after(retry);}
 form.addEventListener('submit',async event=>{
  event.preventDefault();status.hidden=true;
  const phone=$('phone').value.trim();
@@ -132,6 +133,7 @@ form.addEventListener('submit',async event=>{
    console.warn('Admin audition push notification failed without affecting application submission:',pushError);
   }
   if(!verifiedReferralCode){try{sessionStorage.setItem('kc_audition_pending_email',JSON.stringify(pendingEmail));}catch{}}
+  else{pendingReferralId=data.application_id;try{sessionStorage.setItem('kc_audition_pending_referral',pendingReferralId);}catch{}}
   if(verifiedReferralCode){
    submit.textContent='Activating your Kinetic Crew membership…';
    await activateReferral(data.application_id);
