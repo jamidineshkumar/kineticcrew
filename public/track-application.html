@@ -42,6 +42,6 @@ async function load(){
  try{const {data,error}=await db.rpc('crew_audition_track_status',{p_token:token});if(error)throw error;if(!data?.ok||!data.application){root.innerHTML='<h1>Link unavailable</h1><p class="error">'+esc(data?.message||'This tracking link is invalid or no longer available.')+'</p>';return;}render(data.application);}
  catch(error){root.innerHTML='<h1>Could not load application</h1><p class="error">'+esc(error.message||'Check your connection and retry.')+'</p><button class="btn" id="retry">Retry</button>';document.getElementById('retry')?.addEventListener('click',load);}
 }
-load();setInterval(()=>{if(document.visibilityState==='visible')load();},20000);
+load();setInterval(()=>{if(document.visibilityState==='visible'&&!document.querySelector('input:focus'))load();},20000);
 })();
 </script></body></html>
