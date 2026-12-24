@@ -131,7 +131,7 @@ form.addEventListener('submit',async event=>{
   } catch(pushError) {
    console.warn('Admin audition push notification failed without affecting application submission:',pushError);
   }
-  try{sessionStorage.setItem('kc_audition_pending_email',JSON.stringify(pendingEmail));}catch{}
+  if(!verifiedReferralCode){try{sessionStorage.setItem('kc_audition_pending_email',JSON.stringify(pendingEmail));}catch{}}
   if(verifiedReferralCode){
    submit.textContent='Activating your Kinetic Crew membership…';
    await activateReferral(data.application_id);
