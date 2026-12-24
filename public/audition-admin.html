@@ -20,7 +20,7 @@ function detailCard(a){
   const finalPresidentStatus=a.audition_president_decision||'Pending';
   return '<article class="ka-panel"><div class="ka-row"><div><div class="ka-eyebrow">APPLICATION · '+esc(date(a.created_at))+'</div><h2 style="margin:7px 0 4px">'+esc(a.name)+'</h2><div class="ka-muted" style="font-size:12px">'+esc(a.email)+'</div></div></div>'+
   '<div class="ka-status-grid"><div class="ka-review"><b>Application Status</b>'+chip(applicationStatus)+'</div></div>'+
-  details(a)+'(videoReview?'<div class="ka-status-grid"><div class="ka-review"><b>Audition Admin Decision</b>'+chip(finalAdminStatus)+'</div><div class="ka-review"><b>Audition President Decision</b>'+chip(finalPresidentStatus)+'</div></div>':'')+
+  details(a)+(videoReview?'<div class="ka-status-grid"><div class="ka-review"><b>Audition Admin Decision</b>'+chip(finalAdminStatus)+'</div><div class="ka-review"><b>Audition President Decision</b>'+chip(finalPresidentStatus)+'</div></div>':'')+
  (a.video_url?'<div style="display:grid;gap:10px;margin-top:14px"><b>Submitted Audition Video</b>'+video(a)+'</div>':'')+
  
  
