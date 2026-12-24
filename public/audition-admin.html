@@ -49,6 +49,27 @@ const withTimeout=(promise,label,ms=15000)=>Promise.race([promise,new Promise((_
 // Do not auto-send invitations during page load. The initial decision must be accepted
 // independently by both Admin and President; invitation delivery is an explicit action
 // after the application reaches audition_invited.
+
+// Provision invitations only for applications already accepted by BOTH initial reviewers.
+// This is independent of the audition video: the video is submitted later in the portal.
+const pendingInvitations=state.apps.filter(a=>a.application_status==='audition_invited'&&!a.auth_id);
+for(const applicant of pendingInvitations){
+ try{
+  const {data:mail,error:mailError}=await client.functions.invoke('send-audition-invitation',{body:{applicationId:applicant.id,resend:true}});
+  if(mailError)throw new Error(await invitationErrorMessage(mailError));
+  if(mail?.error)throw new Error(mail.error);
+  state.notice='Application approved. Audition invitation sent to '+applicant.email+'.';
+  state.error=false;
+ }catch(invitationError){
+  state.notice='Application approval is saved, but the audition invitation is still pending: '+(invitationError.message||'Email delivery failed. Use Send / retry audition invitation.');
+  state.error=true;
+ }
+}
+if(pendingInvitations.length) {
+ const {data:latest}=await client.rpc('crew_audition_list_applications',{});
+ if(Array.isArray(latest))state.apps=latest;
+ render();
+}
 }catch(error){console.error('Audition Management load failed:',error);root.innerHTML='<section class="ka-panel"><div class="ka-error" role="alert">'+esc(error.message||'Could not load audition applications.')+'</div><p class="ka-muted">Your applications have not been changed. Retry the connection to load them.</p><button class="ka-action" id="retryLoad">Retry loading applications ↻</button></section>';}finally{refreshButtons.forEach(b=>b.disabled=false);}}
 async function sendCredentials(id){const a=state.apps.find(x=>String(x.id)===String(id));if(!a)return;const password=rand(8),username='aud'+rand(5).toLowerCase();const {error}=await client.rpc('crew_audition_prepare_credentials',{p_application_id:id,p_username:username,p_temporary_password:password});if(error)throw error;state.last={email:a.email,name:a.name,username,password};state.notice='Temporary credentials generated. Open the email draft and tap Send.';state.error=false;const {data}=await client.rpc('crew_audition_list_applications',{});state.apps=Array.isArray(data)?data:state.apps;render();}
 function openDraft(){const c=state.last;if(!c)return;const link=new URL('login.html',location.href);link.searchParams.set('audition','credentials-sent');link.searchParams.set('username',c.username);link.searchParams.set('email',c.email);const subject='Your Kinetic Crew audition login details';const body='Hello '+c.name+',\n\nYour Kinetic Crew Audition Portal access is ready.\n\nUsername: '+c.username+'\nTemporary password: '+c.password+'\n\nOpen Kinetic Crew and choose Sign In. Enter this username and temporary password. Do not choose Sign Up; the applicant will be routed directly to the Audition Portal.\n\n'+link.href+'\n\nKinetic Crew';location.href='mailto:'+encodeURIComponent(c.email)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);}
