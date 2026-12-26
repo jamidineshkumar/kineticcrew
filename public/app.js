@@ -1965,7 +1965,22 @@ function kcNsStudioClick(event){
  if(event.target.closest('[data-ns-delete]')){action(kcNsDelete).catch(error=>notice(error.message||'Could not delete template.'));return;}
  if(event.target.closest('[data-ns-apply]')){try{kcNsApply();}catch(error){notice(error.message||'Could not apply design.')}return;}
 }
-function kcNsStudioChange(event){const field=event.target.closest('[data-ns-field]');if(!field)return;const block=kcNotificationStudioBlocks.find(b=>b.id===field.dataset.nsId);if(!block)return;block[field.dataset.nsField]=field.value;kcNsRender();}
+function kcNsRenderPreview(){
+ const preview=$('#kcNsPreview');if(!preview)return;
+ const title=kcNotificationStudioBlocks.find(b=>b.type==='heading')?.content||'Your notification preview';
+ preview.innerHTML='<div class="kc-ns-preview-top">KINETIC CREW <span>now</span></div><h3>'+kcNsEscape(title)+'</h3>'+kcNotificationStudioBlocks.map(block=>{
+  const content=kcNsEscape(block.content||'');
+  if(block.type==='divider')return '<hr>';
+  if(block.type==='image'&&/^https:\/\//i.test(block.content||''))return '<img src="'+kcNsEscape(block.content)+'" alt="Notification artwork">';
+  if(block.type==='button')return '<div class="kc-ns-preview-button">'+content+' ↗</div>';
+  if(block.type==='event'||block.type==='rehearsal')return '<div class="kc-ns-preview-card"><b>'+(block.type==='event'?'◷ Event':'♧ Rehearsal')+'</b><span>'+content+'</span></div>';
+  if(block.type==='link')return '<p class="kc-ns-preview-link">↗ '+content+'</p>';
+  if(block.type==='heading')return '';
+  if(block.type==='countdown')return '<div class="kc-ns-preview-countdown">◷ '+content+'</div>';
+  return '<p>'+content+'</p>';
+ }).join('')||'<p>Add blocks to see your design.</p>';
+}
+function kcNsStudioChange(event){const field=event.target.closest('[data-ns-field]');if(!field)return;const block=kcNotificationStudioBlocks.find(b=>b.id===field.dataset.nsId);if(!block)return;block[field.dataset.nsField]=field.value;kcNsRenderPreview();}
 function kcNsStudioDragStart(event){
  const palette=event.target.closest('[data-ns-palette]'),block=event.target.closest('[data-ns-block]');
  if(palette){kcNotificationStudioDragged='new:'+palette.dataset.nsPalette;event.dataTransfer?.setData('text/plain',kcNotificationStudioDragged);if(event.dataTransfer)event.dataTransfer.effectAllowed='copy';return;}
