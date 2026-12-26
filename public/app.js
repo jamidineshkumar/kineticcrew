@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const client=window.kcSupabase, auth=client&&client.auth, $=s=>document.querySelector(s);
-window.KC_APP_VERSION='1.7.22';
+window.KC_APP_VERSION='1.7.30';
 let kcUpdatePending=false,kcUpdateReloading=false,kcPendingVersion='';
 const KC_UPDATE_GUARD='kc_update_reload_guard_v1';
 function kcReloadAlreadyUsed(version=''){try{return sessionStorage.getItem(KC_UPDATE_GUARD)===String(version||'service-worker');}catch{return new URL(location.href).searchParams.has('kc_refresh');}}
@@ -1871,8 +1871,133 @@ function birthdayFunctionError(error){
  if(response&&typeof response.clone==="function")return response.clone().json().then(data=>data?.error||error.message||"Birthday request failed.").catch(()=>error.message||"Birthday request failed.");
  return Promise.resolve(error?.message||"Birthday request failed.");
 }
-function customAlertsPage(){if(!admin())return empty('Admin access required','Only Admins and Super Admins can send custom app alerts.');return welcome('Custom App Alerts','Send now or schedule a push notification for a specific date and time. Alerts are not saved as announcements or added to the in-app feed.')+'<div class="kc-custom-alert-layout"><section class="surface kc-custom-alert-composer"><div class="kc-custom-alert-heading"><span class="kc-custom-alert-icon">♧</span><div><small>ADMIN CONTROL · NOTIFICATION ONLY</small><h2>Compose alert</h2><p>Send a phone notification immediately or schedule it for later. It will not create an announcement or activity-feed post.</p></div></div><form id="customAlertForm"><label class="field">Alert title<input name="title" maxlength="120" required placeholder="Important crew alert"></label><label class="field">Message<textarea name="body" rows="4" maxlength="1000" required placeholder="Write the notification message…"></textarea></label><section class="kc-alert-image-picker" id="kcAlertImageDrop"><div class="kc-alert-image-copy"><b>Attach an image</b><small>Paste an image, drop it here, or choose from your gallery · JPG, PNG, WebP or GIF · up to 5 MB</small></div><input id="kcAlertImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><button type="button" class="kc-alert-image-button" data-alert-image-choose>＋ Add image</button><div id="kcAlertImagePreview" class="kc-alert-image-preview">'+(S.customAlertImageUrl?'<img src="'+esc(S.customAlertImageUrl)+'" alt="Alert image preview"><button type="button" data-alert-image-remove aria-label="Remove image">×</button>':'')+'</div><small id="kcAlertImageStatus" class="kc-alert-image-status">'+(S.customAlertImageUrl?'Image ready to send':'')+'</small></section><label class="field">Send to<select name="audience"><option value="all">Everyone</option><option value="member">Members only</option><option value="admin">Admins only</option><option value="super_admin">Super Admins only</option></select></label><label class="field">Where to redirect<select name="redirectType" id="kcAlertRedirectType"><option value="internal">Inside Kinetic Crew</option><option value="external">External website</option></select></label><label class="field" id="kcAlertInternalTargetWrap">Open app page<select name="internalTarget" id="kcAlertInternalTarget"><option value="notifications">Notifications</option><option value="events">Events</option><option value="rehearsals">Rehearsals</option><option value="chat">Crew chat</option><option value="feed">Kinetic Gram</option></select></label><label class="field" id="kcAlertExternalTargetWrap" hidden>External website URL<input name="externalUrl" id="kcAlertExternalUrl" type="url" inputmode="url" placeholder="https://example.com" autocomplete="url"><small class="hint">Use a secure HTTPS link. It opens when the member taps the notification.</small></label><label class="field">Schedule date &amp; time<input id="kcAlertScheduleAt" name="scheduledAt" type="datetime-local" min="'+esc(new Date(Date.now()+60000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16))+'"><small class="hint">Uses your device’s local time. Leave empty to send immediately.</small></label><div class="kc-custom-alert-actions"><button class="primary" type="submit">Send now ↗</button><button class="outline" type="button" data-alert-schedule>Schedule notification ◷</button><small>Only approved crew members with registered push devices will receive it.</small></div></form></section><section class="surface kc-custom-alert-history"><div class="kc-custom-alert-history-head"><div><small>SCHEDULE QUEUE</small><h2>Upcoming notifications</h2></div><button type="button" class="outline" data-alert-schedule-refresh>↻ Refresh</button></div><div id="kcScheduledAlerts" class="kc-scheduled-alert-list"><p class="hint">Loading scheduled notifications…</p></div></section></div>';}
-
+function customAlertsPage(){
+ if(!admin())return empty('Admin access required','Only Admins and Super Admins can send custom app alerts.');
+ setTimeout(kcLoadNotificationStudioTemplates,0);
+ return welcome('Custom App Alerts','Send now or schedule a push notification for a specific date and time. Alerts are not saved as announcements or added to the in-app feed.')+
+ '<section class="kc-ns-launch"><div><small>NEW · VISUAL NOTIFICATION BUILDER</small><h2>Design your notification</h2><p>Combine content blocks, preview the layout and save reusable notification templates.</p></div><button type="button" class="primary" data-ns-open>✦ Open Notification Studio</button></section>'+
+ '<section id="kcNotificationStudio" class="kc-notification-studio" hidden><div class="kc-ns-head"><div><small>KINETIC CREW / NOTIFICATION STUDIO</small><h2>Build a notification</h2><p>Drag blocks into the canvas, arrange them and edit their content.</p></div><button type="button" class="outline" data-ns-close>Close studio</button></div>'+
+ '<div class="kc-ns-toolbar"><label class="field">Template name<input id="kcNsTemplateName" maxlength="80" placeholder="e.g. Event launch announcement"></label><label class="field">Saved templates<select id="kcNsTemplateSelect"><option value="">Choose a saved template</option></select></label><div class="kc-ns-template-actions"><button type="button" class="outline" data-ns-load>Load</button><button type="button" class="outline" data-ns-delete>Delete</button></div></div>'+
+ '<div class="kc-ns-workspace"><aside class="kc-ns-library"><b>Content blocks</b><small>Tap or drag a block into your design.</small><div class="kc-ns-palette">'+[['heading','Heading','Type'],['text','Text','AlignLeft'],['image','Image','Image'],['button','Button','MousePointerClick'],['event','Event card','CalendarDays'],['rehearsal','Rehearsal card','Dumbbell'],['link','Link','Link'],['countdown','Countdown','Timer'],['divider','Divider','Minus']].map(([type,label])=>'<button type="button" draggable="true" data-ns-palette="'+type+'"><span>＋</span><b>'+label+'</b><small>'+type+'</small></button>').join('')+'</div></aside>'+
+ '<section class="kc-ns-editor"><div class="kc-ns-canvas-head"><b>Notification canvas</b><span data-ns-count>0 blocks</span></div><div id="kcNsCanvas" class="kc-ns-canvas" data-ns-canvas><div class="kc-ns-empty"> <span>✦</span><b>Start designing</b><p>Drag a block here or choose one from the library.</p></div></div></section>'+
+ '<aside class="kc-ns-preview-wrap"><b>Live mobile preview</b><div id="kcNsPreview" class="kc-ns-preview"><div class="kc-ns-preview-top">KINETIC CREW <span>now</span></div><h3>Your notification preview</h3><p>Add blocks to see your design.</p></div></aside></div>'+
+ '<div class="kc-ns-footer"><small>Saved templates are available to admins and super admins on other devices.</small><button type="button" class="primary" data-ns-save>Save template</button><button type="button" class="outline" data-ns-apply>Use this design</button></div></section>'+
+ '<div class="kc-custom-alert-layout"><section class="surface kc-custom-alert-composer"><div class="kc-custom-alert-heading"><span class="kc-custom-alert-icon">♧</span><div><small>ADMIN CONTROL · NOTIFICATION ONLY</small><h2>Compose alert</h2><p>Send a phone notification immediately or schedule it for later. It will not create an announcement or activity-feed post.</p></div></div><form id="customAlertForm"><label class="field">Alert title<input name="title" maxlength="120" required placeholder="Important crew alert"></label><label class="field">Message<textarea name="body" rows="4" maxlength="1000" required placeholder="Write the notification message…"></textarea></label><section class="kc-alert-image-picker" id="kcAlertImageDrop"><div class="kc-alert-image-copy"><b>Attach an image</b><small>Paste an image, drop it here, or choose from your gallery · JPG, PNG, WebP or GIF · up to 5 MB</small></div><input id="kcAlertImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><button type="button" class="kc-alert-image-button" data-alert-image-choose>＋ Add image</button><div id="kcAlertImagePreview" class="kc-alert-image-preview">'+(S.customAlertImageUrl?'<img src="'+esc(S.customAlertImageUrl)+'" alt="Alert image preview"><button type="button" data-alert-image-remove aria-label="Remove image">×</button>':'')+'</div><small id="kcAlertImageStatus" class="kc-alert-image-status">'+(S.customAlertImageUrl?'Image ready to send':'')+'</small></section><label class="field">Send to<select name="audience"><option value="all">Everyone</option><option value="member">Members only</option><option value="admin">Admins only</option><option value="super_admin">Super Admins only</option></select></label><label class="field">Where to redirect<select name="redirectType" id="kcAlertRedirectType"><option value="internal">Inside Kinetic Crew</option><option value="external">External website</option></select></label><label class="field" id="kcAlertInternalTargetWrap">Open app page<select name="internalTarget" id="kcAlertInternalTarget"><option value="notifications">Notifications</option><option value="events">Events</option><option value="rehearsals">Rehearsals</option><option value="chat">Crew chat</option><option value="feed">Kinetic Gram</option></select></label><label class="field" id="kcAlertExternalTargetWrap" hidden>External website URL<input name="externalUrl" id="kcAlertExternalUrl" type="url" inputmode="url" placeholder="https://example.com" autocomplete="url"><small class="hint">Use a secure HTTPS link. It opens when the member taps the notification.</small></label><label class="field">Schedule date &amp; time<input id="kcAlertScheduleAt" name="scheduledAt" type="datetime-local" min="'+esc(new Date(Date.now()+60000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16))+'"><small class="hint">Uses your device’s local time. Leave empty to send immediately.</small></label><div class="kc-custom-alert-actions"><button class="primary" type="submit">Send now ↗</button><button class="outline" type="button" data-alert-schedule>Schedule notification ◷</button><small>Only approved crew members with registered push devices will receive it.</small></div></form></section><section class="surface kc-custom-alert-history"><div class="kc-custom-alert-history-head"><div><small>SCHEDULE QUEUE</small><h2>Upcoming notifications</h2></div><button type="button" class="outline" data-alert-schedule-refresh>↻ Refresh</button></div><div id="kcScheduledAlerts" class="kc-scheduled-alert-list"><p class="hint">Loading scheduled notifications…</p></div></section></div>';
+}
+let kcNotificationStudioBlocks=[];
+let kcNotificationStudioTemplates=[];
+let kcNotificationStudioEditingId='';
+let kcNotificationStudioLoadedTemplate=null;
+let kcNotificationStudioDragged='';
+const KC_NS_TYPES={heading:'Heading',text:'Text',image:'Image',button:'Button',event:'Event card',rehearsal:'Rehearsal card',link:'Link',countdown:'Countdown',divider:'Divider'};
+function kcNsId(){return 'ns-'+crypto.randomUUID();}
+function kcNsDefault(type){const defaults={heading:'Your headline',text:'Write your notification message here.',image:'https://',button:'View details',event:'Event title · Date · Location',rehearsal:'Rehearsal details · Date · Time',link:'Open more information',countdown:'Coming soon'};return {id:kcNsId(),type,content:defaults[type]||'',url:'',label:type==='button'?'View details':''};}
+function kcNsEscape(value){return esc(String(value??''));}
+function kcNsRender(){
+ const canvas=$('#kcNsCanvas'),preview=$('#kcNsPreview'),count=$('[data-ns-count]');
+ if(!canvas||!preview)return;
+ if(count)count.textContent=kcNotificationStudioBlocks.length+' block'+(kcNotificationStudioBlocks.length===1?'':'s');
+ canvas.innerHTML=kcNotificationStudioBlocks.length?kcNotificationStudioBlocks.map((block,index)=>{
+  const type=String(block.type||'text'),label=KC_NS_TYPES[type]||'Text';
+  if(type==='divider')return '<article class="kc-ns-block" draggable="true" data-ns-block="'+kcNsEscape(block.id)+'"><header><span>⋮⋮ '+label+'</span><button type="button" data-ns-remove="'+kcNsEscape(block.id)+'">×</button></header><div class="kc-ns-divider"></div></article>';
+  return '<article class="kc-ns-block" draggable="true" data-ns-block="'+kcNsEscape(block.id)+'"><header><span>⋮⋮ '+label+'</span><button type="button" data-ns-remove="'+kcNsEscape(block.id)+'" aria-label="Remove block">×</button></header><label>'+((type==='image')?'Image URL':(type==='button'||type==='link')?'Label / text':'Content')+'<input data-ns-field="content" data-ns-id="'+kcNsEscape(block.id)+'" value="'+kcNsEscape(block.content)+'" placeholder="Enter '+label.toLowerCase()+' content"></label>'+((type==='button'||type==='link'||type==='image')?'<label>'+(type==='image'?'Image URL':'Destination URL')+'<input data-ns-field="url" data-ns-id="'+kcNsEscape(block.id)+'" value="'+kcNsEscape(block.url||'')+'" placeholder="https:// or /app-route"></label>':'')+'</article>';
+ }).join(''):'<div class="kc-ns-empty"><span>✦</span><b>Start designing</b><p>Drag a block here or choose one from the library.</p></div>';
+ const title=kcNotificationStudioBlocks.find(b=>b.type==='heading')?.content||'Your notification preview';
+ preview.innerHTML='<div class="kc-ns-preview-top">KINETIC CREW <span>now</span></div><h3>'+kcNsEscape(title)+'</h3>'+kcNotificationStudioBlocks.map(block=>{
+  const content=kcNsEscape(block.content||'');
+  if(block.type==='divider')return '<hr>';
+  if(block.type==='image'&&/^https:\/\//i.test(block.content||''))return '<img src="'+kcNsEscape(block.content)+'" alt="Notification artwork">';
+  if(block.type==='button')return '<div class="kc-ns-preview-button">'+content+' ↗</div>';
+  if(block.type==='event'||block.type==='rehearsal')return '<div class="kc-ns-preview-card"><b>'+ (block.type==='event'?'◷ Event':'♧ Rehearsal')+'</b><span>'+content+'</span></div>';
+  if(block.type==='link')return '<p class="kc-ns-preview-link">↗ '+content+'</p>';
+  if(block.type==='heading')return '';
+  if(block.type==='countdown')return '<div class="kc-ns-preview-countdown">◷ '+content+'</div>';
+  return '<p>'+content+'</p>';
+ }).join('')||'<p>Add blocks to see your design.</p>';
+}
+function kcNsAdd(type,index=kcNotificationStudioBlocks.length){if(!KC_NS_TYPES[type])return;kcNotificationStudioBlocks.splice(Math.max(0,Math.min(index,kcNotificationStudioBlocks.length)),0,kcNsDefault(type));kcNsRender();}
+async function kcLoadNotificationStudioTemplates(){
+ const select=$('#kcNsTemplateSelect');if(!select||!admin())return;
+ try{const {data,error}=await client.from('crew_notification_templates').select('id,name,title,audience,destination_url,blocks,updated_at').order('updated_at',{ascending:false}).limit(50);if(error)throw error;kcNotificationStudioTemplates=Array.isArray(data)?data:[];if(!select.isConnected)return;select.innerHTML='<option value="">Choose a saved template</option>'+kcNotificationStudioTemplates.map(t=>'<option value="'+kcNsEscape(t.id)+'">'+kcNsEscape(t.name)+'</option>').join('');}
+ catch(error){console.warn('Notification templates could not be loaded:',error);const status=$('#kcNsTemplateSelect');if(status)status.innerHTML='<option value="">Template library unavailable</option>';}}
+async function kcNsSave(){
+ if(!admin())throw Error('Admin access required.');
+ const name=String($('#kcNsTemplateName')?.value||'').trim(),form=$('#customAlertForm');
+ if(!name)throw Error('Enter a template name first.');
+ if(!kcNotificationStudioBlocks.length)throw Error('Add at least one content block.');
+ const formData=form?new FormData(form):null;
+ const title=String(formData?.get('title')||kcNotificationStudioBlocks.find(b=>b.type==='heading')?.content||'').trim();
+ let destination='/ ?kc_notification_view=notifications'.replace(' ','');
+ if(formData)destination=kcCustomAlertRedirect(formData);
+ const payload={name,title,audience:String(formData?.get('audience')||'all'),destination_url:destination,blocks:kcNotificationStudioBlocks.map(({id,...block})=>block)};
+ let result;
+ if(kcNotificationStudioEditingId){result=await client.from('crew_notification_templates').update({...payload,updated_at:new Date().toISOString()}).eq('id',kcNotificationStudioEditingId).select('id').single();}
+ else{result=await client.from('crew_notification_templates').insert(payload).select('id').single();}
+ if(result.error)throw result.error;
+ kcNotificationStudioEditingId=String(result.data.id);kcNotificationStudioLoadedTemplate={id:kcNotificationStudioEditingId,...payload};await kcLoadNotificationStudioTemplates();if($('#kcNsTemplateSelect'))$('#kcNsTemplateSelect').value=kcNotificationStudioEditingId;notice('Notification template saved.');}
+function kcNsLoadSelected(){
+ const id=String($('#kcNsTemplateSelect')?.value||''),template=kcNotificationStudioTemplates.find(t=>String(t.id)===id);if(!template){notice('Choose a saved template first.');return;}
+ kcNotificationStudioEditingId=id;kcNotificationStudioLoadedTemplate=template;$('#kcNsTemplateName').value=template.name||'';kcNotificationStudioBlocks=(Array.isArray(template.blocks)?template.blocks:[]).map(block=>({...block,id:kcNsId()}));kcNsRender();notice('Template loaded into the designer.');}
+async function kcNsDelete(){
+ const id=String($('#kcNsTemplateSelect')?.value||'');if(!id){notice('Choose a saved template first.');return;}
+ const template=kcNotificationStudioTemplates.find(t=>String(t.id)===id);if(!template)return;
+ if(!await kcConfirmDialog({title:'Delete template?',message:'Delete “'+template.name+'”? This cannot be undone.',confirmText:'Delete',danger:true}))return;
+ const {error}=await client.from('crew_notification_templates').delete().eq('id',id);if(error)throw error;
+ kcNotificationStudioEditingId='';kcNotificationStudioLoadedTemplate=null;await kcLoadNotificationStudioTemplates();notice('Template deleted.');}
+function kcNsApply(){
+ const form=$('#customAlertForm');if(!form)throw Error('Notification composer is unavailable.');
+ const title=kcNotificationStudioBlocks.find(b=>b.type==='heading')?.content||kcNotificationStudioLoadedTemplate?.title||String($('#kcNsTemplateName')?.value||'').trim();
+ const body=kcNotificationStudioBlocks.filter(b=>b.type!=='heading'&&b.type!=='image'&&b.type!=='divider').map(b=>b.type==='button'?'['+String(b.content||'View details')+']':String(b.content||'')).filter(Boolean).join('\n');
+ if(title)form.elements.title.value=title.slice(0,120);if(body)form.elements.body.value=body.slice(0,1000);if(kcNotificationStudioLoadedTemplate?.audience&&form.elements.audience)form.elements.audience.value=kcNotificationStudioLoadedTemplate.audience;
+ const action=kcNotificationStudioBlocks.find(b=>b.type==='button'&&b.url);
+ const link=action?.url||kcNotificationStudioBlocks.find(b=>b.type==='link'&&b.url)?.url||kcNotificationStudioLoadedTemplate?.destination_url||'';
+ if(link){try{const url=new URL(link,location.origin);if(url.protocol==='https:'&&url.origin!==location.origin){form.elements.redirectType.value='external';form.elements.externalUrl.value=url.href;}else{form.elements.redirectType.value='internal';const page=url.searchParams.get('kc_notification_view');if(page&&form.elements.internalTarget.querySelector('option[value="'+CSS.escape(page)+'"]'))form.elements.internalTarget.value=page;}}catch{}syncKCAlertRedirectFields();}
+ const image=kcNotificationStudioBlocks.find(b=>b.type==='image'&&/^https:\/\//i.test(b.content||''));
+ const imagePrefix=String(window.KC_CONFIG?.supabaseUrl||'').replace(/\/$/,'')+'/storage/v1/object/public/crew-alert-media/alerts/';
+ if(image&&image.content.startsWith(imagePrefix)){S.customAlertImageUrl=image.content;S.customAlertImagePath=decodeURIComponent(image.content.slice(imagePrefix.length));const preview=$('#kcAlertImagePreview');if(preview)preview.innerHTML='<img src="'+esc(image.content)+'" alt="Alert image preview"><button type="button" data-alert-image-remove aria-label="Remove image">×</button>';}
+ notice('Design applied to the notification composer. Review the audience, redirect and schedule before sending.');form.scrollIntoView({behavior:'smooth',block:'start'});}
+function kcNsStudioClick(event){
+ const open=event.target.closest('[data-ns-open]');if(open){const panel=$('#kcNotificationStudio');if(panel){panel.hidden=false;kcNsRender();kcLoadNotificationStudioTemplates();panel.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+ if(event.target.closest('[data-ns-close]')){$('#kcNotificationStudio').hidden=true;return;}
+ const add=event.target.closest('[data-ns-palette]');if(add){kcNsAdd(add.dataset.nsPalette);return;}
+ const remove=event.target.closest('[data-ns-remove]');if(remove){kcNotificationStudioBlocks=kcNotificationStudioBlocks.filter(b=>b.id!==remove.dataset.nsRemove);kcNsRender();return;}
+ if(event.target.closest('[data-ns-save]')){action(kcNsSave);return;}
+ if(event.target.closest('[data-ns-load]')){kcNsLoadSelected();return;}
+ if(event.target.closest('[data-ns-delete]')){action(kcNsDelete);return;}
+ if(event.target.closest('[data-ns-apply]')){try{kcNsApply();}catch(error){notice(error.message||'Could not apply design.')}return;}
+}
+function kcNsRenderPreview(){
+ const preview=$('#kcNsPreview');if(!preview)return;
+ const title=kcNotificationStudioBlocks.find(b=>b.type==='heading')?.content||'Your notification preview';
+ preview.innerHTML='<div class="kc-ns-preview-top">KINETIC CREW <span>now</span></div><h3>'+kcNsEscape(title)+'</h3>'+kcNotificationStudioBlocks.map(block=>{
+  const content=kcNsEscape(block.content||'');
+  if(block.type==='divider')return '<hr>';
+  if(block.type==='image'&&/^https:\/\//i.test(block.content||''))return '<img src="'+kcNsEscape(block.content)+'" alt="Notification artwork">';
+  if(block.type==='button')return '<div class="kc-ns-preview-button">'+content+' ↗</div>';
+  if(block.type==='event'||block.type==='rehearsal')return '<div class="kc-ns-preview-card"><b>'+(block.type==='event'?'◷ Event':'♧ Rehearsal')+'</b><span>'+content+'</span></div>';
+  if(block.type==='link')return '<p class="kc-ns-preview-link">↗ '+content+'</p>';
+  if(block.type==='heading')return '';
+  if(block.type==='countdown')return '<div class="kc-ns-preview-countdown">◷ '+content+'</div>';
+  return '<p>'+content+'</p>';
+ }).join('')||'<p>Add blocks to see your design.</p>';
+}
+function kcNsStudioChange(event){const field=event.target.closest('[data-ns-field]');if(!field)return;const block=kcNotificationStudioBlocks.find(b=>b.id===field.dataset.nsId);if(!block)return;block[field.dataset.nsField]=field.value;kcNsRenderPreview();}
+function kcNsStudioDragStart(event){
+ const palette=event.target.closest('[data-ns-palette]'),block=event.target.closest('[data-ns-block]');
+ if(palette){kcNotificationStudioDragged='new:'+palette.dataset.nsPalette;event.dataTransfer?.setData('text/plain',kcNotificationStudioDragged);if(event.dataTransfer)event.dataTransfer.effectAllowed='copy';return;}
+ if(block){kcNotificationStudioDragged=block.dataset.nsBlock;event.dataTransfer?.setData('text/plain',kcNotificationStudioDragged);if(event.dataTransfer)event.dataTransfer.effectAllowed='move';}
+}
+function kcNsStudioDrop(event){
+ const canvas=event.target.closest('[data-ns-canvas]');if(!canvas)return;event.preventDefault();
+ const raw=event.dataTransfer?.getData('text/plain')||kcNotificationStudioDragged,target=event.target.closest('[data-ns-block]'),index=target?kcNotificationStudioBlocks.findIndex(b=>b.id===target.dataset.nsBlock):kcNotificationStudioBlocks.length;
+ if(raw.startsWith('new:'))kcNsAdd(raw.slice(4),index);
+ else{const from=kcNotificationStudioBlocks.findIndex(b=>b.id===raw);if(from>=0){const [item]=kcNotificationStudioBlocks.splice(from,1);const to=target?kcNotificationStudioBlocks.findIndex(b=>b.id===target.dataset.nsBlock):kcNotificationStudioBlocks.length;kcNotificationStudioBlocks.splice(to<0?kcNotificationStudioBlocks.length:to,0,item);kcNsRender();}}
+ kcNotificationStudioDragged='';}
+document.addEventListener('click',kcNsStudioClick);
+document.addEventListener('input',kcNsStudioChange);
+document.addEventListener('dragstart',kcNsStudioDragStart);
+document.addEventListener('dragover',event=>{if(event.target.closest('[data-ns-canvas]'))event.preventDefault();});
+document.addEventListener('drop',kcNsStudioDrop);
 function kcCustomAlertRedirect(formData){
  const type=String(formData.get('redirectType')||'internal');
  if(type==='external'){const raw=String(formData.get('externalUrl')||'').trim();let url;try{url=new URL(raw);}catch{throw Error('Enter a valid external website URL.');}if(url.protocol!=='https:'||url.username||url.password)throw Error('External redirects must use a valid HTTPS URL.');return url.href;}

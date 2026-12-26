@@ -1,8 +1,9 @@
 {
-  "version": "1.7.29",
-  "updated_at": "2026-12-11T22:00:00+05:30",
-  "release_notes": "Separate countdown and no-countdown home banner layouts with event and rehearsal labels.",
+  "version": "1.7.30",
+  "updated_at": "2026-12-26T13:45:00+05:30",
+  "release_notes": "Added Notification Studio with drag-and-drop content blocks and reusable admin templates.",
   "releaseNotes": [
+    "Added Notification Studio: drag-and-drop notification blocks, live mobile preview, and reusable templates shared across admin devices.",
     "Opening the root website now shows the public Kinetic Crew About page on mobile and desktop; the Crew App link opens the member entry flow.",
     "Installed PWA launches directly at /app instead of the public About page.",
     "Login welcome screen now uses the dynamic PWA manifest and registers the service worker at the site root.",
