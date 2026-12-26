@@ -1887,6 +1887,7 @@ function customAlertsPage(){
 let kcNotificationStudioBlocks=[];
 let kcNotificationStudioTemplates=[];
 let kcNotificationStudioEditingId='';
+let kcNotificationStudioLoadedTemplate=null;
 let kcNotificationStudioDragged='';
 const KC_NS_TYPES={heading:'Heading',text:'Text',image:'Image',button:'Button',event:'Event card',rehearsal:'Rehearsal card',link:'Link',countdown:'Countdown',divider:'Divider'};
 function kcNsId(){return 'ns-'+crypto.randomUUID();}
@@ -1933,23 +1934,23 @@ async function kcNsSave(){
  if(kcNotificationStudioEditingId){result=await client.from('crew_notification_templates').update({...payload,updated_at:new Date().toISOString()}).eq('id',kcNotificationStudioEditingId).select('id').single();}
  else{result=await client.from('crew_notification_templates').insert(payload).select('id').single();}
  if(result.error)throw result.error;
- kcNotificationStudioEditingId=String(result.data.id);await kcLoadNotificationStudioTemplates();if($('#kcNsTemplateSelect'))$('#kcNsTemplateSelect').value=kcNotificationStudioEditingId;notice('Notification template saved.');}
+ kcNotificationStudioEditingId=String(result.data.id);kcNotificationStudioLoadedTemplate={id:kcNotificationStudioEditingId,...payload};await kcLoadNotificationStudioTemplates();if($('#kcNsTemplateSelect'))$('#kcNsTemplateSelect').value=kcNotificationStudioEditingId;notice('Notification template saved.');}
 function kcNsLoadSelected(){
  const id=String($('#kcNsTemplateSelect')?.value||''),template=kcNotificationStudioTemplates.find(t=>String(t.id)===id);if(!template){notice('Choose a saved template first.');return;}
- kcNotificationStudioEditingId=id;$('#kcNsTemplateName').value=template.name||'';kcNotificationStudioBlocks=(Array.isArray(template.blocks)?template.blocks:[]).map(block=>({...block,id:kcNsId()}));kcNsRender();notice('Template loaded into the designer.');}
+ kcNotificationStudioEditingId=id;kcNotificationStudioLoadedTemplate=template;$('#kcNsTemplateName').value=template.name||'';kcNotificationStudioBlocks=(Array.isArray(template.blocks)?template.blocks:[]).map(block=>({...block,id:kcNsId()}));kcNsRender();notice('Template loaded into the designer.');}
 async function kcNsDelete(){
  const id=String($('#kcNsTemplateSelect')?.value||'');if(!id){notice('Choose a saved template first.');return;}
  const template=kcNotificationStudioTemplates.find(t=>String(t.id)===id);if(!template)return;
  if(!await kcConfirmDialog({title:'Delete template?',message:'Delete “'+template.name+'”? This cannot be undone.',confirmText:'Delete',danger:true}))return;
  const {error}=await client.from('crew_notification_templates').delete().eq('id',id);if(error)throw error;
- kcNotificationStudioEditingId='';await kcLoadNotificationStudioTemplates();notice('Template deleted.');}
+ kcNotificationStudioEditingId='';kcNotificationStudioLoadedTemplate=null;await kcLoadNotificationStudioTemplates();notice('Template deleted.');}
 function kcNsApply(){
  const form=$('#customAlertForm');if(!form)throw Error('Notification composer is unavailable.');
- const title=kcNotificationStudioBlocks.find(b=>b.type==='heading')?.content||String($('#kcNsTemplateName')?.value||'').trim();
+ const title=kcNotificationStudioBlocks.find(b=>b.type==='heading')?.content||kcNotificationStudioLoadedTemplate?.title||String($('#kcNsTemplateName')?.value||'').trim();
  const body=kcNotificationStudioBlocks.filter(b=>b.type!=='heading'&&b.type!=='image'&&b.type!=='divider').map(b=>b.type==='button'?'['+String(b.content||'View details')+']':String(b.content||'')).filter(Boolean).join('\n');
- if(title)form.elements.title.value=title.slice(0,120);if(body)form.elements.body.value=body.slice(0,1000);
+ if(title)form.elements.title.value=title.slice(0,120);if(body)form.elements.body.value=body.slice(0,1000);if(kcNotificationStudioLoadedTemplate?.audience&&form.elements.audience)form.elements.audience.value=kcNotificationStudioLoadedTemplate.audience;
  const action=kcNotificationStudioBlocks.find(b=>b.type==='button'&&b.url);
- const link=action?.url||kcNotificationStudioBlocks.find(b=>b.type==='link'&&b.url)?.url||'';
+ const link=action?.url||kcNotificationStudioBlocks.find(b=>b.type==='link'&&b.url)?.url||kcNotificationStudioLoadedTemplate?.destination_url||'';
  if(link){try{const url=new URL(link,location.origin);if(url.protocol==='https:'&&url.origin!==location.origin){form.elements.redirectType.value='external';form.elements.externalUrl.value=url.href;}else{form.elements.redirectType.value='internal';const page=url.searchParams.get('kc_notification_view');if(page&&form.elements.internalTarget.querySelector('option[value="'+CSS.escape(page)+'"]'))form.elements.internalTarget.value=page;}}catch{}syncKCAlertRedirectFields();}
  const image=kcNotificationStudioBlocks.find(b=>b.type==='image'&&/^https:\/\//i.test(b.content||''));
  const imagePrefix=String(window.KC_CONFIG?.supabaseUrl||'').replace(/\/$/,'')+'/storage/v1/object/public/crew-alert-media/alerts/';
@@ -1960,9 +1961,9 @@ function kcNsStudioClick(event){
  if(event.target.closest('[data-ns-close]')){$('#kcNotificationStudio').hidden=true;return;}
  const add=event.target.closest('[data-ns-palette]');if(add){kcNsAdd(add.dataset.nsPalette);return;}
  const remove=event.target.closest('[data-ns-remove]');if(remove){kcNotificationStudioBlocks=kcNotificationStudioBlocks.filter(b=>b.id!==remove.dataset.nsRemove);kcNsRender();return;}
- if(event.target.closest('[data-ns-save]')){action(kcNsSave).catch(error=>notice(error.message||'Could not save template.'));return;}
+ if(event.target.closest('[data-ns-save]')){action(kcNsSave);return;}
  if(event.target.closest('[data-ns-load]')){kcNsLoadSelected();return;}
- if(event.target.closest('[data-ns-delete]')){action(kcNsDelete).catch(error=>notice(error.message||'Could not delete template.'));return;}
+ if(event.target.closest('[data-ns-delete]')){action(kcNsDelete);return;}
  if(event.target.closest('[data-ns-apply]')){try{kcNsApply();}catch(error){notice(error.message||'Could not apply design.')}return;}
 }
 function kcNsRenderPreview(){
