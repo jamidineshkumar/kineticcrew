@@ -1,0 +1,48 @@
+/* Title-free More banner: cinematic abstract artwork only. */
+#app .kc-more-reference .kc-brand-ad-scene,
+#app .kc-more-reference .kc-more-empty-art{
+ position:absolute!important;inset:0!important;overflow:hidden!important;
+ display:block!important;background:
+ radial-gradient(ellipse at 18% 84%,rgba(0,211,213,.30),transparent 42%),
+ radial-gradient(ellipse at 84% 18%,rgba(226,42,153,.34),transparent 44%),
+ radial-gradient(ellipse at 52% 52%,rgba(112,67,178,.20),transparent 58%),
+ linear-gradient(130deg,#080d18 0%,#151021 52%,#090d17 100%)!important;
+}
+#app .kc-more-reference .kc-brand-ad-copy,
+#app .kc-more-reference .kc-brand-ad-logo,
+#app .kc-more-reference .kc-brand-ad-tagline,
+#app .kc-more-reference .kc-brand-ad-caption{display:none!important}
+#app .kc-more-reference .kc-brand-ad-light{
+ position:absolute!important;width:65%!important;aspect-ratio:1!important;border-radius:50%!important;
+ filter:blur(42px)!important;opacity:.62!important;pointer-events:none!important;
+ animation:kcTitleFreeGlow 9s ease-in-out infinite alternate!important;
+}
+#app .kc-more-reference .kc-brand-ad-light-one{left:-24%!important;bottom:-62%!important;background:#00cbd0!important}
+#app .kc-more-reference .kc-brand-ad-light-two{right:-20%!important;top:-62%!important;background:#df329d!important;animation-delay:-4s!important}
+#app .kc-more-reference .kc-brand-ad-light-three{left:38%!important;top:24%!important;width:42%!important;background:#8d56d9!important;animation-delay:-6s!important}
+#app .kc-more-reference .kc-brand-ad-orbit{
+ position:absolute!important;inset:12% 17%!important;border:1px solid rgba(255,255,255,.10)!important;
+ border-radius:50%!important;transform:rotate(-24deg) scaleX(1.35)!important;
+ box-shadow:0 0 38px rgba(197,92,255,.13),inset 0 0 35px rgba(28,205,211,.08)!important;
+ animation:kcTitleFreeOrbit 18s linear infinite!important;
+}
+#app .kc-more-reference .kc-brand-ad-beam{
+ position:absolute!important;left:-30%!important;top:48%!important;width:160%!important;height:2px!important;
+ background:linear-gradient(90deg,transparent,rgba(35,226,221,.8),rgba(255,255,255,.72),rgba(237,65,165,.85),transparent)!important;
+ box-shadow:0 0 18px rgba(224,71,179,.65)!important;transform:rotate(-13deg)!important;
+ animation:kcTitleFreeBeam 7s ease-in-out infinite alternate!important;
+}
+#app .kc-more-reference .kc-brand-ad-grain{
+ position:absolute!important;inset:0!important;opacity:.12!important;pointer-events:none!important;
+ background-image:radial-gradient(rgba(255,255,255,.6) .55px,transparent .7px)!important;
+ background-size:5px 5px!important;
+}
+#app .kc-more-reference .kc-more-empty-art i{position:absolute;display:block;border-radius:50%;filter:blur(30px);animation:kcTitleFreeGlow 8s ease-in-out infinite alternate}
+#app .kc-more-reference .kc-more-empty-art i:nth-child(1){width:55%;height:90%;left:-10%;bottom:-40%;background:rgba(0,211,213,.3)}
+#app .kc-more-reference .kc-more-empty-art i:nth-child(2){width:60%;height:90%;right:-10%;top:-45%;background:rgba(226,42,153,.32);animation-delay:-3s}
+#app .kc-more-reference .kc-more-empty-art i:nth-child(3){width:40%;height:70%;left:35%;top:15%;background:rgba(112,67,178,.22);animation-delay:-5s}
+#app .kc-more-reference .kc-more-empty-art span{position:absolute;left:-20%;top:50%;width:140%;height:2px;background:linear-gradient(90deg,transparent,rgba(35,226,221,.8),rgba(255,255,255,.65),rgba(237,65,165,.8),transparent);transform:rotate(-13deg);box-shadow:0 0 18px rgba(224,71,179,.6)}
+@keyframes kcTitleFreeGlow{to{transform:translate3d(8%,5%,0) scale(1.12);opacity:.85}}
+@keyframes kcTitleFreeOrbit{to{transform:rotate(336deg) scaleX(1.35)}}
+@keyframes kcTitleFreeBeam{from{translate:-8% 12px;opacity:.35}to{translate:8% -12px;opacity:.9}}
+@media(prefers-reduced-motion:reduce){#app .kc-more-reference .kc-brand-ad-scene *{animation:none!important}}
