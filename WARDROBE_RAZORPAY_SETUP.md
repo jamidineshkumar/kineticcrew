@@ -3,7 +3,7 @@
 The Razorpay integration is deployed as the Supabase Edge Function `wardrobe-razorpay`. It requires two **server-side** Supabase Function secrets:
 
 - `RAZORPAY_KEY_ID`
-- `RAZORPAY_KEY_SECRET`
+- `RAZORPAY_KEY_SECRET`\n- `RAZORPAY_WEBHOOK_SECRET`
 
 ## Configure test mode
 
@@ -21,7 +21,7 @@ For production, complete Razorpay account activation/KYC, switch to Live Mode, a
 - Admins set a product price in rupees in the Wardrobe product card or when publishing a new item. The database stores paise.
 - A member submits an order request. The existing inventory reservation and admin approval workflow remains.
 - After the admin confirms the order, the member sees **Pay securely with Razorpay** in My Orders.
-- The Edge Function creates the Razorpay order using the server-side price snapshot, verifies the checkout HMAC signature, and fetches the payment from Razorpay to confirm the exact amount, currency, and captured status.
+- The Edge Function creates the Razorpay order using the server-side price snapshot, verifies the checkout HMAC signature, and fetches the payment from Razorpay to confirm the exact amount, currency, and captured status. A separately signed webhook endpoint reconciles captured, failed, and refunded payments if the browser closes before the checkout callback completes.
 - Only after verification does the order advance to `payment_confirmed`. Admin processing, delivery OTP, tracking, and returns remain in the existing workflow.
 - Products without a price remain request-only and retain the existing offline/manual confirmation path.
 
