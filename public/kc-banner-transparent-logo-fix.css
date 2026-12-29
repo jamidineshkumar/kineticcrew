@@ -1,0 +1,16 @@
+/* Banner logo cleanup: transparent SVG sits directly on the cinematic scene, never in a black tile. */
+#app .kc-more-reference .kc-brand-ad-scene{
+ background:
+  radial-gradient(ellipse at 18% 88%,rgba(15,207,213,.24),transparent 48%),
+  radial-gradient(ellipse at 84% 12%,rgba(232,55,159,.26),transparent 48%),
+  linear-gradient(125deg,#080b13 0%,#171224 52%,#090e17 100%)!important;
+}
+#app .kc-more-reference .kc-brand-ad-logo{
+ width:min(76%,330px)!important;height:auto!important;max-height:210px!important;
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;object-fit:contain!important;
+ mix-blend-mode:normal!important;
+ filter:drop-shadow(0 8px 22px rgba(0,0,0,.28)) drop-shadow(0 0 18px rgba(221,72,183,.2))!important;
+}
+#app .kc-more-reference .kc-more-brand-slide{background:transparent!important}
+#app .kc-more-reference .kc-brand-ad-copy{background:transparent!important}
