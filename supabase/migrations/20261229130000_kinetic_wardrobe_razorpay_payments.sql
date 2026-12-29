@@ -57,6 +57,7 @@ begin
   'quantity',o.quantity,'size',o.size,'note',o.note,'status',o.status,'admin_note',o.admin_note,
   'member_name',m.name,'member_email',m.email,'created_at',o.created_at,'updated_at',o.updated_at,
   'total_paise',o.total_paise,'item_price_paise',i.price_paise,'payment_status',o.payment_status,'paid_at',o.paid_at,
+  'delivery_otp',o.delivery_otp,'delivery_otp_expires_at',o.delivery_otp_expires_at,'delivery_otp_verified_at',o.delivery_otp_verified_at,
   'events',coalesce((select jsonb_agg(jsonb_build_object('status',e.status,'note',e.note,'actor_name',a.name,'created_at',e.created_at) order by e.created_at asc)
    from public.crew_wardrobe_order_events e left join public.crew_profiles a on a.auth_id=e.actor_id where e.order_id=o.id),'[]'::jsonb),
   'issues',coalesce((select jsonb_agg(to_jsonb(x)) from public.crew_wardrobe_order_issues x where x.order_id=o.id),'[]'::jsonb)
