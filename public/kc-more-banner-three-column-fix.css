@@ -1,0 +1,93 @@
+/* Kinetic Crew More page — three-column tiles and reliable banner fallback/brand motion. */
+@media (max-width:900px){
+ body.kc-more-open #app .kc-more-reference-pills,
+ body.kc-more-open #app .kc-more-reference-others-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;align-items:stretch!important;
+ }
+ body.kc-more-open #app .kc-more-pill,
+ body.kc-more-open #app .kc-more-other{
+  min-width:0!important;width:100%!important;min-height:76px!important;height:auto!important;
+  max-height:none!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:7px!important;padding:9px 5px!important;
+  text-align:center!important;border-radius:15px!important;overflow:hidden!important;
+ }
+ body.kc-more-open #app .kc-more-pill-icon,
+ body.kc-more-open #app .kc-more-other-icon{
+  width:27px!important;height:27px!important;min-width:27px!important;
+  flex:0 0 27px!important;padding:3px!important;
+ }
+ body.kc-more-open #app .kc-more-pill b,
+ body.kc-more-open #app .kc-more-other b{
+  display:block!important;flex:0 1 auto!important;width:100%!important;min-width:0!important;
+  font-size:clamp(9px,2.8vw,11px)!important;line-height:1.15!important;
+  text-align:center!important;overflow-wrap:anywhere!important;word-break:normal!important;
+ }
+ body.kc-more-open #app .kc-more-pill em{top:2px!important;right:3px!important;font-size:7px!important;padding:2px 4px!important}
+ body.kc-more-open #app .kc-more-reference-group{margin-bottom:17px!important}
+ body.kc-more-open #app .kc-more-reference-group h2{font-size:16px!important;margin-bottom:9px!important}
+}
+@media(max-width:360px){
+ body.kc-more-open #app .kc-more-reference-pills,
+ body.kc-more-open #app .kc-more-reference-others-grid{gap:6px!important}
+ body.kc-more-open #app .kc-more-pill,
+ body.kc-more-open #app .kc-more-other{min-height:70px!important;padding:7px 3px!important}
+ body.kc-more-open #app .kc-more-pill b,
+ body.kc-more-open #app .kc-more-other b{font-size:9px!important}
+}
+/* Brand-only fallback appears if the ads script fails to mount. */
+#app .kc-more-reference .kc-more-logo-wrap.kc-more-intro.kc-more-event-ads-host:not(:has(.kc-more-ads-banner)) {
+ position:relative!important;display:grid!important;place-items:center!important;
+ min-height:190px!important;height:clamp(190px,48vw,250px)!important;
+ overflow:hidden!important;border:1px solid rgba(230,165,230,.28)!important;
+ border-radius:23px!important;
+ background:radial-gradient(ellipse at 15% 90%,rgba(37,205,210,.22),transparent 48%),
+ radial-gradient(ellipse at 85% 8%,rgba(233,76,166,.25),transparent 48%),
+ linear-gradient(135deg,#10141e,#21182c 58%,#101820)!important;
+}
+#app .kc-more-reference .kc-more-logo-wrap.kc-more-intro.kc-more-event-ads-host:not(:has(.kc-more-ads-banner))::after{
+ content:"KINETIC CREW";display:block;position:relative;z-index:3;
+ color:#fff;font:950 clamp(28px,8vw,48px)/1 system-ui,sans-serif;
+ letter-spacing:-.065em;text-align:center;
+ background:linear-gradient(100deg,#ff6aa8,#d18aff 52%,#5de0dc);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 5px 18px rgba(204,91,193,.2));
+ animation:kcMoreFallbackWordmark 1s cubic-bezier(.2,.8,.2,1) both;
+}
+#app .kc-more-reference .kc-more-event-ads-host .kc-brand-ad-scene{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;overflow:hidden!important;
+ background:radial-gradient(ellipse at 12% 90%,rgba(37,205,210,.25),transparent 48%),
+ radial-gradient(ellipse at 88% 8%,rgba(233,76,166,.28),transparent 48%),
+ linear-gradient(135deg,#10141e,#21182c 58%,#101820)!important;
+}
+#app .kc-more-reference .kc-more-event-ads-host .kc-brand-ad-copy{
+ position:absolute!important;inset:0!important;z-index:4!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:12px!important;text-align:center!important;
+}
+#app .kc-more-reference .kc-more-event-ads-host .kc-brand-ad-title{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ margin:0!important;font:950 clamp(38px,10vw,58px)/.82 system-ui,sans-serif!important;
+ letter-spacing:-.075em!important;text-shadow:0 5px 22px rgba(0,0,0,.38)!important;
+ animation:kcMoreFallbackWordmark 1s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#app .kc-more-reference .kc-more-event-ads-host .kc-brand-ad-title span{color:#ff5ba8!important;-webkit-text-stroke:.6px #ffd35d!important}
+#app .kc-more-reference .kc-more-event-ads-host .kc-brand-ad-title em{color:#54d9d3!important;font-style:normal!important;-webkit-text-stroke:.5px #176c7c!important}
+#app .kc-more-reference .kc-more-event-ads-host .kc-brand-ad-tagline{
+ color:rgba(255,255,255,.76)!important;font-size:9px!important;font-weight:850!important;
+ letter-spacing:.24em!important;
+}
+#app .kc-more-reference .kc-more-event-ads-host .kc-brand-ad-light{
+ position:absolute!important;width:65%!important;aspect-ratio:1!important;border-radius:50%!important;
+ filter:blur(35px)!important;opacity:.45!important;pointer-events:none!important;
+ animation:kcMoreFallbackGlow 8s ease-in-out infinite alternate!important;
+}
+#app .kc-more-reference .kc-more-event-ads-host .kc-brand-ad-light-one{left:-20%!important;bottom:-55%!important;background:#16cbd0!important}
+#app .kc-more-reference .kc-more-event-ads-host .kc-brand-ad-light-two{right:-20%!important;top:-55%!important;background:#df4b9f!important;animation-delay:-4s!important}
+@keyframes kcMoreFallbackWordmark{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes kcMoreFallbackGlow{from{transform:translate3d(-4%,0,0) scale(.92)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){
+ #app .kc-more-reference .kc-more-event-ads-host *{animation:none!important;transition:none!important}
+}
