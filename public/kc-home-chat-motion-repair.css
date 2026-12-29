@@ -1,0 +1,168 @@
+/* Kinetic Crew — home alignment, chat composer clearance, and animated edge accents.
+   CSS-only: preserves routes, markup, data, and existing interactions. */
+@media (max-width: 900px) {
+  body.kc-home-screen #app,
+  body.kc-home-screen #appRoot,
+  body.kc-home-screen main,
+  body.kc-home-screen .content,
+  body.kc-home-screen .kc-exact-home {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  body.kc-home-screen .kc-exact-home {
+    width: 100% !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-bottom: calc(176px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow: visible !important;
+  }
+  body.kc-home-screen .kc-home-greeting,
+  body.kc-home-screen .kc-exact-greeting {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.kc-home-screen .kc-home-greeting {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  body.kc-home-screen .kc-home-greeting h1,
+  body.kc-home-screen .kc-exact-greeting h1 {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.04 !important;
+  }
+  body.kc-home-screen .kc-home-greeting img,
+  body.kc-home-screen .kc-home-greeting .kc-home-logo {
+    width: clamp(76px, 23vw, 112px) !important;
+    height: clamp(76px, 23vw, 112px) !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    flex: 0 0 auto !important;
+  }
+  body.kc-home-screen .kc-home-weather {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px 14px !important;
+    margin: 0 0 16px !important;
+  }
+  body.kc-home-screen .kc-home-featured,
+  body.kc-home-screen .kc-home-featured-track {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.kc-home-screen .kc-home-bottom-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    width: 100% !important;
+    margin: 16px 0 24px !important;
+  }
+  body.kc-home-screen .kc-home-bottom-actions > button {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  body.kc-home-screen .kc-home-latest-section,
+  body.kc-home-screen .kc-home-updates,
+  body.kc-home-screen .kc-exact-updates {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin-bottom: 26px !important;
+  }
+
+  /* Animated perimeter lines: restrained warm amber/orange, no layout shift. */
+  body.kc-home-screen #app .kc-home-weather,
+  body.kc-home-screen #app .kc-home-featured,
+  body.kc-home-screen #app .kc-home-bottom-actions > button,
+  body.kc-home-screen #app .kc-home-latest-section .social-post-card,
+  body.kc-home-screen #app .kc-home-latest-section .kc-exact-update {
+    position: relative !important;
+    isolation: isolate !important;
+    border-color: rgba(255, 157, 105, .28) !important;
+  }
+  body.kc-home-screen #app .kc-home-weather::after,
+  body.kc-home-screen #app .kc-home-featured::after,
+  body.kc-home-screen #app .kc-home-bottom-actions > button::after,
+  body.kc-home-screen #app .kc-home-latest-section .social-post-card::after,
+  body.kc-home-screen #app .kc-home-latest-section .kc-exact-update::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: -1px !important;
+    z-index: 8 !important;
+    border-radius: inherit !important;
+    padding: 1px !important;
+    pointer-events: none !important;
+    background: conic-gradient(from var(--kc-edge-angle, 0deg),
+      transparent 0deg, rgba(255, 111, 65, .08) 65deg,
+      rgba(255, 190, 130, .82) 105deg, rgba(255, 111, 65, .10) 145deg,
+      transparent 220deg, rgba(255, 160, 110, .38) 300deg, transparent 360deg) !important;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+    -webkit-mask-composite: xor !important;
+    mask-composite: exclude !important;
+    animation: kcHomeEdgeSweep 7s linear infinite !important;
+    opacity: .82 !important;
+  }
+}
+@keyframes kcHomeEdgeSweep {
+  to { --kc-edge-angle: 360deg; }
+}
+@property --kc-edge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Kinetic Gram chat: keep the composer visible above the floating dock and
+   prevent the message list from pushing it below the viewport. */
+.kg-wa-thread-view {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.kg-wa-thread-view .kg-wa-messages,
+.kg-wa-thread-view .kg-wa-message-list,
+.kg-wa-thread-view .kg-wa-thread-messages {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+}
+.kg-wa-thread-view .kg-wa-composer {
+  position: relative !important;
+  z-index: 5 !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  background: rgba(18, 25, 28, .96) !important;
+  border-top: 1px solid rgba(255, 255, 255, .12) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+@media (max-width: 759px) {
+  .kg-wa-thread-view,
+  .kg-wa-app:has(.kg-wa-thread-view:not([hidden])) .kg-wa-thread-view {
+    bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .kg-wa-thread-view .kg-wa-composer textarea {
+    max-height: 96px !important;
+    min-height: 42px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.kc-home-screen #app .kc-home-weather::after,
+  body.kc-home-screen #app .kc-home-featured::after,
+  body.kc-home-screen #app .kc-home-bottom-actions > button::after,
+  body.kc-home-screen #app .kc-home-latest-section .social-post-card::after,
+  body.kc-home-screen #app .kc-home-latest-section .kc-exact-update::after {
+    animation: none !important;
+  }
+}
