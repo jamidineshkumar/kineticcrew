@@ -111,3 +111,13 @@
  .kc-wardrobe-filters input,.kc-wardrobe-filters select{height:41px!important}
  .kc-order-admin-note textarea{min-height:58px!important}
 }
+
+
+/* Kinetic Wardrobe online payments */
+.kc-wardrobe-price{display:block;margin:8px 0 2px;color:var(--text,#fff);font-size:1.12rem;font-weight:800;letter-spacing:-.02em}
+.kc-wardrobe-price-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:12px 0;padding:10px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff05}
+.kc-wardrobe-price-form label{flex:1;min-width:130px;margin:0}
+.kc-wardrobe-price-form button{min-height:42px}
+.kc-order-payment{margin:12px 0;padding:11px 13px;border:1px solid #d879b544;border-radius:12px;background:#d879b510;font-size:.9rem}
+.kc-order-payment b{color:inherit}
+.kc-order-actions [data-kc-wardrobe-pay]{width:100%;margin:6px 0 10px;background:linear-gradient(110deg,#d879b5,#a88bff);color:#160f1b;border:0;font-weight:800}
