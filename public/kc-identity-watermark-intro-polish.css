@@ -1,0 +1,63 @@
+/* Kinetic Crew identity polish: visible watermark, official-logo banner and premium intro. */
+.kc-more-reference{position:relative!important;isolation:isolate!important}
+.kc-more-reference-watermark{
+ position:absolute!important;z-index:0!important;right:-18px!important;bottom:120px!important;
+ pointer-events:none!important;user-select:none!important;
+ color:rgba(197,150,255,.085)!important;
+ font:1000 clamp(220px,62vw,390px)/.78 system-ui,sans-serif!important;
+ letter-spacing:-.15em!important;text-shadow:0 0 42px rgba(190,89,255,.12)!important;
+ transform:rotate(-13deg)!important;
+}
+.kc-more-reference>*:not(.kc-more-reference-watermark){position:relative;z-index:1}
+.kc-more-reference .kc-more-ads-banner{isolation:isolate!important}
+.kc-more-reference .kc-brand-ad-copy{
+ align-items:center!important;justify-content:center!important;text-align:center!important;
+ gap:13px!important;
+}
+.kc-more-reference .kc-brand-ad-logo{
+ display:block!important;width:min(68%,280px)!important;height:auto!important;max-height:190px!important;
+ object-fit:contain!important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4)) drop-shadow(0 0 24px rgba(225,75,177,.2))!important;
+ animation:kcOfficialLogoReveal 1.15s cubic-bezier(.16,1,.3,1) both, kcOfficialLogoFloat 5s ease-in-out 1.15s infinite!important;
+}
+.kc-more-reference .kc-brand-ad-tagline{
+ color:#fff!important;font-size:10px!important;font-weight:900!important;letter-spacing:.26em!important;
+ text-shadow:0 2px 12px #000!important;
+ animation:kcIntroTextReveal .8s ease-out .28s both!important;
+}
+.kc-more-reference .kc-brand-ad-caption{
+ color:rgba(255,255,255,.68)!important;font-size:8px!important;font-weight:750!important;
+ letter-spacing:.18em!important;animation:kcIntroTextReveal .8s ease-out .45s both!important;
+}
+.kc-more-reference .kc-brand-ad-light{opacity:.62!important;filter:blur(42px)!important}
+.kc-more-reference .kc-more-brand-slide:after{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 58%);
+ transform:translateX(-120%);animation:kcIntroSweep 5.5s ease-in-out infinite;
+}
+@keyframes kcOfficialLogoReveal{0%{opacity:0;transform:translateY(24px) scale(.82);filter:blur(12px)}70%{opacity:1;transform:translateY(-3px) scale(1.035);filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+@keyframes kcOfficialLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes kcIntroTextReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kcIntroSweep{0%,45%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+/* Rebuild the sign-in splash around the real crew logo, not the generic KC text tile. */
+.kc-entry-splash{background:radial-gradient(ellipse at 50% 44%,#32152d 0%,#110d17 42%,#030305 78%)!important}
+.kc-entry-splash:before{content:"";position:absolute;inset:12%;border:1px solid rgba(230,130,211,.13);border-radius:50%;box-shadow:0 0 0 24px rgba(208,115,219,.025),0 0 90px rgba(205,70,183,.12);animation:kcIntroOrbit 9s linear infinite}
+.kc-entry-splash .kc-splash-monogram{
+ display:block!important;flex:0 0 auto!important;width:min(58vw,230px)!important;height:auto!important;
+ max-width:230px!important;max-height:230px!important;object-fit:contain!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:transparent!important;font-size:0!important;letter-spacing:0!important;text-indent:0!important;
+ filter:drop-shadow(0 0 25px rgba(230,76,177,.25))!important;
+ animation:kcIntroLogoAssemble 1.35s cubic-bezier(.16,1,.3,1) both!important;
+}
+.kc-entry-splash .kc-splash-wordmark{
+ position:relative!important;bottom:auto!important;top:auto!important;margin-top:12px!important;
+ color:rgba(255,255,255,.78)!important;font:800 9px/1.4 system-ui,sans-serif!important;
+ letter-spacing:.34em!important;animation:kcIntroTextReveal .9s ease-out .55s both!important;
+}
+.kc-entry-splash .kc-splash-streak{opacity:.55!important;filter:blur(24px)!important}
+.kc-entry-welcome{background:radial-gradient(ellipse at 50% 15%,#31152e 0%,#100d15 40%,#030305 78%)!important}
+.kc-entry-welcome:before{background:radial-gradient(ellipse at 50% 50%,rgba(228,83,175,.22),rgba(100,49,123,.1) 35%,transparent 68%)!important}
+.kc-welcome-orb{border:1px solid rgba(230,126,207,.18)!important;box-shadow:0 0 0 22px rgba(225,110,201,.025),0 0 80px rgba(205,70,183,.1)!important}
+@keyframes kcIntroLogoAssemble{0%{opacity:0;transform:translateY(28px) scale(.78) rotate(-8deg);filter:blur(14px)}65%{opacity:1;transform:translateY(-4px) scale(1.04) rotate(1deg);filter:blur(0)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes kcIntroOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.kc-more-reference .kc-brand-ad-logo,.kc-more-reference .kc-brand-ad-tagline,.kc-more-reference .kc-brand-ad-caption,.kc-more-reference .kc-more-brand-slide:after,.kc-entry-splash:before,.kc-entry-splash .kc-splash-monogram,.kc-entry-splash .kc-splash-wordmark{animation:none!important}}
