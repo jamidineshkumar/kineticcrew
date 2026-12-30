@@ -44,9 +44,13 @@
   function showFormOutro(){const layer=document.createElement('div');layer.className='kc-form-outro';layer.innerHTML='<div class="kc-form-outro-core"><div class="kc-form-outro-orbit"></div><span class="kc-form-outro-check">✓</span><strong>KINETIC FORMS</strong><small>POWERED BY KINETICCREW</small><p>YOUR RESPONSE IS IN MOTION.</p></div>';document.body.appendChild(layer);formSound('outro');setTimeout(()=>layer.classList.add('is-visible'),20);setTimeout(()=>{layer.classList.add('is-leaving');setTimeout(()=>layer.remove(),700);},2300);}
   window.KC_FORMS_PAGE=()=>{if(!state.forms.length&&!state.loading)refresh();return page();};
   document.addEventListener('click',async e=>{
-    const t=e.target.closest('[data-kcf-new],[data-kcf-back],[data-kcf-template],[data-kcf-add],[data-kcf-remove],[data-kcf-open],[data-kcf-publish],[data-kcf-close],[data-kcf-delete],[data-kcf-responses]');if(!t)return;
-    if(t.hasAttribute('data-kcf-new')){state.builder=true;state.active=null;state.responses=null;state.fields=[];render();return;}
-    if(t.hasAttribute('data-kcf-back')){state.builder=false;state.active=null;state.responses=null;render();return;}
+    const t=e.target.closest('[data-kcf-new],[data-kcf-back],[data-kcf-template],[data-kcf-add],[data-kcf-remove],[data-kcf-open],[data-kcf-publish],[data-kcf-close],[data-kcf-delete],[data-kcf-responses],[data-kcf-view],[data-kcf-menu-toggle],[data-kcf-menu-close],[data-kcf-use-template]');if(!t)return;
+    if(t.hasAttribute('data-kcf-menu-toggle')){state.menuOpen=!state.menuOpen;render();return;}
+    if(t.hasAttribute('data-kcf-menu-close')){state.menuOpen=false;render();return;}
+    if(t.hasAttribute('data-kcf-view')){const v=t.dataset.kcfView;state.view=v;state.builder=v==='create';state.active=null;state.responses=null;state.fields=[];state.menuOpen=false;state.error='';render();return;}
+    if(t.hasAttribute('data-kcf-use-template')){const tpl=templates.find(x=>x.id===t.dataset.kcfUseTemplate);if(tpl){state.fields=JSON.parse(JSON.stringify(tpl.fields));state.builder=true;state.view='create';state.active=null;state.responses=null;state.menuOpen=false;render();}return;}
+    if(t.hasAttribute('data-kcf-new')){state.view='create';state.builder=true;state.active=null;state.responses=null;state.fields=[];render();return;}
+    if(t.hasAttribute('data-kcf-back')){state.builder=false;state.active=null;state.responses=null;state.view='dashboard';render();return;}
     if(t.hasAttribute('data-kcf-template')){state.fields=defaults();render();return;}
     if(t.hasAttribute('data-kcf-add')){const form=t.closest('form'),input=form.querySelector('[name=new_question]'),type=form.querySelector('[name=new_type]'),required=form.querySelector('[name=new_required]');const label=input.value.trim();if(!label)return;const id=label.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')+'_'+Date.now().toString(36);state.fields.push({id,label,type:type.value,required:required.checked,options:['select','radio','checkbox'].includes(type.value)?['Option 1','Option 2']:undefined});render();return;}
     if(t.hasAttribute('data-kcf-remove')){state.fields.splice(Number(t.dataset.kcfRemove),1);render();return;}
@@ -57,10 +61,12 @@
       else if(t.hasAttribute('data-kcf-responses')){state.responses=await call('responses',{id:t.dataset.kcfResponses});state.active=null;render();}
     }catch(err){state.error=err.message;render();}finally{state.busy=false;}
   });
+  document.addEventListener('input',e=>{if(e.target.matches('[data-kcf-search]')){state.search=e.target.value;const pos=e.target.selectionStart;render();const next=document.querySelector('[data-kcf-search]');if(next){next.focus();next.setSelectionRange(pos,pos);}}});
+  document.addEventListener('change',e=>{if(e.target.matches('[data-kcf-status]')){state.statusFilter=e.target.value;render();}else if(e.target.matches('[data-kcf-sort]')){state.sort=e.target.value;render();}});
   document.addEventListener('submit',async e=>{
     const form=e.target.closest('[data-kcf-create],[data-kcf-submit]');if(!form)return;e.preventDefault();const fd=new FormData(form);
-    try{if(form.hasAttribute('data-kcf-create')){const title=String(fd.get('title')||'').trim();if(!state.fields.length)throw Error('Add at least one question.');await call('create',{title,description:String(fd.get('description')||''),fields:state.fields});state.builder=false;state.fields=[];await refresh();}
-      else{const answers={};for(const q of state.active.fields){if(q.type==='checkbox'){answers[q.id]=fd.getAll(q.id+'[]');}else answers[q.id]=fd.get(q.id);}await call('submit',{id:form.dataset.kcfSubmit,answers});state.active=null;await refresh();showFormOutro();}
+    try{if(form.hasAttribute('data-kcf-create')){const title=String(fd.get('title')||'').trim();if(!state.fields.length)throw Error('Add at least one question.');await call('create',{title,description:String(fd.get('description')||''),fields:state.fields});state.builder=false;state.view='dashboard';state.fields=[];await refresh();}
+      else{const answers={};for(const q of state.active.fields){if(q.type==='checkbox'){answers[q.id]=fd.getAll(q.id+'[]');}else answers[q.id]=fd.get(q.id);}await call('submit',{id:form.dataset.kcfSubmit,answers});state.active=null;state.view='dashboard';await refresh();showFormOutro();}
     }catch(err){state.error=err.message;render();}
   });
 })();
