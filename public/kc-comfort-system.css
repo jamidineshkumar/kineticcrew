@@ -1,0 +1,63 @@
+/* Kinetic Crew — whole-app comfort layer.
+   Deliberately preserves existing page layouts, colour themes and feature styling. */
+:root{--kc-comfort-hit:44px;--kc-comfort-radius:18px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#app.content,.content{box-sizing:border-box;min-width:0}
+#app :is(h1,h2,h3,h4),.content :is(h1,h2,h3,h4){letter-spacing:-.025em;line-height:1.18;text-wrap:balance}
+#app :is(p,li,small,label),.content :is(p,li,small,label){line-height:1.5}
+#app :is(button,[role=button],a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+#app :is(input,select,textarea),.content :is(input,select,textarea){max-width:100%;min-width:0}
+#app :is(button,[role=button]),.content :is(button,[role=button]){touch-action:manipulation}
+#app :is(.surface,.event,.announcement,.settings-card,.chat-panel,.notification-item,.stat),.content :is(.surface,.event,.announcement,.settings-card,.chat-panel,.notification-item,.stat){min-width:0;overflow-wrap:anywhere}
+#app :is(.surface,.event,.announcement,.settings-card,.chat-panel),.content :is(.surface,.event,.announcement,.settings-card,.chat-panel){border-radius:var(--kc-comfort-radius)}
+#app :is(.field input,.field select,.field textarea,input:not([type=checkbox]):not([type=radio]),select,textarea),.content :is(.field input,.field select,.field textarea,input:not([type=checkbox]):not([type=radio]),select,textarea){box-sizing:border-box;min-height:46px;max-width:100%;font:inherit;line-height:1.4}
+#app textarea,.content textarea{min-height:104px;resize:vertical}
+#app :is(input,select,textarea):focus-visible,.content :is(input,select,textarea):focus-visible{outline:2px solid color-mix(in srgb,var(--kc-ui-accent,#a78bfa) 70%,transparent);outline-offset:2px}
+#app :is(button,a,[role=button]):focus-visible,.content :is(button,a,[role=button]):focus-visible{outline:2px solid color-mix(in srgb,var(--kc-ui-accent,#a78bfa) 72%,transparent);outline-offset:3px}
+#app :is(.primary,.secondary,.outline,.iconbutton,.installbutton),.content :is(.primary,.secondary,.outline,.iconbutton,.installbutton){min-height:var(--kc-comfort-hit)}
+#app :is(.sectionhead,.welcome){min-width:0}
+#app .sectionhead{gap:12px}
+#app .sectionhead :is(h2,h3){line-height:1.22}
+#app :is(.surface,.event,.announcement,.settings-card,.chat-panel){overflow-wrap:anywhere}
+#app :is(.tablewrap,.table-wrap){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+#modalRoot .modalback{overscroll-behavior:contain}
+#modalRoot .modal{box-sizing:border-box;max-height:min(88dvh,900px);overflow:auto;overscroll-behavior:contain}
+#modalRoot :is(button,input,select,textarea){min-height:42px}
+#app :is(.empty,.notice,.toast){overflow-wrap:anywhere}
+#app :is(.eventgrid,.stats,.feature-grid,.feature-cards-grid){min-width:0}
+#app img,#app video{max-width:100%}
+@media(min-width:901px){
+ #app.content,.content{padding-top:clamp(24px,2.5vw,38px);padding-bottom:56px}
+ #app .welcome{margin-bottom:24px}
+ #app .eventgrid,#app .feature-grid,#app .feature-cards-grid{gap:clamp(14px,1.4vw,22px)}
+ #app :is(.surface,.event,.announcement,.settings-card,.chat-panel){scroll-margin-top:28px}
+}
+@media(max-width:900px){
+ #app.content,.content{width:100%;max-width:100%;padding-left:clamp(13px,3.5vw,20px)!important;padding-right:clamp(13px,3.5vw,20px)!important;padding-top:18px!important;padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}
+ #app .welcome{margin-bottom:20px}
+ #app .welcome h1{font-size:clamp(25px,6vw,32px);line-height:1.14}
+ #app .welcome p{font-size:14px;line-height:1.55}
+ #app .sectionhead{align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+ #app .sectionhead> :is(button,a){min-height:42px}
+ #app :is(.surface,.event,.announcement,.settings-card,.chat-panel){border-radius:17px}
+ #app :is(.stats,.eventgrid,.feature-grid,.feature-cards-grid){gap:11px}
+ #app :is(.field input,.field select,.field textarea,input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}
+ #app :is(button,a[role=button],.primary,.secondary,.outline){scroll-margin-bottom:120px}
+ #app :is(.tablewrap,.table-wrap){margin-inline:-2px}
+ #modalRoot .modalback{padding:12px!important}
+ #modalRoot .modal{width:min(100%,560px)!important;max-width:560px!important;margin:auto!important;border-radius:19px!important}
+ #kcMobileDock{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:420px){
+ #app.content,.content{padding-left:12px!important;padding-right:12px!important}
+ #app .welcome h1{font-size:25px}
+ #app :is(.surface,.event,.announcement,.settings-card,.chat-panel){border-radius:15px}
+ #app :is(.stats,.eventgrid,.feature-grid,.feature-cards-grid){gap:9px}
+ #modalRoot .modalback{padding:8px!important}
+ #modalRoot .modal{border-radius:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #app *,#modalRoot *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
