@@ -104,3 +104,9 @@
  .kf-public-banner{margin:-20px -20px 22px;border-radius:18px 18px 0 0}
 }
 @media(prefers-reduced-motion:reduce){.kf-public-form,.kf-celebration-check,.kf-celebration-orbit{animation:none!important}}
+
+.kf-form-audio{display:block;width:min(100%,360px);height:42px;margin:0 0 24px;accent-color:var(--kf-form-accent)}
+.kf-failure{position:fixed;z-index:999999;left:50%;top:50%;width:min(85vw,340px);padding:26px;border-radius:22px;border:1px solid #ff758555;background:linear-gradient(145deg,#28121b,#110b12);color:#fff;text-align:center;box-shadow:0 25px 80px #000b;opacity:0;transform:translate(-50%,-45%) scale(.92);transition:.3s}
+.kf-failure.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.kf-failure.leave{opacity:0;transform:translate(-50%,-55%) scale(.95)}
+.kf-failure>div{width:58px;height:58px;display:grid;place-items:center;margin:auto;border-radius:50%;background:#a52d4b33;border:1px solid #ff7890;color:#ff91a4;font-size:30px}
+.kf-failure h3{font-size:15px;line-height:1.5}
