@@ -110,3 +110,13 @@
 .kf-failure.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.kf-failure.leave{opacity:0;transform:translate(-50%,-55%) scale(.95)}
 .kf-failure>div{width:58px;height:58px;display:grid;place-items:center;margin:auto;border-radius:50%;background:#a52d4b33;border:1px solid #ff7890;color:#ff91a4;font-size:30px}
 .kf-failure h3{font-size:15px;line-height:1.5}
+
+/* Guided form editor controls */
+.kf-question-edit>label{display:grid;gap:8px;margin:12px 0;color:#cfc3d5;font-size:12px;font-weight:600}
+.kf-question-edit>label select{width:100%;min-width:0}
+.kf-question-edit [data-kf-q-section]{border:1px solid #ffffff20;background:#17111c;color:#f5eff8;border-radius:10px;padding:11px 12px}
+.kf-builder .kf-editor-pane>label{margin-bottom:16px}
+.kf-builder .kf-editor-pane>label>input,.kf-builder .kf-editor-pane>label>textarea{width:100%}
+.kf-editor-pane[data-kf-pane="design"] .kf-design-grid{margin:12px 0 18px}
+.kf-public-form .kf-answer-options label{display:flex;align-items:center;gap:10px}
+@media(max-width:560px){.kf-question-edit>label{font-size:12px}.kf-question-controls{flex-wrap:wrap}.kf-question-controls>*{min-width:100%}}
