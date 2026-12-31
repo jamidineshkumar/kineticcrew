@@ -120,3 +120,18 @@
 .kf-editor-pane[data-kf-pane="design"] .kf-design-grid{margin:12px 0 18px}
 .kf-public-form .kf-answer-options label{display:flex;align-items:center;gap:10px}
 @media(max-width:560px){.kf-question-edit>label{font-size:12px}.kf-question-controls{flex-wrap:wrap}.kf-question-controls>*{min-width:100%}}
+
+/* Functional controls use the existing Kinetic Forms visual language. */
+.kf-question-add-row{display:flex;gap:10px;flex-wrap:wrap}
+.kf-question-top>div{display:flex;gap:5px}
+.kf-question-top>div button{border:0;background:transparent;color:inherit;cursor:pointer;padding:5px 8px;border-radius:7px}
+.kf-question-top>div button:hover{background:#ffffff16}
+.kf-advanced-question{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff16}
+.kf-advanced-question summary{cursor:pointer;color:#bbaac7;font-size:12px}
+.kf-form-section{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 5px;padding:12px 15px;border-left:3px solid var(--kf-form-accent,#b45aff);background:#ffffff08;border-radius:8px}
+.kf-form-section h2{font-size:17px;margin:0}.kf-form-section span{font-size:10px;letter-spacing:1px;color:#a99caf}
+.kf-question-image{display:block;max-width:100%;max-height:240px;object-fit:contain;border-radius:12px;margin:8px 0}
+.kf-scale{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.kf-scale label{display:grid;justify-items:center;gap:6px}.kf-scale input{accent-color:var(--kf-form-accent,#b45aff)}
+.kf-consent{display:flex;align-items:center;gap:10px}.kf-consent input{accent-color:var(--kf-form-accent,#b45aff)}
+.kf-rating label{display:inline-flex;align-items:center;margin-right:8px}
