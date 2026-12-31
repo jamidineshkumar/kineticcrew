@@ -10,9 +10,10 @@ create table if not exists public.crew_forms (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.crew_forms add column if not exists slug text;
+create unique index if not exists crew_forms_slug_uidx on public.crew_forms(slug);
 alter table public.crew_forms add column if not exists settings jsonb not null default '{}'::jsonb check (jsonb_typeof(settings)='object');
 update public.crew_forms set slug=lower(substr(replace(gen_random_uuid()::text,'-',''),1,8)) where slug is null;
-alter table public.crew_form_submissions alter column respondent_id drop not null;
 create index if not exists crew_forms_status_created_idx on public.crew_forms(status,created_at desc);
 create table if not exists public.crew_form_submissions (
   id uuid primary key default gen_random_uuid(),
@@ -23,6 +24,7 @@ create table if not exists public.crew_form_submissions (
   updated_at timestamptz not null default now(),
   unique(form_id,respondent_id)
 );
+alter table public.crew_form_submissions alter column respondent_id drop not null;
 create index if not exists crew_form_submissions_form_created_idx on public.crew_form_submissions(form_id,created_at desc);
 alter table public.crew_forms enable row level security;
 alter table public.crew_form_submissions enable row level security;
