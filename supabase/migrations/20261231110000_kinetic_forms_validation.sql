@@ -4,12 +4,12 @@ create table if not exists public.crew_forms (
   title text not null check (char_length(title) between 1 and 160),
   description text not null default '',
   fields jsonb not null default '[]'::jsonb check (jsonb_typeof(fields)='array' and jsonb_array_length(fields) between 1 and 40),
-  settings jsonb not null default '{}'::jsonb check (jsonb_typeof(settings)='object'),
   status text not null default 'draft' check (status in ('draft','published','closed')),
   created_by text not null references public.crew_profiles(auth_id) on delete cascade,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.crew_forms add column if not exists settings jsonb not null default '{}'::jsonb check (jsonb_typeof(settings)='object');
 create index if not exists crew_forms_status_created_idx on public.crew_forms(status,created_at desc);
 create table if not exists public.crew_form_submissions (
   id uuid primary key default gen_random_uuid(),
@@ -66,6 +66,19 @@ begin
     return jsonb_build_object('id',v_form.id,'message','Form saved as draft.');
   end if;
 
+  if p_action='update' then
+    if v_role not in ('admin','super_admin') then raise exception 'Admin access required.'; end if;
+    v_id:=(p_payload->>'id')::uuid;
+    v_title:=left(trim(coalesce(p_payload->>'title','')),160);
+    v_fields:=coalesce(p_payload->'fields','[]'::jsonb);
+    if v_title='' then raise exception 'Enter a form title.'; end if;
+    if jsonb_typeof(v_fields)<>'array' or jsonb_array_length(v_fields)<1 or jsonb_array_length(v_fields)>40 then raise exception 'Add between 1 and 40 questions.'; end if;
+    update public.crew_forms set title=v_title,description=left(coalesce(p_payload->>'description',''),1000),fields=v_fields,settings=coalesce(p_payload->'settings',settings),updated_at=now()
+    where id=v_id and status='draft' returning * into v_form;
+    if not found then raise exception 'Only existing draft forms can be edited.'; end if;
+    return jsonb_build_object('id',v_form.id,'message','Form updated.');
+  end if;
+
   if p_action in ('publish','close','delete') then
     if v_role not in ('admin','super_admin') then raise exception 'Admin access required.'; end if;
     v_id:=(p_payload->>'id')::uuid;
@@ -93,7 +106,7 @@ begin
         raise exception 'Please answer: %',coalesce(v_field->>'label','required question');
       end if;
       if nullif(v_answers->>v_key,'') is not null then
-        if v_field->>'type'='email' and (v_answers->>v_key) !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}
+        if v_field->>'type'='email' and (v_answers->>v_key) !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}
     end loop;
     insert into public.crew_form_submissions(form_id,respondent_id,answers)
     values(v_id,v_uid,v_answers)
@@ -122,8 +135,6 @@ grant execute on function public.crew_forms_api(text,jsonb) to authenticated;
 notify pgrst,'reload schema';
  then
           raise exception 'Enter a valid email address for %',coalesce(v_field->>'label','this question');
-        elsif v_field->>'type'='number' and (v_answers->>v_key)::numeric is null then
-          raise exception 'Enter a valid number for %',coalesce(v_field->>'label','this question');
         elsif v_field->>'type'='number' and nullif(v_field->>'min','') is not null and (v_answers->>v_key)::numeric < (v_field->>'min')::numeric then
           raise exception '% must be at least %',coalesce(v_field->>'label','This field'),v_field->>'min';
         elsif v_field->>'type'='number' and nullif(v_field->>'max','') is not null and (v_answers->>v_key)::numeric > (v_field->>'max')::numeric then
