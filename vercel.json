@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/f/:slug",
+      "destination": "/form.html?slug=:slug"
+    },
+    {
       "source": "/app",
       "destination": "/app.html"
     },
