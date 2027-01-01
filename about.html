@@ -5,7 +5,7 @@
 <title>About KINETIC CREW | VIT-AP</title>
 <meta name="description" content="KINETIC CREW is the student dance and performance community at VIT-AP University. Explore the official crew app, auditions and advertising enquiries.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://kineticcrew.vercel.app/">
+<link rel="canonical" href="https://kineticcrew.vercel.app/about.html">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#09070e">
 <meta name="application-name" content="KINETIC CREW">
@@ -55,6 +55,47 @@ h1 span{background:linear-gradient(100deg,#ff8acb,#bca0ff 55%,#65e3df);backgroun
 footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#9992a4;font-size:.82rem;display:flex;justify-content:space-between;gap:16px}
 @media(max-width:760px){.wrap{width:calc(100% - 32px)}h1{font-size:clamp(2.7rem,10vw,4.5rem)}h1 span{white-space:normal}.navlinks{gap:13px}.navlinks a{font-size:.78rem}.hero{grid-template-columns:1fr;padding:72px 0 60px;gap:10px;min-height:auto}.logoPanel{min-height:260px}.logoPanel img{width:175px}.officialLinks{grid-template-columns:1fr}.linkCard{min-height:88px}.info{padding:42px 0}.linksSection{padding:12px 0 65px}}
 @media(max-width:430px){h1{font-size:clamp(2.45rem,11vw,3.2rem)}h1 span{white-space:normal}.brand{font-size:.72rem;letter-spacing:.08em}.brand img{width:36px;height:36px}.navlinks{gap:10px}.navlinks a{font-size:.72rem}.navlinks .app{padding:8px 11px}.heroActions a{width:100%}footer{flex-direction:column}}
+
+/* CINEMATIC ABOUT PAGE */
+:root{--bg:#050509;--panel:#0c0b12;--text:#f8f6fb;--muted:#aaa5b3;--pink:#ff4ca6;--cyan:#62e5e1;--line:#ffffff18}
+html{background:#050509}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 76% 16%,#5b1a5540,transparent 31%),radial-gradient(ellipse at 12% 44%,#0d677033,transparent 33%),linear-gradient(180deg,#050509 0%,#090711 55%,#050509 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+header{position:sticky;top:0;z-index:20;background:#050509b8;border-bottom:1px solid #ffffff12;backdrop-filter:blur(22px)}
+.brand{letter-spacing:.18em}.brand img{filter:drop-shadow(0 0 15px #e45bb655)}
+.navlinks a{transition:color .25s,opacity .25s}.navlinks a:hover{color:#fff}
+.hero{position:relative;min-height:min(780px,calc(100svh - 76px));padding:clamp(75px,12vw,150px) 0 100px;gap:clamp(25px,6vw,90px)}
+.hero:before{content:"";position:absolute;z-index:-1;left:-20vw;top:8%;width:70vw;height:70vw;max-width:850px;max-height:850px;border-radius:50%;background:radial-gradient(circle,#c43a8a16 0%,#6a3d8a0b 35%,transparent 68%);filter:blur(22px)}
+.eyebrow{display:flex;align-items:center;gap:12px;color:#e9a2d1;font-size:.68rem;letter-spacing:.24em}
+.eyebrow:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--pink),var(--cyan))}
+h1{font-size:clamp(3.5rem,8vw,7.4rem);line-height:.91;letter-spacing:-.085em;margin:27px 0 25px;font-weight:950}
+h1 span{font-size:.78em;line-height:1.08;background:linear-gradient(100deg,#fff 0%,#ff8acb 30%,#c7a4ff 62%,#71e5df 100%);background-size:200% auto;animation:brandGradient 9s ease-in-out infinite alternate}
+.lead{font-size:clamp(1rem,1.5vw,1.2rem);max-width:540px;color:#c4bdcc;line-height:1.9}
+.heroActions{margin-top:35px;gap:14px}
+.primary,.secondary{min-height:48px;padding:13px 22px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.primary{box-shadow:0 10px 38px #d34d9c30}.primary:hover{transform:translateY(-3px);box-shadow:0 15px 48px #d34d9c50}
+.secondary{background:#ffffff06;backdrop-filter:blur(12px)}.secondary:hover{transform:translateY(-3px);border-color:#ffffff88}
+.logoPanel{min-height:420px}
+.logoPanel:before,.logoPanel:after{width:min(95%,390px);border-color:#e17ab34d}
+.logoPanel:before{box-shadow:0 0 0 34px #ffffff04,0 0 0 68px #ffffff025,0 0 70px #a34a8b15}
+.logoPanel img{width:min(73%,285px);filter:drop-shadow(0 28px 60px #000) drop-shadow(0 0 24px #d85a9c38)}
+.info{position:relative;padding:clamp(65px,9vw,115px) 0;border-top:1px solid #ffffff12}
+.info:after{content:"";position:absolute;right:0;top:20%;width:1px;height:60%;background:linear-gradient(transparent,#e27db755,transparent)}
+.info h2,.linksSection h2{font-size:clamp(2rem,4.8vw,3.7rem);line-height:1.05;letter-spacing:-.065em;margin:18px 0 24px}
+.info p{font-size:1.08rem;line-height:1.95;color:#b9b3c1;max-width:720px}
+.linksSection{padding:40px 0 105px}
+.officialLinks{gap:16px}
+.linkCard{position:relative;overflow:hidden;min-height:142px;padding:24px;border-radius:18px;border:1px solid #ffffff17;background:linear-gradient(145deg,#ffffff0b,#ffffff02 65%);backdrop-filter:blur(12px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s}
+.linkCard:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff0b 48%,transparent 75%);transform:translateX(-120%);transition:transform .7s}
+.linkCard:hover{transform:translateY(-6px);border-color:#d98bc766;background:linear-gradient(145deg,#ffffff12,#ffffff04)}
+.linkCard:hover:before{transform:translateX(120%)}
+.linkCard strong{display:flex;align-items:center;gap:9px;font-size:1.03rem}.linkCard strong svg{color:#f18ac4}
+.linkCard span{color:#a9a2b1;font-size:.84rem}
+.arrow{color:var(--cyan)!important}
+footer{padding:27px 0 35px;border-color:#ffffff12;color:#817b8b}
+@media(max-width:760px){.hero{padding:80px 0 55px;gap:0;min-height:auto}.logoPanel{min-height:300px}.logoPanel img{width:195px}.info{padding:60px 0}.linksSection{padding:18px 0 70px}.linkCard{min-height:110px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
