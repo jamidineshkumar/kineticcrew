@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script>(()=>{try{const installed=window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true||document.referrer.startsWith('android-app://');const shared=new URLSearchParams(location.search).has('share_target');if((installed||shared)&&location.pathname==='/' ){location.replace('/app'+location.search+location.hash);}}catch{}})();</script>
+<script>(()=>{try{const installed=window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.matchMedia('(display-mode: minimal-ui)').matches||window.matchMedia('(display-mode: window-controls-overlay)').matches||window.navigator.standalone===true||document.referrer.startsWith('android-app://');const shared=new URLSearchParams(location.search).has('share_target');if((installed||shared)&&location.pathname==='/' ){location.replace('/app'+location.search+location.hash);}}catch{}})();</script>
 <script>(()=>{if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("/sw.js",{scope:"/",updateViaCache:"none"}).catch(()=>{});}})();</script>
 <title>About KINETIC CREW | VIT-AP</title>
 <meta name="description" content="KINETIC CREW is the student dance and performance community at VIT-AP University. Explore the official crew app, auditions and advertising enquiries.">
@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://kineticcrew.vercel.app/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261202-kc-official"><link rel="shortcut icon" href="/favicon.svg?v=20261202-kc-official" type="image/svg+xml"><link rel="apple-touch-icon" href="/kinetic-crew-logo.jpg?v=20261202-kc-official">
 <meta name="theme-color" content="#09070e">
+<link rel="manifest" href="/api/manifest?v=20270102-pwa-launch-fix1">
 <meta name="application-name" content="KINETIC CREW">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KINETIC CREW">
 <meta property="og:title" content="About KINETIC CREW | VIT-AP">
