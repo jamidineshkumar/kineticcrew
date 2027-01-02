@@ -6,8 +6,8 @@
     "Added Notification Studio: drag-and-drop notification blocks, live mobile preview, and reusable templates shared across admin devices.",
     "Opening the root website now shows the public Kinetic Crew About page on mobile and desktop; the Crew App link opens the member entry flow.",
     "Installed PWA launches directly at /app instead of the public About page.",
-    "The public homepage now links the dynamic PWA manifest so new installations launch the Crew App at /app."
-    ,"Expanded installed-display detection and refreshed the service-worker cache so existing installations redirect from the public homepage to /app."
+    "The public homepage now links the dynamic PWA manifest so new installations launch the Crew App at /app.",
+    "Expanded installed-display detection and refreshed the service-worker cache so existing installations redirect from the public homepage to /app.",
     "Login welcome screen now uses the dynamic PWA manifest and registers the service worker at the site root.",
     "Kept one install button and removed the duplicate installer injection; the button opens Chrome's native prompt when beforeinstallprompt is available.",
     "If a saved Supabase session stalls during app startup, Kinetic Crew now clears only that device's saved session and returns to sign-in instead of leaving the dashboard stuck.",
